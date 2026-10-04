@@ -1,0 +1,18 @@
+{
+  "buildId": "gOmA0l4yDKM_802D9c5bz",
+  "chromium": "153.0.8010.12",
+  "mobile": {
+    "jsBytes": 169805,
+    "cssBytes": 22663,
+    "fontBytes": 84244,
+    "imageBytes": 27740,
+    "domNodes": 1500
+  },
+  "desktop": {
+    "jsBytes": 169805,
+    "cssBytes": 22663,
+    "fontBytes": 84244,
+    "imageBytes": 27740,
+    "domNodes": 1500
+  }
+}
