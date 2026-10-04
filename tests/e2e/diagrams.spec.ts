@@ -1,0 +1,114 @@
+import { expect, test, type Page } from "@playwright/test";
+import { runningSystemAnimations } from "./fixtures";
+
+const pOf = (page: Page, selector: string) =>
+  page.locator(`${selector} .diagram-canvas`).evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--p")));
+
+/** Scrolls (instantly: smooth scrolling is on under full motion) so the canvas top sits at `fraction` of the viewport. */
+const placeCanvas = (page: Page, selector: string, fraction: number) =>
+  page.locator(`${selector} .diagram-canvas`).evaluate((el, f) => {
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top - window.innerHeight * f, behavior: "instant" });
+  }, fraction);
+
+test("Atlas: figure com caption factual; uma orientação na árvore de a11y", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const figure = page.locator(".atlas-diagram");
+  await expect(figure.locator("figcaption")).toContainText(/3 clientes|3 clients/);
+  await expect(figure.locator('[data-orientation="horizontal"]')).toBeHidden();
+  await expect(figure.locator('[data-orientation="vertical"]')).toBeVisible();
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await expect(figure.locator('[data-orientation="vertical"]')).toBeHidden();
+  await expect(figure.locator('[data-orientation="horizontal"]')).toBeVisible();
+});
+
+test("Atlas: só fatos agregados; nenhuma aresta cliente/base → apps", async ({ page }) => {
+  await page.goto("/");
+  for (const orientation of ["horizontal", "vertical"]) {
+    const edges = await page
+      .locator(`.atlas-diagram [data-orientation="${orientation}"] [data-edge]`)
+      .evaluateAll((els) => els.map((el) => `${el.getAttribute("data-from")}>${el.getAttribute("data-to")}`));
+    expect(edges.sort(), orientation).toEqual(
+      [
+        "base>fork",
+        "fork>client-1",
+        "fork>client-2",
+        "fork>client-3",
+        "apps>play",
+        "apps>apple",
+        "step-1>step-2",
+        "step-2>step-3",
+      ].sort(),
+    );
+    // Nothing reaches the "apps" block; it only leaves it (towards the two stores).
+    expect(edges.filter((e) => e.endsWith(">apps"))).toEqual([]);
+    expect(edges.filter((e) => /^(base|fork|client-\d)>/.test(e) && /apps|play|apple/.test(e))).toEqual([]);
+  }
+});
+
+test("sem JS e reduced: diagrama no estado final (--p = 1)", async ({ browser }) => {
+  const nojs = await browser.newContext({ javaScriptEnabled: false });
+  const page1 = await nojs.newPage();
+  await page1.goto("/");
+  expect(await pOf(page1, ".atlas-diagram")).toBe(1);
+  await nojs.close();
+  const reduced = await browser.newContext({ reducedMotion: "reduce" });
+  const page2 = await reduced.newPage();
+  await page2.goto("/");
+  expect(await pOf(page2, ".atlas-diagram")).toBe(1);
+  await page2.locator(".atlas-diagram").scrollIntoViewIfNeeded();
+  expect(await runningSystemAnimations(page2, ".diagram")).toEqual([]);
+  await reduced.close();
+});
+
+test("print: diagrama no estado final", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+  expect(await pOf(page, ".atlas-diagram")).toBe(1);
+});
+
+test("desktop: --p acompanha o scroll (e é reversível)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await placeCanvas(page, ".atlas-diagram", 0.8);
+  await expect(page.locator(".atlas-diagram .diagram-scrub")).toHaveAttribute("data-scrub", "");
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBeLessThan(0.3);
+  const early = await pOf(page, ".atlas-diagram");
+  await placeCanvas(page, ".atlas-diagram", 0.35);
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBeGreaterThan(early + 0.4);
+  await placeCanvas(page, ".atlas-diagram", 0.8);
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBeLessThan(0.3);
+});
+
+test("mobile: one-shot por in-view, termina no estado final", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".atlas-diagram .diagram-scrub")).not.toHaveAttribute("data-scrub", "");
+  await placeCanvas(page, ".atlas-diagram", 0.4);
+  await expect.poll(() => pOf(page, ".atlas-diagram"), { timeout: 8000 }).toBe(1);
+});
+
+test("resize desktop→mobile: diagrama cai no estado final", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await placeCanvas(page, ".atlas-diagram", 0.8);
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBeLessThan(0.3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBe(1);
+});
+
+test("estado final completo: em --p = 1 todo nó, aresta e rótulo está inteiro", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const partial = await page.locator(".atlas-diagram [data-orientation]").evaluateAll((frames) =>
+    frames.flatMap((frame) => [
+      ...[...frame.querySelectorAll("[data-node]")].filter((el) => Number(getComputedStyle(el).opacity) < 0.999).map(() => "node"),
+      ...[...frame.querySelectorAll("[data-edge]")].filter((el) => Math.abs(parseFloat(getComputedStyle(el).strokeDashoffset)) > 0.001).map(() => "edge"),
+      ...[...frame.querySelectorAll(".diagram-labels li")].filter((el) => Number(getComputedStyle(el).opacity) < 0.999).map(() => "label"),
+    ]),
+  );
+  expect(partial).toEqual([]);
+});

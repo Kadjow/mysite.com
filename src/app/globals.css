@@ -5,6 +5,7 @@
 @import "../styles/motion.css";
 @import "../styles/instrument.css";
 @import "../styles/sections.css";
+@import "../styles/diagrams.css";
 
 @custom-variant dark (&:is(.dark *));
 

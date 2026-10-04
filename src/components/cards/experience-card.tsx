@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, Quote, type LucideIcon } from "lucide-react";
 
+import { AtlasDiagram } from "@/components/diagrams/atlas-diagram";
 import { ExternalLinkButton } from "@/components/shared/external-link-button";
 import { TagList } from "@/components/shared/tag-list";
 import { Badge } from "@/components/ui/badge";
@@ -156,6 +157,8 @@ export function AtlasCaseCard({ icon, atlas, period, labels }: AtlasCaseCardProp
           meta={`${period} · ${atlas.location}`}
           badge={labels.case}
         />
+
+        <AtlasDiagram copy={atlas.diagram} />
 
         <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           <div className="space-y-5">

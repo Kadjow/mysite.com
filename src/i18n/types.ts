@@ -160,6 +160,15 @@ export type SiteContent = {
       actions: string[];
       results: string[];
       stack: string[];
+      diagram: {
+        caption: string;
+        base: string;
+        /** `term` is rendered as an English span in pt-BR. */
+        clients: { before: string; term: string; after: string };
+        apps: string;
+        pipeline: [string, string, string];
+        tools: string;
+      };
     };
     slingui: ExperienceCopy & {
       testimonial: {

@@ -177,6 +177,15 @@ export const ptBR = {
         "GitHub Actions",
         "Arquitetura modular",
       ],
+      diagram: {
+        caption:
+          "White label na Atlas: uma base de código atendendo 3 clientes; 4 apps publicados na Play Store e na App Store; build, testes e distribuição automatizados com CodeMagic e GitHub Actions.",
+        base: "1 base",
+        clients: { before: "3 clientes ", term: "white label", after: "" },
+        apps: "4 apps publicados",
+        pipeline: ["build", "testes", "distribuição"],
+        tools: "CodeMagic · GitHub Actions",
+      },
     },
     slingui: {
       role: "Desenvolvedor Web (Angular)",

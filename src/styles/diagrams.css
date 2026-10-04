@@ -1,0 +1,94 @@
+/* =========================================================
+ * Diagrams (E4+): one definition, two engines for --p (0 → 1).
+ *   desktop + full motion : ScrollProgress writes --p on .diagram-scrub (scroll-synced, reversible)
+ *   mobile/tablet + full  : --p transitions 0 → 1 once, when the canvas enters (data-reveal="in")
+ *   reduced / no JS / print: --p stays 1 (final state)
+ * ========================================================= */
+
+/* Unregistered or unsupported ⇒ --p behaves as 1 (final state). */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.diagram { margin: 0; }
+.diagram-canvas { position: relative; }
+.diagram-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Orientation: horizontal (md+) vs vertical (base). The inactive one is display:none (out of the a11y tree). */
+.diagram [data-orientation="vertical"] { display: block; }
+.diagram [data-orientation="horizontal"] { display: none; }
+@media (min-width: 768px) {
+  .diagram [data-orientation="vertical"] { display: none; }
+  .diagram [data-orientation="horizontal"] { display: block; }
+}
+
+/* Engine 2 (mobile/tablet, full motion): one-shot. */
+html[data-js][data-motion="full"] .diagram-canvas[data-reveal="pending"] { --p: 0; }
+html[data-js][data-motion="full"] .diagram-canvas[data-reveal="in"] {
+  transition:
+    --p var(--diagram-duration, 1800ms) linear,
+    opacity var(--motion-reveal) var(--ease-out),
+    translate var(--motion-reveal) var(--ease-out);
+}
+/* Engine 1 (desktop, full motion): the wrapper holds 0 until ScrollProgress writes the real value; no lag. */
+html[data-js][data-motion="full"] .diagram-scrub[data-scrub] { --p: 0; }
+html[data-js][data-motion="full"] .diagram-scrub[data-scrub] .diagram-canvas[data-reveal="in"] {
+  transition: opacity var(--motion-reveal) var(--ease-out), translate var(--motion-reveal) var(--ease-out);
+}
+/* Engine 3 (reduced / print): final. */
+html[data-motion="reduced"] .diagram-canvas { --p: 1 !important; }
+@media print { .diagram-canvas { --p: 1 !important; } }
+
+/* Shared drawing primitives: an edge is drawn by --s (pathLength=1 + dash), a node/label appears with it. */
+.diagram [data-edge] {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--s, 1));
+}
+.diagram [data-node] {
+  opacity: var(--s, 1);
+  scale: calc(0.6 + 0.4 * var(--s, 1));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.diagram .diagram-labels { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.diagram .diagram-labels li {
+  position: absolute;
+  translate: -50% -50%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--foreground);
+  opacity: var(--s, 1);
+}
+.diagram .diagram-labels li[data-align="start"] { translate: 0 -50%; }
+.diagram .diagram-labels li[data-align="end"] { translate: -100% -50%; text-align: right; }
+
+@media (forced-colors: active) {
+  .diagram [data-edge] { stroke: CanvasText; }
+  .diagram [data-node] :is(circle, rect) { fill: Canvas; stroke: CanvasText; }
+}
+
+/* ---------- Atlas (emerald only on the base node, the active branches and nothing else) ---------- */
+.atlas-diagram { --diagram-duration: 1800ms; max-width: 46rem; padding-bottom: 0.5rem; }
+.atlas-diagram__frame { position: relative; }
+.atlas-diagram [data-orientation="vertical"] { max-width: 15.5rem; margin-inline: auto; }
+.atlas-diagram [data-edge][data-accent] { stroke: var(--pillar-mobile); }
+.atlas-diagram__base { fill: var(--pillar-mobile); }
+.atlas-diagram__client { fill: var(--background); stroke: var(--pillar-mobile); stroke-width: 1.5; }
+.atlas-diagram__apps { fill: var(--background); stroke: var(--foreground); stroke-width: 1.5; }
+.atlas-diagram__store { fill: var(--foreground); }
+.atlas-diagram__step { fill: var(--background); stroke: var(--foreground); stroke-width: 1.5; }
+.diagram .diagram-labels li.atlas-diagram__tools {
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  white-space: normal;
+  max-width: 12rem;
+}

@@ -177,6 +177,15 @@ export const enUS = {
         "GitHub Actions",
         "Modular architecture",
       ],
+      diagram: {
+        caption:
+          "White label at Atlas: one codebase serving 3 clients; 4 apps published on the Play Store and the App Store; build, tests and distribution automated with CodeMagic and GitHub Actions.",
+        base: "1 codebase",
+        clients: { before: "3 ", term: "white-label", after: " clients" },
+        apps: "4 published apps",
+        pipeline: ["build", "tests", "distribution"],
+        tools: "CodeMagic · GitHub Actions",
+      },
     },
     slingui: {
       role: "Web Developer (Angular)",
