@@ -16,7 +16,7 @@ export default async function Home() {
 
   return (
     <div className="relative">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_left,oklch(0.86_0.11_190_/_0.12),transparent_40%),radial-gradient(circle_at_top_right,oklch(0.78_0.08_150_/_0.08),transparent_30%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_left,oklch(0.86_0.11_190_/_0.12),transparent_40%),radial-gradient(circle_at_top_right,oklch(0.78_0.08_150_/_0.08),transparent_30%)] dark:bg-[radial-gradient(circle_at_top_left,oklch(0.8_0.1_215_/_0.08),transparent_40%)]" />
       <a href="#conteudo" className="skip-link">
         {content.common.accessibility.skipToContent}
       </a>

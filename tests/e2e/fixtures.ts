@@ -3,7 +3,7 @@ import type { BrowserContext, Page } from "@playwright/test";
 export const BASE_URL = "http://localhost:3100";
 export const LOCALES = ["pt-BR", "en-US"] as const;
 export type TestLocale = (typeof LOCALES)[number];
-export const WIDTHS = [320, 390, 768, 1024, 1440] as const;
+export const WIDTHS = [320, 390, 400, 420, 768, 1024, 1440] as const;
 
 export async function setLocale(context: BrowserContext, locale: TestLocale) {
   await context.addCookies([{ name: "portfolio-locale", value: locale, url: BASE_URL }]);

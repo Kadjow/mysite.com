@@ -48,6 +48,7 @@ A Fase 2 **pode** introduzir assimetria controlada, composições menos baseadas
   - Cyan é o estado visual dominante. Os outros pillars aparecem como **sinais contextuais**: Hero, nós e labels do instrumento, estados ativos, capacidades, Atlas/mobile, ClawDex/IA, indicadores.
   - Em geral, um accent não-cyan dominante por contexto. Combinar dois ou mais accents é válido quando a visualização explica uma relação (por exemplo, a matriz de capacidades).
   - Não copiar o vermelho, o laranja nem o verde do Anime.js.
+  - **Restrição (G1/E1b):** no light theme, `--pillar-product` **não pode** ser gráfico informativo diretamente sobre `--muted` (~2.97:1 < 3:1; 3.22:1 sobre background). Nesse contexto: usar superfície background/card, ou calcular uma variante com contraste ≥ 3:1.
 - Os glows radiais do `body` e do Hero são **reduzidos**: o grafismo de linha substitui o blur. O `backdrop-blur-xl` sai onde não há conteúdo atrás.
 
 ### 1.3 Tipografia (sem fontes novas)

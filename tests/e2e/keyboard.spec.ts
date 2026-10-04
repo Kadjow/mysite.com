@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { headerBottom } from "./fixtures";
+import { headerBottom, setLocale } from "./fixtures";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -42,3 +42,21 @@ test("foco nunca fica escondido sob o header sticky", async ({ page }) => {
   }
   expect(problems).toEqual([]);
 });
+
+// Below 400px the brand link shows only the "DAG" monogram; its accessible name must stay complete.
+for (const [locale, home] of [["pt-BR", "início"], ["en-US", "home"]] as const) {
+  for (const width of [320, 390, 400, 420, 1440]) {
+    test(`link da marca mantém nome acessível completo @ ${width}px (${locale})`, async ({ page, context }) => {
+      await setLocale(context, locale);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      const brand = page.locator('header a[href="#inicio"]');
+      await expect(brand).toHaveAccessibleName(
+        width < 640 ? `DAG Diogo Gulhak — ${home}` : new RegExp(`^DAG Diogo Gulhak .+ — ${home}$`),
+      );
+      const nameBox = await brand.getByText("Diogo Gulhak").boundingBox();
+      if (width < 400) expect(nameBox?.width ?? 0).toBeLessThanOrEqual(1);
+      else expect(nameBox?.width ?? 0).toBeGreaterThan(40);
+    });
+  }
+}

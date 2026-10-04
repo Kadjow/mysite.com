@@ -38,6 +38,7 @@ export const enUS = {
       closeMenu: "Close menu",
       primaryNavigation: "Primary navigation",
       skipToContent: "Skip to content",
+      homeLink: "home",
     },
   },
   navigation: {

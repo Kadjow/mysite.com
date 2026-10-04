@@ -83,7 +83,8 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
                 DAG
               </span>
-              <div className="min-w-0 max-[389px]:hidden">
+              {/* Below 25rem (400px) only the monogram shows; the name stays in the accessible name. */}
+              <div className="min-w-0 max-[25rem]:sr-only">
                 <p className="truncate text-sm font-semibold text-foreground">
                   {content.site.brand.shortName}
                 </p>
@@ -91,6 +92,10 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
                   {content.site.brand.subtitle}
                 </p>
               </div>
+              <span className="sr-only">
+                {" — "}
+                {content.common.accessibility.homeLink}
+              </span>
             </a>
 
             <nav className="hidden items-center gap-4 lg:flex xl:gap-6">

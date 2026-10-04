@@ -34,10 +34,13 @@
   --sidebar-border: oklch(0.885 0.01 85);
   --sidebar-ring: oklch(0.6 0.111 190);
   --surface-glow: oklch(0.74 0.111 190 / 0.08);
+  --top-glow: var(--surface-glow);
   --shadow-card: 0 20px 70px -30px oklch(0.18 0.03 245 / 0.24);
   --shadow-soft: 0 24px 90px -38px oklch(0.18 0.03 245 / 0.18);
   --pillar-web: oklch(0.6 0.111 190);
   --pillar-mobile: oklch(0.6 0.13 160);
+  /* 3.22:1 on background, only ~2.97:1 on muted. Never an informative graphic directly on the muted surface
+     (light). Use background/card there, or derive a variant ≥ 3:1. */
   --pillar-product: oklch(0.64 0.14 70);
   --pillar-ai: oklch(0.56 0.16 295);
 }
@@ -77,6 +80,8 @@
   --sidebar-border: oklch(1 0 0 / 0.1);
   --sidebar-ring: oklch(0.79 0.122 190);
   --surface-glow: oklch(0.79 0.122 190 / 0.1);
+  /* Hue 215, not 190: low-alpha 190 over the warm charcoal composites to teal/olive. */
+  --top-glow: oklch(0.79 0.1 215 / 0.07);
   --shadow-card: 0 28px 90px -42px oklch(0 0 0 / 0.75);
   --shadow-soft: 0 32px 120px -56px oklch(0 0 0 / 0.82);
   --pillar-web: var(--accent);
@@ -88,7 +93,7 @@
 @layer base {
   body {
     background-image:
-      radial-gradient(circle at top left, var(--surface-glow), transparent 35%),
+      radial-gradient(circle at top left, var(--top-glow), transparent 35%),
       linear-gradient(180deg, color-mix(in oklab, var(--background) 95%, white) 0%, var(--background) 42%);
   }
 

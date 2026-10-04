@@ -47,10 +47,11 @@ BASELINE_STAGE=e1b pnpm test:baseline
 | `--pillar-ai` | `oklch(0.56 0.16 295)` | `oklch(0.72 0.14 295)` |
 | `--ring` / `--sidebar-ring` | `oklch(0.6 0.111 190)` ⁴ | `oklch(0.79 0.122 190)` ⁴ |
 | `--surface-glow` | α 0.14 → 0.08 | α 0.18 → 0.10 |
+| `--top-glow` (glow do topo, `body`) | `var(--surface-glow)` | `oklch(0.79 0.1 215 / 0.07)` |
 
 ¹ plano mantinha 0.54 (4.43:1 vs muted, já falhava na E0). ² `--accent` light dá 2.05:1 vs background — não serve como gráfico; fica como preenchimento com texto escuro (8.39:1). ³ plano 0.66 → 2.98:1. ⁴ antes `/ 0.55` e `/ 0.4` (light ≈1.5:1 vs background — indicador de foco falhava 1.4.11); agora opaco. `ring-ring/50` e `outline-ring/50` continuam translúcidos (halo); o indicador ≥3:1 é `ring-ring`/`border-ring`.
 
-Fundo: removida a 2ª camada radial do `body`; glow do topo da página α 0.22/0.14 → 0.12/0.08.
+Fundo: removida a 2ª camada radial do `body`; glow do topo da página α 0.22/0.14 → 0.12/0.08. Dark (fechamento G1): h190 sobre charcoal quente compunha em teal/petróleo (pico h≈185) e a camada top-right h150 em oliva (h≈123); agora `--top-glow` h215 α 0.07 + `page.tsx` `dark:` com uma camada h215 α 0.08, sem a top-right. Light e `--surface-glow` (hovers dos cards) inalterados. Comparação: `g1-shots/5-hero-dark-antes-depois.png`.
 
 ## Contraste (tokens, WCAG)
 | Par | Light | Dark | Mín |
@@ -59,19 +60,21 @@ Fundo: removida a 2ª camada radial do `body`; glow do topo da página α 0.22/0
 | muted-foreground / background · card · muted | 5.11 · 5.31 · 4.72 | 8.59 · 7.96 · 7.19 | 4.5 |
 | pillar-web / background · card | 3.44 · 3.57 | 10.41 · 9.65 | 3 |
 | pillar-mobile / background · card | 3.45 · 3.58 | 9.41 · 8.73 | 3 |
-| pillar-product / background · card | 3.22 · 3.35 (muted 2.97) | 10.81 · 10.02 | 3 |
+| pillar-product / background · card | 3.22 · 3.35 (muted 2.97) ⁵ | 10.81 · 10.02 | 3 |
 | pillar-ai / background · card | 4.62 · 4.80 | 7.38 · 6.84 | 3 |
 | ring (foco) / background · card | 3.44 · 3.57 | 10.41 · 9.65 | 3 |
 | accent-foreground / accent | 8.39 | 9.84 | 4.5 |
 
+⁵ **Regra:** `--pillar-product` não pode ser usado como gráfico informativo diretamente sobre `--muted` no light theme. Se o contexto surgir: superfície background/card, ou variante calculada ≥ 3:1. Token inalterado (E2 não o prevê sobre muted). Registrado também em `src/styles/tokens.css` e na spec §paleta.
+
 Teste: `tests/unit/contrast.test.ts` (12 casos). Contraste renderizado (opacidades `/80`, `/88`, superfícies translúcidas): axe `color-contrast` em 8 cenários, zero violações.
 
 ## Overflow (raiz sem clip)
-`overflow-x-clip` removido de `page.tsx`; nenhum clip global substituto. Auditoria de bounds (`findOverflow`) em 320/390/768/1024/1440 × pt-BR/en-US, chromium + webkit: 0 elementos.
+`overflow-x-clip` removido de `page.tsx`; nenhum clip global substituto. Auditoria de bounds (`findOverflow`) em 320/390/400/420/768/1024/1440 × pt-BR/en-US, chromium + webkit: 0 elementos.
 
 | Origem | Correção |
 |---|---|
-| `site-header.tsx` — controles (PT/EN, tema, menu) estouravam 86 px em 320 (e vazavam 17 px do card em 390, invisível ao teste) | card `px-3` (`sm:px-5`); controles `gap-1 shrink-0`; marca `gap-2 min-w-0`; monograma `shrink-0`; nome `truncate` + `display:none` abaixo de 390 px (label redundante ao monograma, spec §5.4). Alvos 44 px mantidos |
+| `site-header.tsx` — controles (PT/EN, tema, menu) estouravam 86 px em 320 (e vazavam 17 px do card em 390, invisível ao teste) | card `px-3` (`sm:px-5`); controles `gap-1 shrink-0`; marca `gap-2 min-w-0`; monograma `shrink-0`; nome `truncate` + `sr-only` abaixo de 25rem/400 px (label redundante ao monograma, spec §5.4; nome acessível completo preservado). Respiro nome↔PT/EN: 6 px em 390 (antes) → 16 px em 400, 36 px em 420 (`g1-shots/6-*`, `7-*`). Alvos 44 px mantidos |
 | `language-switcher.tsx` | `p-0.5` (`sm:p-1`) |
 
 ## Âncoras e foco

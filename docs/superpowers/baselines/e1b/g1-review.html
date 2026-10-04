@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 — revisão de paleta</title>
+<!--
+  Material de revisão do gate G1 (E1a × E1b). Não faz parte do site nem do bundle.
+  Só usa screenshots já gerados: recorta via CSS os full-page do protocolo
+  (pt-BR, reduced motion, viewport 900px de altura). Abrir direto no navegador.
+  Offsets medidos no build E1b; E1a e E1b têm a mesma altura em 1440 (9572px), então os recortes coincidem.
+-->
+<style>
+  :root { --surround: #8c8c8c; --ink: #111; --panel: #a3a3a3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px 64px; background: var(--surround); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 40px 0 12px; padding-top: 12px; border-top: 1px solid #0003; }
+  h3 { font-size: 14px; margin: 20px 0 8px; }
+  p.lead { margin: 0 0 8px; max-width: 80ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  figure { margin: 0; }
+  figcaption { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  figcaption span { font-weight: 400; opacity: .75; }
+  /* Crop window over a full-page screenshot: margin-top % resolves against width, so it scales with the column. */
+  .win { aspect-ratio: var(--w) / var(--h); overflow: hidden; box-shadow: 0 0 0 1px #0004; background: #000; }
+  .win img { display: block; width: 100%; margin-top: calc(-100% * var(--y) / var(--w)); }
+  .zoom { max-width: calc(var(--w) * 2px); }
+  .notes { background: var(--panel); padding: 12px 16px; border-radius: 6px; margin-top: 12px; }
+  .notes ul { margin: 4px 0; padding-left: 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { padding: 6px; text-align: left; vertical-align: top; border-bottom: 1px solid #0002; }
+  th { font-weight: 600; }
+  .sw { display: flex; gap: 8px; align-items: center; }
+  .chip { width: 56px; height: 36px; flex: none; border-radius: 6px; box-shadow: 0 0 0 1px #0003; }
+  code { font-size: 11px; }
+  .na { opacity: .6; }
+  .stack { padding: 16px; border-radius: 8px; }
+  .stack .c { padding: 14px; border-radius: 8px; }
+  .stack .m { padding: 10px; border-radius: 6px; font-size: 12px; }
+  .stack small { display: block; font-size: 11px; margin-bottom: 6px; }
+  .ringdemo { padding: 18px; border-radius: 8px; display: flex; gap: 14px; align-items: center; }
+  .ringdemo button { font: inherit; font-size: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid transparent; }
+  @media (max-width: 900px) { .pair, .quad { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>G1 — Paleta e fundação visual · E1a × E1b</h1>
+  <p class="lead">Coluna esquerda = <b>E1a</b> (<code>5414713</code>), direita = <b>E1b</b> (<code>3ed571e</code>). Fonte: screenshots do protocolo (<code>baselines/{e1a,e1b}/screens</code>, pt-BR, <code>prefers-reduced-motion: reduce</code>, full page), recortados aqui por CSS. Fundo da página cinza neutro (sem matiz) para não enviesar a leitura.</p>
+
+  <h2>Desktop · 1440</h2>
+
+  <h3>Hero — light</h3>
+  <div class="pair">
+    <figure><figcaption>E1a <span>y 0–900</span></figcaption><div class="win" style="--w:1440;--h:900;--y:0"><img src="../e1a/screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b <span>y 0–900</span></figcaption><div class="win" style="--w:1440;--h:900;--y:0"><img src="screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+  </div>
+  <h3>Hero — dark</h3>
+  <div class="pair">
+    <figure><figcaption>E1a</figcaption><div class="win" style="--w:1440;--h:900;--y:0"><img src="../e1a/screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:900;--y:0"><img src="screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+  </div>
+
+  <h3>Experiência — light</h3>
+  <div class="pair">
+    <figure><figcaption>E1a <span>y 1015–2015</span></figcaption><div class="win" style="--w:1440;--h:1000;--y:1015"><img src="../e1a/screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:1015"><img src="screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+  </div>
+  <h3>Experiência — dark</h3>
+  <div class="pair">
+    <figure><figcaption>E1a</figcaption><div class="win" style="--w:1440;--h:1000;--y:1015"><img src="../e1a/screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:1015"><img src="screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+  </div>
+
+  <h3>Capacidades — light</h3>
+  <div class="pair">
+    <figure><figcaption>E1a <span>y 3213–4213</span></figcaption><div class="win" style="--w:1440;--h:1000;--y:3213"><img src="../e1a/screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:3213"><img src="screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+  </div>
+  <h3>Capacidades — dark</h3>
+  <div class="pair">
+    <figure><figcaption>E1a</figcaption><div class="win" style="--w:1440;--h:1000;--y:3213"><img src="../e1a/screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:3213"><img src="screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+  </div>
+
+  <h3>Projetos — light</h3>
+  <div class="pair">
+    <figure><figcaption>E1a <span>y 4573–5573</span></figcaption><div class="win" style="--w:1440;--h:1000;--y:4573"><img src="../e1a/screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:4573"><img src="screens/pt-BR-light-1440.jpg" alt=""></div></figure>
+  </div>
+  <h3>Projetos — dark</h3>
+  <div class="pair">
+    <figure><figcaption>E1a</figcaption><div class="win" style="--w:1440;--h:1000;--y:4573"><img src="../e1a/screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+    <figure><figcaption>E1b</figcaption><div class="win" style="--w:1440;--h:1000;--y:4573"><img src="screens/pt-BR-dark-1440.jpg" alt=""></div></figure>
+  </div>
+
+  <h2>Mobile · 390</h2>
+  <h3>Hero — light (E1a × E1b) · dark (E1a × E1b)</h3>
+  <div class="quad">
+    <figure><figcaption>Light E1a</figcaption><div class="win" style="--w:390;--h:900;--y:0"><img src="../e1a/screens/pt-BR-light-390.jpg" alt=""></div></figure>
+    <figure><figcaption>Light E1b</figcaption><div class="win" style="--w:390;--h:900;--y:0"><img src="screens/pt-BR-light-390.jpg" alt=""></div></figure>
+    <figure><figcaption>Dark E1a</figcaption><div class="win" style="--w:390;--h:900;--y:0"><img src="../e1a/screens/pt-BR-dark-390.jpg" alt=""></div></figure>
+    <figure><figcaption>Dark E1b</figcaption><div class="win" style="--w:390;--h:900;--y:0"><img src="screens/pt-BR-dark-390.jpg" alt=""></div></figure>
+  </div>
+
+  <h3>Header 390 — light (2×)</h3>
+  <div class="pair">
+    <figure class="zoom" style="--w:390"><figcaption>E1a</figcaption><div class="win" style="--w:390;--h:96;--y:0"><img src="../e1a/screens/pt-BR-light-390.jpg" alt=""></div></figure>
+    <figure class="zoom" style="--w:390"><figcaption>E1b <span>texto do nome → PT/EN: 6px; caixas encostadas (0px)</span></figcaption><div class="win" style="--w:390;--h:96;--y:0"><img src="screens/pt-BR-light-390.jpg" alt=""></div></figure>
+  </div>
+  <h3>Header 390 — dark (2×)</h3>
+  <div class="pair">
+    <figure class="zoom" style="--w:390"><figcaption>E1a</figcaption><div class="win" style="--w:390;--h:96;--y:0"><img src="../e1a/screens/pt-BR-dark-390.jpg" alt=""></div></figure>
+    <figure class="zoom" style="--w:390"><figcaption>E1b</figcaption><div class="win" style="--w:390;--h:96;--y:0"><img src="screens/pt-BR-dark-390.jpg" alt=""></div></figure>
+  </div>
+  <h3>Header 320 — light (2×)</h3>
+  <div class="pair">
+    <figure class="zoom" style="--w:320"><figcaption>E1a <span>controles estouram 86px (overflow)</span></figcaption><div class="win" style="--w:320;--h:96;--y:0"><img src="../e1a/screens/pt-BR-light-320.jpg" alt=""></div></figure>
+    <figure class="zoom" style="--w:320"><figcaption>E1b <span>só monograma; nome acessível “DAG Diogo Gulhak — início”</span></figcaption><div class="win" style="--w:320;--h:96;--y:0"><img src="screens/pt-BR-light-320.jpg" alt=""></div></figure>
+  </div>
+
+  <h2>Tokens</h2>
+  <p class="lead">Swatches renderizados com os valores OKLCH reais de <code>src/styles/tokens.css</code> (E1a = <code>5414713</code>, E1b = working tree). Pillars não existiam na E1a.</p>
+  <table>
+    <thead><tr><th>Token</th><th>Light E1a</th><th>Light E1b</th><th>Dark E1a</th><th>Dark E1b</th><th>Contraste E1b (light · dark)</th></tr></thead>
+    <tbody>
+      <tr><th>background</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.985 0.004 95)"></span><code>0.985 0.004 95</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.975 0.006 85)"></span><code>0.975 0.006 85</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.18 0.015 255)"></span><code>0.18 0.015 255</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.17 0.006 60)"></span><code>0.17 0.006 60</code></div></td>
+        <td>—</td></tr>
+      <tr><th>card</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.994 0.004 95)"></span><code>0.994 0.004 95</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.988 0.005 85)"></span><code>0.988 0.005 85</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.225 0.016 255)"></span><code>0.225 0.016 255</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.21 0.007 60)"></span><code>0.21 0.007 60</code></div></td>
+        <td>—</td></tr>
+      <tr><th>muted</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.955 0.006 95)"></span><code>0.955 0.006 95</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.948 0.007 85)"></span><code>0.948 0.007 85</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.255 0.016 255)"></span><code>0.255 0.016 255</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.25 0.007 60)"></span><code>0.25 0.007 60</code></div></td>
+        <td>—</td></tr>
+      <tr><th>muted-foreground</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.54 0.016 248)"></span><code>0.54 0.016 248</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.52 0.016 248)"></span><code>0.52 0.016 248</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.74 0.012 240)"></span><code>0.74 0.012 240</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.75 0.01 70)"></span><code>0.75 0.01 70</code></div></td>
+        <td>bg 5.11 / muted 4.72 · bg 8.59 / muted 7.19</td></tr>
+      <tr><th>accent</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.74 0.111 190)"></span><code>0.74 0.111 190</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.74 0.111 190)"></span><code>inalterado</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.79 0.122 190)"></span><code>0.79 0.122 190</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.79 0.122 190)"></span><code>inalterado</code></div></td>
+        <td>preenchimento; texto sobre ele 8.39 · 9.84</td></tr>
+      <tr><th>pillar-web</th>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.6 0.111 190)"></span><code>0.6 0.111 190</code></div></td>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.79 0.122 190)"></span><code>= accent</code></div></td>
+        <td>3.44 · 10.41</td></tr>
+      <tr><th>pillar-mobile</th>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.6 0.13 160)"></span><code>0.6 0.13 160</code></div></td>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.76 0.13 160)"></span><code>0.76 0.13 160</code></div></td>
+        <td>3.45 · 9.41</td></tr>
+      <tr><th>pillar-product</th>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.64 0.14 70)"></span><code>0.64 0.14 70</code></div></td>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.82 0.13 78)"></span><code>0.82 0.13 78</code></div></td>
+        <td>3.22 (<b>muted 2.97 — proibido sobre muted</b>) · 10.81</td></tr>
+      <tr><th>pillar-ai</th>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.56 0.16 295)"></span><code>0.56 0.16 295</code></div></td>
+        <td class="na">—</td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.72 0.14 295)"></span><code>0.72 0.14 295</code></div></td>
+        <td>4.62 · 7.38</td></tr>
+      <tr><th>focus ring</th>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.73 0.11 190 / 0.55)"></span><code>0.73 0.11 190 / .55</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.6 0.111 190)"></span><code>0.6 0.111 190</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.79 0.122 190 / 0.4)"></span><code>0.79 0.122 190 / .4</code></div></td>
+        <td><div class="sw"><span class="chip" style="background:oklch(0.79 0.122 190)"></span><code>0.79 0.122 190</code></div></td>
+        <td>3.44 (E1a ≈1.5) · 10.41</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Hierarquia background → card → muted · pillars em contexto · foco</h3>
+  <div class="quad">
+    <div class="stack" style="background:oklch(0.985 0.004 95);color:oklch(0.235 0.02 250)"><small>Light E1a · bg</small>
+      <div class="c" style="background:oklch(0.994 0.004 95);box-shadow:0 0 0 1px oklch(0.89 0.01 95)"><small>card</small><div class="m" style="background:oklch(0.955 0.006 95);color:oklch(0.54 0.016 248)">muted · muted-foreground</div></div></div>
+    <div class="stack" style="background:oklch(0.975 0.006 85);color:oklch(0.235 0.02 250)"><small>Light E1b · bg</small>
+      <div class="c" style="background:oklch(0.988 0.005 85);box-shadow:0 0 0 1px oklch(0.885 0.01 85)"><small>card</small><div class="m" style="background:oklch(0.948 0.007 85);color:oklch(0.52 0.016 248)">muted · muted-foreground</div></div></div>
+    <div class="stack" style="background:oklch(0.18 0.015 255);color:oklch(0.955 0.008 95)"><small>Dark E1a · bg</small>
+      <div class="c" style="background:oklch(0.225 0.016 255);box-shadow:0 0 0 1px oklch(1 0 0 / 0.09)"><small>card</small><div class="m" style="background:oklch(0.255 0.016 255);color:oklch(0.74 0.012 240)">muted · muted-foreground</div></div></div>
+    <div class="stack" style="background:oklch(0.17 0.006 60);color:oklch(0.955 0.008 95)"><small>Dark E1b · bg</small>
+      <div class="c" style="background:oklch(0.21 0.007 60);box-shadow:0 0 0 1px oklch(1 0 0 / 0.09)"><small>card</small><div class="m" style="background:oklch(0.25 0.007 60);color:oklch(0.75 0.01 70)">muted · muted-foreground</div></div></div>
+  </div>
+  <div class="pair" style="margin-top:12px">
+    <div class="ringdemo" style="background:oklch(0.975 0.006 85);color:oklch(0.235 0.02 250)">
+      <small>Light E1b</small>
+      <svg width="200" height="28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="oklch(0.6 0.111 190)"/><circle cx="60" cy="14" r="9" fill="oklch(0.6 0.13 160)"/><circle cx="106" cy="14" r="9" fill="oklch(0.64 0.14 70)"/><circle cx="152" cy="14" r="9" fill="oklch(0.56 0.16 295)"/></svg>
+      <button style="background:oklch(0.988 0.005 85);color:inherit;box-shadow:0 0 0 2px oklch(0.975 0.006 85),0 0 0 4px oklch(0.6 0.111 190)">foco</button>
+      <span style="background:oklch(0.948 0.007 85);padding:6px 10px;border-radius:6px;display:flex;gap:6px;align-items:center"><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="oklch(0.64 0.14 70)"/></svg><small style="margin:0">product sobre muted (2.97 ✗)</small></span>
+    </div>
+    <div class="ringdemo" style="background:oklch(0.17 0.006 60);color:oklch(0.955 0.008 95)">
+      <small>Dark E1b</small>
+      <svg width="200" height="28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="oklch(0.79 0.122 190)"/><circle cx="60" cy="14" r="9" fill="oklch(0.76 0.13 160)"/><circle cx="106" cy="14" r="9" fill="oklch(0.82 0.13 78)"/><circle cx="152" cy="14" r="9" fill="oklch(0.72 0.14 295)"/></svg>
+      <button style="background:oklch(0.21 0.007 60);color:inherit;box-shadow:0 0 0 2px oklch(0.17 0.006 60),0 0 0 4px oklch(0.79 0.122 190)">foco</button>
+    </div>
+  </div>
+
+  <h2>Medições de apoio (não são recomendação)</h2>
+  <div class="notes">
+    <ul>
+      <li><b>Glow no topo, dark 1440</b> (média OKLCH de 24×24 px nos screenshots): E1a topo-meio <code>L .298 C .030 h 221</code> → E1b <code>L .253 C .010 h 169</code>; canto esq. E1a <code>h 197 C .054</code> → E1b <code>h 186 C .031</code>; fundo fora do glow (y 3150) E1a <code>h 245</code> → E1b <code>L .183 C .004 h 85</code>. O cyan (h 190) a α baixa sobre charcoal quente (h 60) mistura para h ≈ 161–175 — é a origem do tom esverdeado. Croma do topo caiu ~⅔.</li>
+      <li><b>Glow no topo, light 1440:</b> topo-meio E1a <code>C .012 h 178</code> → E1b <code>C .007 h 141</code>; fundo fora do glow E1a <code>L .982 h 106</code> → E1b <code>L .976 C .005 h 95</code>.</li>
+      <li><b>Degraus de superfície (L):</b> light E1a bg .985 → card .994 (+.009) → muted .955 (−.030); light E1b .975 → .988 (+.013) → .948 (−.027). Dark E1a .18 → .225 → .255; dark E1b .17 → .21 → .25 (+.04 por degrau).</li>
+      <li><b>Header 390:</b> texto “Diogo Gulhak” termina em x 165, PT/EN começa em x 171 (6 px); em 400 px → 16 px, em 420 px → 36 px. Abaixo de 390 o nome vira <code>sr-only</code>.</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

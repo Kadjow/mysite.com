@@ -38,6 +38,7 @@ export const ptBR = {
       closeMenu: "Fechar menu",
       primaryNavigation: "Navegação principal",
       skipToContent: "Pular para o conteúdo",
+      homeLink: "início",
     },
   },
   navigation: {

@@ -97,6 +97,7 @@ export type SiteContent = {
       closeMenu: string;
       primaryNavigation: string;
       skipToContent: string;
+      homeLink: string;
     };
   };
   navigation: {
