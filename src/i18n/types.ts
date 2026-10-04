@@ -115,6 +115,11 @@ export type SiteContent = {
     title: string;
     subtitle: string;
     profilePhotoAlt: string;
+    instrument: {
+      caption: string;
+      phases: { idea: string; build: string; release: string; evolve: string };
+      pillars: Record<"web" | "mobile" | "product" | "ai", { label: string; destination: string }>;
+    };
   };
   proofs: {
     ariaLabel: string;

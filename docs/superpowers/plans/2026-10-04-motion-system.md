@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-04-motion-system-design.md` — fonte de verdade. Toda referência `§x.y` abaixo aponta para ela.
 
+> **Milestone Mode — continuous execution with internal gates (a partir de 2026-10-04, após o commit de fechamento do G1).** E2a → E8 são um único milestone. Os gates (GATE HERO, G4, G5, G7, G8, G9, Gate B/C/D, Gate Final) passam a ser **gates de validação, não de autorização**: implementa → testa → revisa (orquestrador Opus) → gera evidência em `docs/superpowers/baselines/<etapa>/` → se verde, segue. Parada só por: gate vermelho após tentativa razoável de correção; decisão visual/conceitual não resolvida pela spec; risco destrutivo; nova dependência de runtime; orçamento estourado sem correção segura; conflito spec × implementação. Decisões de "validação visual" são fechadas pelo orquestrador contra a spec e registradas no README da etapa. G5 (trilha de formação) fica no padrão da spec: **fora**. Commits locais por checkpoint; nenhum push. Recuperação após interrupção: último commit = último gate verde.
+
 ## Global Constraints
 
 - Zero dependências novas de **runtime**. Novas devDependencies permitidas: `@playwright/test`, `@axe-core/playwright` (e nada mais).

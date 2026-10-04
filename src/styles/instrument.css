@@ -1,0 +1,197 @@
+/* =========================================================
+ * Hero instrument — STRUCTURE (E2a).
+ * Everything here is the final, static state: it is what no-JS and reduced motion see.
+ * Motion lives in the second half of this file (added in E2b).
+ * ========================================================= */
+
+/* ---------- Layout ---------- */
+.hero-instrument {
+  margin: 0 auto;
+  width: min(84vw, 22rem);
+}
+@media (min-width: 768px) {
+  .hero-instrument { width: 22rem; }
+}
+@media (min-width: 1024px) {
+  /* Intentional bleed (data-bleed on the stage): up to ~2rem past the container. */
+  .hero-instrument { width: 34rem; margin-right: -2rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-instrument { width: min(60vh, 18rem); }
+}
+
+.instrument-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --phase-rest: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+}
+.instrument-square {
+  position: relative;
+  width: 100%;
+}
+.instrument-body {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1; /* reserved in SSR: no layout shift */
+}
+.instrument-rotor,
+.instrument-layer {
+  position: absolute;
+  inset: 0;
+}
+.instrument-layer svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- Static state ---------- */
+.instrument-dots {
+  inset: 6%;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 22%, transparent) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle, black 45%, transparent 72%);
+}
+[data-layer="graduation"] line {
+  stroke: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+  stroke-width: 1;
+}
+[data-layer="graduation"] line[data-major] {
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+}
+@media (max-width: 1023px) {
+  [data-layer="graduation"] line[data-fine] { display: none; }
+}
+
+[data-phase] {
+  fill: none;
+  stroke: var(--phase-rest);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+[data-phase-glow] {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  opacity: 0;
+}
+[data-phase-glow="evolve"] { opacity: 1; } /* parked on "evolução" */
+[data-closure] {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.25;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+[data-layer="playhead"] { rotate: 315deg; } /* parked on "evolução" */
+[data-layer="playhead"] circle { fill: var(--accent); }
+
+[data-node] [data-dot] { fill: color-mix(in oklab, var(--muted-foreground) 70%, transparent); }
+[data-node] [data-halo] { fill: color-mix(in oklab, var(--node-accent) 20%, transparent); opacity: 0; }
+[data-node] [data-connect] {
+  stroke: var(--node-accent);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.instrument-photo {
+  position: absolute;
+  inset: 24.545%; /* (center − radius.photo) / viewBox = (220 − 112) / 440. Recompute if G2 changes the radius. */
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.instrument-phase-labels {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.instrument-phase-labels li {
+  position: absolute;
+  translate: -50% -50%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.instrument-phase-labels li[data-phase-label="evolve"] { color: var(--foreground); }
+
+/* Pillars: floating labels (md+), chips row (base). One DOM, one a11y representation.
+   Interactive labels never disappear: they reflow as chips instead. */
+.instrument-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.instrument-pillars a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+}
+.instrument-pillars a::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--node-accent);
+}
+.instrument-pillars a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .instrument-pillars {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+  .instrument-pillars li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    translate: 4px -50%;
+    pointer-events: auto;
+  }
+  .instrument-pillars li[data-side="start"] { translate: calc(-100% - 4px) -50%; }
+  .instrument-pillars a {
+    border-color: transparent;
+    background: transparent;
+    padding: 0 0.5rem;
+  }
+  .instrument-pillars a::before { display: none; }
+}
+
+/* ---------- Forced colors ---------- */
+@media (forced-colors: active) {
+  :is([data-phase], [data-phase-glow], [data-closure], [data-connect], [data-layer="graduation"] line) { stroke: CanvasText; }
+  :is([data-dot], [data-layer="playhead"] circle) { fill: Highlight; }
+  .instrument-dots { display: none; }
+}

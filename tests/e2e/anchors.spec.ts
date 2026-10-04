@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { headerBottom } from "./fixtures";
 
 const NAV_TARGETS = ["#experiencia", "#capacidades", "#projetos", "#como-penso", "#sobre", "#contato"];
-const CONTENT_TARGETS = ["#uniguacu", "#atlas", "#slingui", "#devbox"];
+const CONTENT_TARGETS = ["#uniguacu", "#atlas", "#slingui", "#devbox", "#clawdex", "#capacidades-product"];
 
 test.use({ viewport: { width: 1440, height: 900 } });
 

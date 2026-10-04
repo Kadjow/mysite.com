@@ -40,7 +40,7 @@ export function SelectedProjectCard({ project, labels }: SelectedProjectCardProp
 
   return (
     <Card
-      id={project.key === "devbox" ? "devbox" : undefined}
+      id={project.key === "devbox" || project.key === "clawdex" ? project.key : undefined}
       className={cn(
         "surface-card relative h-full overflow-hidden rounded-[2rem] py-0 transition-[transform,border-color,box-shadow] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
         featured && "mesh-border",

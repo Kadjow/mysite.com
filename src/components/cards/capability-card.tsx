@@ -13,6 +13,7 @@ type CapabilityCardProps = {
   icon: LucideIcon;
   evidenceLabel: string;
   deepeningLabel?: string;
+  id?: string;
 };
 
 export function CapabilityCard({
@@ -20,9 +21,11 @@ export function CapabilityCard({
   icon: Icon,
   evidenceLabel,
   deepeningLabel,
+  id,
 }: CapabilityCardProps) {
   return (
     <Card
+      id={id}
       className={cn(
         "surface-card h-full rounded-[1.9rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
         deepeningLabel && "border-dashed border-accent/40 bg-background/40",

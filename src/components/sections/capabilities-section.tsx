@@ -41,6 +41,7 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
               <CapabilityCard
                 capability={capabilities.items[key]}
                 icon={iconMap[key]}
+                id={key === "product" ? "capacidades-product" : undefined}
                 evidenceLabel={capabilities.labels.evidence}
               />
             </Reveal>

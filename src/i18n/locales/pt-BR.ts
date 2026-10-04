@@ -58,6 +58,17 @@ export const ptBR = {
     subtitle:
       "Tenho experiência construindo aplicações mobile, SaaS e integrações entre sistemas — da implementação ao release. Trabalho com engenharia olhando também para produto, evolução e manutenção. Hoje aprofundo minha atuação em IA aplicada e developer tooling.",
     profilePhotoAlt: "Foto profissional de Diogo Arthur Gulhak",
+    instrument: {
+      caption:
+        "Ciclo de trabalho: ideia, build, release e evolução, aplicado a web, mobile, produto e IA.",
+      phases: { idea: "ideia", build: "build", release: "release", evolve: "evolução" },
+      pillars: {
+        web: { label: "Web", destination: "ver experiência na UNIGUAÇU" },
+        mobile: { label: "Mobile", destination: "ver experiência na Atlas" },
+        product: { label: "Produto", destination: "ver capacidade de Product Engineering" },
+        ai: { label: "IA", destination: "ver projeto ClawDex" },
+      },
+    },
   },
   proofs: {
     ariaLabel: "Provas rápidas",

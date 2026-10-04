@@ -58,6 +58,17 @@ export const enUS = {
     subtitle:
       "I've built mobile apps, SaaS products, and integrations between systems — from implementation to release. I approach engineering with product, evolution, and maintenance in mind. Right now I'm deepening my work in applied AI and developer tooling.",
     profilePhotoAlt: "Professional photo of Diogo Arthur Gulhak",
+    instrument: {
+      caption:
+        "Work cycle: idea, build, release and evolve, applied to web, mobile, product and AI.",
+      phases: { idea: "idea", build: "build", release: "release", evolve: "evolve" },
+      pillars: {
+        web: { label: "Web", destination: "see experience at UNIGUAÇU" },
+        mobile: { label: "Mobile", destination: "see experience at Atlas" },
+        product: { label: "Product", destination: "see Product Engineering capability" },
+        ai: { label: "AI", destination: "see the ClawDex project" },
+      },
+    },
   },
   proofs: {
     ariaLabel: "Quick proof",
