@@ -1,6 +1,10 @@
 import type { SiteContent } from "@/i18n/types";
 
 export const ptBR = {
+  time: {
+    months: ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."],
+    present: "atual",
+  },
   site: {
     metadata: {
       title: "Diogo Arthur Gulhak | Software Engineer",
@@ -108,10 +112,16 @@ export const ptBR = {
       takeaway: "O que levo",
       visitSite: "uniscale.tec.br",
     },
+    map: {
+      caption: "Mapa temporal da trajetória: períodos reais, com experiências que coexistiram em trilhas paralelas.",
+      legendEngineering: "Engenharia",
+      legendOperations: "Operação e marketing",
+      now: "agora",
+      names: { gocoffee: "Go Coffee", marcondes: "Marcondes", atlas: "Atlas", slingui: "Slingui", uniguacu: "UNIGUAÇU" },
+    },
     current: {
       role: "Desenvolvedor de Sistemas e Aplicações Pleno",
       company: "Faculdade UNIGUAÇU · UniScale",
-      period: "mai. 2026 – atual",
       location: "Cascavel-PR, presencial",
       summary:
         "Faço parte do time UniScale, que organiza processos, integra sistemas e desenvolve soluções digitais sob medida.",
@@ -135,7 +145,6 @@ export const ptBR = {
     atlas: {
       role: "Software Engineer (Mobile Flutter)",
       company: "Atlas",
-      period: "nov. 2024 – mai. 2026",
       location: "Remoto",
       context:
         "Edtech. Apps mobile usados diariamente por alunos de redes escolares, em um ecossistema que precisava atender clientes diferentes.",
@@ -172,7 +181,6 @@ export const ptBR = {
     slingui: {
       role: "Desenvolvedor Web (Angular)",
       company: "Slingui",
-      period: "jan. 2025 – mar. 2026",
       location: "Meio período, remoto",
       summary:
         "SaaS multi-tenant de edtech para escolas de idiomas, com atuação em fluxos críticos como onboarding, autenticação e navegação.",
@@ -199,7 +207,6 @@ export const ptBR = {
         marcondes: {
           role: "Traffic Manager",
           company: "Marcondes Comunicação",
-          period: "fev. – ago. 2024",
           summary:
             "Campanhas no Google Ads e no Meta Ads, Google Analytics, testes A/B em anúncios e landing pages, ajustes em WordPress.",
           takeaway:
@@ -208,7 +215,6 @@ export const ptBR = {
         gocoffee: {
           role: "Barista",
           company: "Go Coffee",
-          period: "nov. 2022 – dez. 2024",
           summary:
             "Gestão das operações da manhã, treinamento de baristas, estoque e atendimento.",
           takeaway:

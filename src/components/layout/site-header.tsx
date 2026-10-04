@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Menu, MessageCircleMore, X } from "lucide-react";
 
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
@@ -16,6 +16,9 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ content, locale }: SiteHeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+  const [indicator, setIndicator] = useState<{ x: number; width: number } | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const navItems = [
     { label: content.navigation.items.experience, href: "#experiencia" },
     { label: content.navigation.items.capabilities, href: "#capacidades" },
@@ -29,6 +32,37 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
     closeMenu: mobileMenuCloseLabel,
     primaryNavigation: mobileNavigationLabel,
   } = content.common.accessibility;
+
+  // Active section: one observer on the sections the nav points to; no layout reads on scroll.
+  useEffect(() => {
+    const sections = ["#experiencia", "#capacidades", "#projetos", "#como-penso", "#sobre", "#contato"]
+      .map((href) => document.querySelector<HTMLElement>(href))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (visible) setActiveHref(`#${visible.target.id}`);
+      },
+      // A thin band around the middle of the viewport decides which section is "current".
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // The indicator is measured only when the active section (or the nav's width) changes, never on scroll.
+  const measure = useCallback(() => {
+    const link = activeHref ? navRef.current?.querySelector<HTMLAnchorElement>(`a[href="${activeHref}"]`) : null;
+    setIndicator(link ? { x: link.offsetLeft, width: link.offsetWidth } : null);
+  }, [activeHref]);
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure, locale]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) {
@@ -98,16 +132,24 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
               </span>
             </a>
 
-            <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
+            <nav ref={navRef} className="relative hidden items-center gap-4 lg:flex xl:gap-6">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+                  aria-current={activeHref === item.href ? "location" : undefined}
+                  className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:text-foreground"
                 >
                   {item.label}
                 </a>
               ))}
+              {indicator ? (
+                <span
+                  aria-hidden="true"
+                  className="nav-indicator"
+                  style={{ transform: `translateX(${indicator.x}px)`, width: indicator.width }}
+                />
+              ) : null}
             </nav>
 
             <div className="flex shrink-0 items-center gap-1 sm:gap-3">
@@ -168,7 +210,8 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      aria-current={activeHref === item.href ? "location" : undefined}
+                      className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted aria-[current=location]:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       {item.label}

@@ -20,7 +20,6 @@ type Capability = {
 export type ExperienceCopy = {
   role: string;
   company: string;
-  period: string;
   location: string;
   summary: string;
   highlights: string[];
@@ -30,7 +29,6 @@ export type ExperienceCopy = {
 export type EarlierExperienceCopy = {
   role: string;
   company: string;
-  period: string;
   summary: string;
   takeaway: string;
 };
@@ -71,6 +69,7 @@ export type CommunityCopy = {
 };
 
 export type SiteContent = {
+  time: { months: string[]; present: string };
   site: {
     metadata: {
       title: string;
@@ -143,11 +142,18 @@ export type SiteContent = {
       takeaway: string;
       visitSite: string;
     };
+    map: {
+      caption: string;
+      legendEngineering: string;
+      legendOperations: string;
+      now: string;
+      /** Short proper names for the bars; the full company names stay in the cards. */
+      names: Record<"gocoffee" | "marcondes" | "atlas" | "slingui" | "uniguacu", string>;
+    };
     current: ExperienceCopy;
     atlas: {
       role: string;
       company: string;
-      period: string;
       location: string;
       context: string;
       challenges: string[];

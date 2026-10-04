@@ -1,0 +1,319 @@
+/* =========================================================
+ * Section-level graphics (E3+): proof rail, career map, header indicator.
+ * Same rules as the Hero: final state by default; motion only under html[data-js][data-motion="full"];
+ * no complex :is() as the rightmost compound under html[data-...] (document-wide invalidation).
+ * ========================================================= */
+
+/* ---------- Career map ---------- */
+.career-map { margin: 0; }
+.career-map__plot {
+  --row: 3.25rem;
+  --pad: 2.6rem; /* room above/below the lanes for labels of bars too short to hold their own text */
+  --axis: 1.75rem;
+  position: relative;
+  height: calc(var(--lanes) * var(--row) + var(--pad) * 2 + var(--axis));
+  border-top: 1px solid var(--border);
+}
+.career-map__years { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.career-map__years li {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 100%);
+  display: flex;
+  align-items: flex-end;
+  border-left: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+}
+.career-map__years span { padding: 0 0 0.35rem 0.35rem; }
+.career-map__years .career-map__now {
+  left: auto;
+  right: 0;
+  border-left: 0;
+  border-right: 1px dashed var(--muted-foreground);
+  text-transform: uppercase;
+}
+.career-map__years .career-map__now span { padding: 0 0.35rem 0.35rem 0; }
+
+.career-map__bars {
+  position: absolute;
+  inset: var(--pad) 0 calc(var(--pad) + var(--axis));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.career-map__bars li {
+  position: absolute;
+  /* 1px inset on each side keeps bars that share a month boundary (Go Coffee → Slingui) visibly distinct. */
+  left: calc(var(--start) * 100% + 1px);
+  width: calc(var(--len) * 100% - 2px);
+  top: calc(var(--lane) * var(--row) + 0.25rem);
+  height: calc(var(--row) - 0.5rem);
+}
+.career-map__bars a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  color: var(--foreground);
+  /* Bars narrower than their text get an outside label (below): decided by the bar's own width. */
+  container-type: inline-size;
+}
+/* The bar graphic is a pseudo-element so it can grow without distorting the text. */
+.career-map__bars a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--foreground);
+  border-radius: 0.6rem;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  transform-origin: left center;
+}
+.career-map__bars li[data-kind="operations"] a::before {
+  border-style: dashed;
+  border-color: var(--muted-foreground);
+  background: transparent;
+}
+.career-map__bars li[data-current] a::before {
+  border-color: var(--pillar-web);
+  background: color-mix(in oklab, var(--pillar-web) 14%, transparent);
+  /* Open end: the bar runs into "now". */
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.career-map__bars li[data-current] a::after {
+  content: "";
+  position: absolute;
+  right: -0.35rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.9rem;
+  translate: 0 -50%;
+  background: var(--pillar-web);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.career-map__bars a:hover::before { background: color-mix(in oklab, var(--foreground) 13%, transparent); }
+.career-map__bars li[data-kind="operations"] a:hover::before { background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+.career-map__bars li[data-current] a:hover::before { background: color-mix(in oklab, var(--pillar-web) 24%, transparent); }
+.career-map__bars a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 0.6rem; }
+
+.career-map__text { display: grid; min-width: 0; line-height: 1.25; }
+.career-map__name { font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.career-map__period {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.career-map__sweep { display: none; }
+
+.career-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.career-map__legend [data-kind]::before {
+  content: "";
+  display: inline-block;
+  inline-size: 1.25rem;
+  block-size: 0;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--foreground);
+}
+.career-map__legend [data-kind="operations"]::before { border-top-style: dashed; border-color: var(--muted-foreground); }
+
+@media (min-width: 768px) {
+  /* A bar narrower than ~9.5rem hangs its label outside, in the reserved margin: above for the first lane,
+     below for the others, anchored to the side that is free (the current bar ends at "now": right). */
+  @container (max-width: 9.5rem) {
+    .career-map__text { position: absolute; width: max-content; max-width: 15rem; }
+    .career-map__bars li[data-label="above"] .career-map__text { bottom: calc(100% + 0.3rem); }
+    .career-map__bars li[data-label="below"] .career-map__text { top: calc(100% + 0.3rem); }
+    .career-map__bars li[data-anchor="start"] .career-map__text { left: 0; }
+    .career-map__bars li[data-anchor="end"] .career-map__text { right: 0.5rem; text-align: right; }
+  }
+}
+
+/* Mobile: vertical axis, lanes as columns sized in % of the container (no fixed widths: 320px safe). */
+@media (max-width: 767px) {
+  .career-map__plot {
+    --gutter: 2.75rem;
+    height: calc(var(--months) * 0.625rem);
+    border-top: 0;
+    margin-bottom: 0.5rem;
+  }
+  .career-map__years li {
+    top: calc(var(--at) * 100%);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    display: block;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .career-map__years span { display: block; width: var(--gutter); padding: 0.15rem 0 0; }
+  .career-map__years .career-map__now {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 1px dashed var(--muted-foreground);
+  }
+  .career-map__years .career-map__now span { padding: 0 0 0.15rem; }
+  .career-map__bars { inset: 0 0 0 var(--gutter); }
+  .career-map__bars li {
+    left: calc(var(--lane) * 100% / var(--lanes));
+    width: calc(100% / var(--lanes) - 0.5rem);
+    top: calc(var(--start) * 100% + 1px);
+    height: max(44px, calc(var(--len) * 100% - 2px));
+  }
+  .career-map__bars a { align-items: flex-start; padding: 0.35rem 0.5rem; }
+  .career-map__bars a::before { transform-origin: center top; }
+  .career-map__text { overflow-wrap: anywhere; }
+  .career-map__name { white-space: normal; }
+  .career-map__period { white-space: normal; }
+  .career-map__bars li[data-current] a::before {
+    border-right: 1px solid var(--pillar-web);
+    border-bottom: 0;
+    border-radius: 0.6rem 0.6rem 0 0;
+  }
+  .career-map__bars li[data-current] a::after {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -0.35rem;
+    width: 0.9rem;
+    height: 0.5rem;
+    translate: -50% 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+}
+
+/* Motion (L2): bars grow from their start in start-date order; one temporal sweep (md+). */
+html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 0 1; }
+html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__text { opacity: 0; }
+html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__bars a::before {
+  transition: scale var(--motion-draw) var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms);
+}
+html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__text {
+  transition: opacity var(--motion-base) var(--ease-out);
+  transition-delay: calc(var(--i) * 120ms + 350ms);
+}
+@media (max-width: 767px) {
+  html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 1 0; }
+}
+@keyframes career-sweep {
+  from { translate: -100% 0; opacity: 1; }
+  85% { opacity: 1; }
+  to { translate: 0 0; opacity: 0; }
+}
+@media (min-width: 768px) {
+  html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__sweep {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__sweep span {
+    position: absolute;
+    inset: 0;
+    border-right: 1px solid var(--pillar-web);
+    animation: career-sweep 1400ms linear both;
+  }
+}
+@media (forced-colors: active) {
+  .career-map__bars a::before { border-color: CanvasText; background: Canvas; }
+  .career-map__bars li[data-current] a::before { border-color: Highlight; }
+  .career-map__bars li[data-current] a::after { background: Highlight; }
+}
+
+/* ---------- Proof rail ---------- */
+.proof-rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--border);
+}
+@media (min-width: 768px) {
+  .proof-rail { grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr)); } /* G7: asymmetry */
+}
+.proof-rail li { position: relative; border-left: 1px solid var(--border); }
+.proof-rail li:nth-child(odd) { border-left: 0; }
+@media (min-width: 768px) {
+  .proof-rail li:nth-child(odd) { border-left: 1px solid var(--border); }
+  .proof-rail li:first-child { border-left: 0; }
+}
+@media (max-width: 767px) {
+  .proof-rail li:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}
+.proof-rail li::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--pillar-web);
+  transform-origin: left;
+}
+.proof-rail a {
+  display: flex;
+  height: 100%;
+  min-height: 44px;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1rem 1.25rem;
+}
+.proof-rail a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.proof-rail__value { font-size: 1.65rem; font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: var(--foreground); }
+@media (min-width: 640px) { .proof-rail__value { font-size: 1.875rem; } }
+.proof-rail__label { font-size: 0.875rem; font-weight: 500; color: var(--foreground); }
+.proof-rail__context { font-size: 0.875rem; color: var(--muted-foreground); }
+.proof-rail__destination {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proof-rail a:hover .proof-rail__destination,
+  .proof-rail a:focus-visible .proof-rail__destination { opacity: 1; }
+  html[data-motion="full"] .proof-rail__destination { transition: opacity var(--motion-quick) var(--ease-out); }
+}
+/* Receives the Hero handoff: the top hairline of each segment draws on entry. */
+html[data-js][data-motion="full"] .proof-rail[data-reveal="pending"] li::before { scale: 0 1; }
+html[data-js][data-motion="full"] .proof-rail[data-reveal="in"] li::before {
+  transition: scale var(--motion-draw) var(--ease-out);
+  transition-delay: calc(var(--i) * var(--stagger-step));
+}
+
+/* ---------- Header active indicator ---------- */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -0.55rem;
+  height: 1px;
+  background: var(--pillar-web);
+}
+html[data-motion="full"] .nav-indicator {
+  transition: transform var(--motion-base) var(--ease-out), width var(--motion-base) var(--ease-out);
+}

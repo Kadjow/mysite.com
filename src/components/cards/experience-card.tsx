@@ -78,6 +78,7 @@ type ExperienceCardProps = {
   id: string;
   icon: LucideIcon;
   experience: ExperienceCopy;
+  period: string;
   badge?: string;
   wide?: boolean;
   testimonial?: SiteContent["experience"]["slingui"]["testimonial"];
@@ -88,6 +89,7 @@ export function ExperienceCard({
   id,
   icon,
   experience,
+  period,
   badge,
   wide = false,
   testimonial,
@@ -100,7 +102,7 @@ export function ExperienceCard({
           icon={icon}
           company={experience.company}
           role={experience.role}
-          meta={`${experience.period} · ${experience.location}`}
+          meta={`${period} · ${experience.location}`}
           badge={badge}
         />
 
@@ -139,10 +141,11 @@ export function ExperienceCard({
 type AtlasCaseCardProps = {
   icon: LucideIcon;
   atlas: SiteContent["experience"]["atlas"];
+  period: string;
   labels: ExperienceLabels;
 };
 
-export function AtlasCaseCard({ icon, atlas, labels }: AtlasCaseCardProps) {
+export function AtlasCaseCard({ icon, atlas, period, labels }: AtlasCaseCardProps) {
   return (
     <Card id="atlas" className={cn(cardClassName, "mesh-border")}>
       <CardContent className="space-y-5 px-4 py-5 sm:space-y-6 sm:px-7 sm:py-7">
@@ -150,7 +153,7 @@ export function AtlasCaseCard({ icon, atlas, labels }: AtlasCaseCardProps) {
           icon={icon}
           company={atlas.company}
           role={atlas.role}
-          meta={`${atlas.period} · ${atlas.location}`}
+          meta={`${period} · ${atlas.location}`}
           badge={labels.case}
         />
 
@@ -181,7 +184,7 @@ export function AtlasCaseCard({ icon, atlas, labels }: AtlasCaseCardProps) {
 type EarlierExperienceCardProps = {
   title: string;
   description: string;
-  items: EarlierExperienceCopy[];
+  items: Array<EarlierExperienceCopy & { id: string; period: string }>;
   takeawayLabel: string;
 };
 
@@ -201,7 +204,7 @@ export function EarlierExperienceCard({
 
         <ul className="divide-y divide-border/70">
           {items.map((item) => (
-            <li key={item.company} className="space-y-2 py-4 first:pt-0 last:pb-0">
+            <li key={item.company} id={item.id} className="space-y-2 py-4 first:pt-0 last:pb-0">
               <div>
                 <p className="text-sm font-semibold text-foreground">
                   {item.role} · {item.company}

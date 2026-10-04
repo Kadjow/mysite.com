@@ -1,6 +1,10 @@
 import type { SiteContent } from "../types";
 
 export const enUS = {
+  time: {
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    present: "present",
+  },
   site: {
     metadata: {
       title: "Diogo Arthur Gulhak | Software Engineer",
@@ -108,10 +112,16 @@ export const enUS = {
       takeaway: "What I carry",
       visitSite: "uniscale.tec.br",
     },
+    map: {
+      caption: "Career timeline: real periods, with overlapping roles shown in parallel lanes.",
+      legendEngineering: "Engineering",
+      legendOperations: "Operations and marketing",
+      now: "now",
+      names: { gocoffee: "Go Coffee", marcondes: "Marcondes", atlas: "Atlas", slingui: "Slingui", uniguacu: "UNIGUAÇU" },
+    },
     current: {
       role: "Systems and Applications Developer (Mid-level)",
       company: "Faculdade UNIGUAÇU · UniScale",
-      period: "May 2026 – present",
       location: "Cascavel, Brazil · on-site",
       summary:
         "I'm part of the UniScale team, which organizes processes, integrates systems, and builds custom digital solutions.",
@@ -135,7 +145,6 @@ export const enUS = {
     atlas: {
       role: "Software Engineer (Mobile Flutter)",
       company: "Atlas",
-      period: "Nov 2024 – May 2026",
       location: "Remote",
       context:
         "Edtech. Mobile apps used daily by students in school networks, within an ecosystem that had to serve different clients.",
@@ -172,7 +181,6 @@ export const enUS = {
     slingui: {
       role: "Web Developer (Angular)",
       company: "Slingui",
-      period: "Jan 2025 – Mar 2026",
       location: "Part-time, remote",
       summary:
         "Multi-tenant edtech SaaS for language schools, working on critical flows such as onboarding, authentication, and navigation.",
@@ -199,7 +207,6 @@ export const enUS = {
         marcondes: {
           role: "Traffic Manager",
           company: "Marcondes Comunicação",
-          period: "Feb – Aug 2024",
           summary:
             "Google Ads and Meta Ads campaigns, Google Analytics, A/B tests on ads and landing pages, WordPress adjustments.",
           takeaway:
@@ -208,7 +215,6 @@ export const enUS = {
         gocoffee: {
           role: "Barista",
           company: "Go Coffee",
-          period: "Nov 2022 – Dec 2024",
           summary:
             "Ran morning operations, trained baristas, managed inventory, and served customers.",
           takeaway:

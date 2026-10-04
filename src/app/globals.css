@@ -4,6 +4,7 @@
 @import "../styles/tokens.css";
 @import "../styles/motion.css";
 @import "../styles/instrument.css";
+@import "../styles/sections.css";
 
 @custom-variant dark (&:is(.dark *));
 
