@@ -25,10 +25,14 @@ export function RevealObserver() {
     }
     if (target && window.scrollY === 0 && target.getBoundingClientRect().top > 0) target.scrollIntoView();
 
-    for (const el of document.querySelectorAll<HTMLElement>('[data-reveal=""]')) {
-      if (isInViewport(el)) {
+    // Read every position first, then write: interleaving a layout read with a data-reveal write forced a full
+    // style + layout pass per element (30+ elements: ~400 ms @4x CPU, the main source of TBT after E3).
+    const candidates = [...document.querySelectorAll<HTMLElement>('[data-reveal=""]')];
+    const visible = candidates.map((el) => isInViewport(el));
+    candidates.forEach((el, index) => {
+      if (visible[index]) {
         el.dataset.reveal = "instant";
-        continue;
+        return;
       }
       el.dataset.reveal = "pending";
       const stop = observeOnce(el, () => {
@@ -38,7 +42,7 @@ export function RevealObserver() {
         stop();
         if (el.dataset.reveal === "pending") el.dataset.reveal = "";
       });
-    }
+    });
 
     // Enables smooth anchor scrolling (motion.css) only after the reveal pass,
     // so a deep link's initial jump is instant and its target is "instant", not faded in.
