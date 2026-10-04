@@ -1,28 +1,76 @@
+type SectionCopy = {
+  eyebrow: string;
+  title: string;
+  description?: string;
+};
+
+type Proof = {
+  value: string;
+  label: string;
+  context: string;
+};
+
+type Capability = {
+  title: string;
+  description: string;
+  items: string[];
+  evidence: string;
+};
+
+export type ExperienceCopy = {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  stack: string[];
+};
+
+export type EarlierExperienceCopy = {
+  role: string;
+  company: string;
+  period: string;
+  summary: string;
+  takeaway: string;
+};
+
+export type SelectedProjectCopy = {
+  name: string;
+  meta: string;
+  summary: string;
+  problem?: string;
+  built?: string;
+  commands?: string[];
+  myPart?: string;
+  team?: string;
+  decisions?: string[];
+  learning?: string;
+  status?: string;
+  tags: string[];
+};
+
+export type LabProjectCopy = {
+  name: string;
+  description: string;
+  tags: string[];
+};
+
+export type PrincipleCopy = {
+  title: string;
+  description: string;
+  evidence: string;
+  studying?: boolean;
+};
+
+export type CommunityCopy = {
+  organization: string;
+  role: string;
+  period: string;
+  summary: string;
+};
+
 export type SiteContent = {
-  capabilities: {
-    items: {
-      mobileEngineering: {
-        title: string;
-        description: string;
-        items: string[];
-      };
-      frontEndSaas: {
-        title: string;
-        description: string;
-        items: string[];
-      };
-      architectureQuality: {
-        title: string;
-        description: string;
-        items: string[];
-      };
-      productBusiness: {
-        title: string;
-        description: string;
-        items: string[];
-      };
-    };
-  };
   site: {
     metadata: {
       title: string;
@@ -38,16 +86,26 @@ export type SiteContent = {
   common: {
     person: {
       location: string;
-      education: string;
     };
     actions: {
       contact: string;
-      viewProjects: string;
-      downloadResume: string;
+      viewExperience: string;
     };
     accessibility: {
       toggleTheme: string;
       openMenu: string;
+      closeMenu: string;
+      primaryNavigation: string;
+    };
+  };
+  navigation: {
+    items: {
+      experience: string;
+      capabilities: string;
+      projects: string;
+      thinking: string;
+      about: string;
+      contact: string;
     };
   };
   hero: {
@@ -55,229 +113,116 @@ export type SiteContent = {
     title: string;
     subtitle: string;
     profilePhotoAlt: string;
-    productDeliveryBadge: string;
-    productionLabel: string;
-    publishedAppsLabel: string;
-    scaleLabel: string;
-    whiteLabelSaasLabel: string;
-    metrics: Array<{
-      id: string;
-      value: string;
-      label: string;
-      description: string;
-    }>;
   };
-  about: {
-    quote: string;
-    differentiators: string[];
-    baseInBrazil: string;
-    educationAligned: string;
-    workGuidanceTitle: string;
-  };
-  navigation: {
+  proofs: {
+    ariaLabel: string;
     items: {
-      home: string;
-      about: string;
-      experience: string;
-      projects: string;
-      stack: string;
-      contact: string;
+      publishedApps: Proof;
+      whiteLabel: Proof;
+      pages: Proof;
+      devbox: Proof;
     };
-    mobileDescription: string;
   };
   experience: {
     labels: {
-      productStrengthLabel: string;
+      current: string;
+      case: string;
+      context: string;
+      challenges: string;
+      actions: string;
+      results: string;
+      stack: string;
+      takeaway: string;
+      visitSite: string;
+    };
+    current: ExperienceCopy;
+    atlas: {
+      role: string;
+      company: string;
+      period: string;
+      location: string;
+      context: string;
+      challenges: string[];
+      actions: string[];
+      results: string[];
+      stack: string[];
+    };
+    slingui: ExperienceCopy & {
+      testimonial: {
+        quote: string;
+        author: string;
+        authorTitle: string;
+      };
+    };
+    earlier: {
+      title: string;
+      description: string;
+      items: {
+        marcondes: EarlierExperienceCopy;
+        gocoffee: EarlierExperienceCopy;
+      };
+    };
+  };
+  capabilities: {
+    labels: {
+      evidence: string;
+      deepening: string;
     };
     items: {
-      atlas: {
-        company: string;
-        role: string;
-        category: string;
-        summary: string;
-        highlights: string[];
-        whyItMatters: string;
-        tags: string[];
-      };
-      slingui: {
-        company: string;
-        role: string;
-        category: string;
-        summary: string;
-        highlights: string[];
-        whyItMatters: string;
-        tags: string[];
-      };
-      gocoffee: {
-        company: string;
-        role: string;
-        category: string;
-        summary: string;
-        highlights: string[];
-        whyItMatters: string;
-        tags: string[];
-      };
-      marcondes: {
-        company: string;
-        role: string;
-        category: string;
-        summary: string;
-        highlights: string[];
-        whyItMatters: string;
-        tags: string[];
-      };
+      web: Capability;
+      mobile: Capability;
+      product: Capability;
+      architecture: Capability;
     };
+    deepening: Capability;
   };
   projects: {
     labels: {
       github: string;
       demo: string;
-      case: string;
+      problem: string;
+      built: string;
+      myPart: string;
+      team: string;
+      decisions: string;
+      learning: string;
+      status: string;
+      labsTitle: string;
+      labsDescription: string;
     };
-    carousel: {
-      roleDescription: string;
+    selected: {
+      devbox: SelectedProjectCopy;
+      clawdex: SelectedProjectCopy;
+      spark: SelectedProjectCopy;
+      pdfTranscribe: SelectedProjectCopy;
     };
-    items: {
-      poAgentOpenclaw: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
-      sparkSalesSystem: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
-      pdfOcrPostTranscribe: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
-      gocoffeeLandingPage: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
-      currentPortfolio: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
-      seuClimaHoje: {
-        name: string;
-        description: string;
-        preview: string;
-        caseStudy: {
-          problem: string;
-          solution: string;
-          impact: string;
-        };
-        tags: string[];
-        status: string;
-        highlight?: string;
-      };
+    labs: {
+      postIa: LabProjectCopy;
+      formApi: LabProjectCopy;
+      sobControle: LabProjectCopy;
+      gocoffeeLp: LabProjectCopy;
     };
   };
-  workMethod: {
+  thinking: {
     labels: {
-      step: string;
+      evidence: string;
+      studying: string;
     };
-    items: {
-      understandProblem: {
-        title: string;
-        kicker: string;
-        description: string;
-        outcome: string;
-      };
-      structureSolution: {
-        title: string;
-        kicker: string;
-        description: string;
-        outcome: string;
-      };
-      buildWithQuality: {
-        title: string;
-        kicker: string;
-        description: string;
-        outcome: string;
-      };
-      validateTestEvolve: {
-        title: string;
-        kicker: string;
-        description: string;
-        outcome: string;
-      };
-    };
+    items: PrincipleCopy[];
   };
-  beyondCode: {
-    labels: {
-      humanNarrative: string;
-      softSkillsHighlight: string;
-      strategicDifferential: string;
-    };
+  about: {
+    paragraphs: string[];
+    quote: string;
+    factsTitle: string;
+    facts: Array<{
+      label: string;
+      value: string;
+    }>;
+  };
+  community: {
     items: {
-      devprDevParana: {
-        organization: string;
-        role: string;
-        category: string;
-        summary: string;
-        narrative: string;
-        highlights: string[];
-        strategicValue: string;
-        softSkills: string[];
-        tags: string[];
-      };
-      grupoEscoteiroAldeiaVerde: {
-        organization: string;
-        role: string;
-        category: string;
-        summary: string;
-        narrative: string;
-        highlights: string[];
-        strategicValue: string;
-        softSkills: string[];
-        tags: string[];
-      };
+      devpr: CommunityCopy & { linkLabel: string };
+      scouting: CommunityCopy;
     };
   };
   socialLinks: {
@@ -289,54 +234,13 @@ export type SiteContent = {
     };
   };
   sections: {
-    about: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    experience: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    projects: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    capabilities: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    workMethod: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    beyondCode: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-    finalCta: {
-      eyebrow: string;
-      title: string;
-      description: string;
-    };
-  };
-  projectSpotlight: {
-    carouselLabel: string;
-    carouselDescription: string;
-    carouselAriaLabel: string;
-    previousProjectAriaLabel: string;
-    nextProjectAriaLabel: string;
-    currentProjectSrLabel: string;
-    problemLabel: string;
-    solutionLabel: string;
-    impactLabel: string;
-    viewHighlightLabel: string;
-    selectProjectAriaLabel: string;
+    experience: SectionCopy;
+    capabilities: SectionCopy;
+    projects: SectionCopy;
+    thinking: SectionCopy;
+    about: SectionCopy;
+    community: SectionCopy;
+    finalCta: SectionCopy;
   };
   footer: {
     socialLinksAriaLabel: string;

@@ -1,8 +1,13 @@
-import { ExperienceCard } from "@/components/cards/experience-card";
+import { BriefcaseBusiness, Building2, Smartphone } from "lucide-react";
+
+import {
+  AtlasCaseCard,
+  EarlierExperienceCard,
+  ExperienceCard,
+} from "@/components/cards/experience-card";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { getExperiences } from "@/data/experiences";
 import type { SiteContent } from "@/i18n";
 
 type ExperienceSectionProps = {
@@ -10,28 +15,52 @@ type ExperienceSectionProps = {
 };
 
 export function ExperienceSection({ content }: ExperienceSectionProps) {
-  const experiences = getExperiences(content);
+  const { experience } = content;
 
   return (
     <SectionWrapper id="experiencia" className="py-14 sm:py-24">
       <div className="space-y-8 sm:space-y-10">
         <Reveal>
-          <SectionHeading
-            eyebrow={content.sections.experience.eyebrow}
-            title={content.sections.experience.title}
-            description={content.sections.experience.description}
-          />
+          <SectionHeading {...content.sections.experience} />
         </Reveal>
 
-        <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
-          {experiences.map((experience, index) => (
-            <Reveal key={experience.company} delay={0.05 * index}>
+        <div className="grid gap-4 sm:gap-6">
+          <Reveal>
+            <ExperienceCard
+              id="uniguacu"
+              icon={Building2}
+              experience={experience.current}
+              badge={experience.labels.current}
+              wide
+            />
+          </Reveal>
+
+          <Reveal>
+            <AtlasCaseCard
+              icon={Smartphone}
+              atlas={experience.atlas}
+              labels={experience.labels}
+            />
+          </Reveal>
+
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+            <Reveal className="h-full">
               <ExperienceCard
-                experience={experience}
-                productStrengthLabel={content.experience.labels.productStrengthLabel}
+                id="slingui"
+                icon={BriefcaseBusiness}
+                experience={experience.slingui}
+                testimonial={experience.slingui.testimonial}
               />
             </Reveal>
-          ))}
+            <Reveal delay={0.05} className="lg:self-start">
+              <EarlierExperienceCard
+                title={experience.earlier.title}
+                description={experience.earlier.description}
+                items={Object.values(experience.earlier.items)}
+                takeawayLabel={experience.labels.takeaway}
+              />
+            </Reveal>
+          </div>
         </div>
       </div>
     </SectionWrapper>

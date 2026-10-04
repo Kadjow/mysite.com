@@ -27,7 +27,7 @@ export function MetricCard({ value, label, description }: MetricCardProps) {
   const animatedValue = parseMetricValue(value);
 
   return (
-    <Card className="surface-card rounded-[1.75rem] py-0">
+    <Card className="surface-card h-full rounded-[1.75rem] py-0">
       <CardContent className="space-y-1.5 px-4 py-4 sm:space-y-2 sm:px-5 sm:py-5">
         <p className="text-[1.65rem] leading-none font-semibold tracking-tight text-foreground sm:text-3xl">
           {animatedValue ? (

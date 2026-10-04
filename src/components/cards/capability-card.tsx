@@ -1,36 +1,48 @@
-import {
-  Boxes,
-  BriefcaseBusiness,
-  MonitorSmartphone,
-  Smartphone,
-  type LucideIcon,
-} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-import type { Capability } from "@/data/capabilities";
 import { TagList } from "@/components/shared/tag-list";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import type { SiteContent } from "@/i18n";
+import { cn } from "@/lib/utils";
 
-const iconMap: Record<Capability["icon"], LucideIcon> = {
-  mobile: Smartphone,
-  frontend: MonitorSmartphone,
-  architecture: Boxes,
-  product: BriefcaseBusiness,
-};
+type Capability = SiteContent["capabilities"]["deepening"];
 
 type CapabilityCardProps = {
   capability: Capability;
+  icon: LucideIcon;
+  evidenceLabel: string;
+  deepeningLabel?: string;
 };
 
-export function CapabilityCard({ capability }: CapabilityCardProps) {
-  const Icon = iconMap[capability.icon];
-
+export function CapabilityCard({
+  capability,
+  icon: Icon,
+  evidenceLabel,
+  deepeningLabel,
+}: CapabilityCardProps) {
   return (
-    <Card className="surface-card rounded-[1.9rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]">
-      <CardContent className="space-y-5 px-6 py-6">
+    <Card
+      className={cn(
+        "surface-card h-full rounded-[1.9rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
+        deepeningLabel && "border-dashed border-accent/40 bg-background/40",
+      )}
+    >
+      <CardContent className="flex h-full flex-col gap-5 px-6 py-6">
         <div className="space-y-4">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-foreground transition-[background-color,box-shadow,color] duration-300 ease-out group-hover/card:bg-muted/90 group-hover/card:text-accent group-hover/card:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_28px_-18px_var(--surface-glow)] motion-reduce:transition-none">
-            <Icon className="size-5 transition-transform duration-300 ease-out group-hover/card:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" />
-          </span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-foreground transition-[background-color,box-shadow,color] duration-300 ease-out group-hover/card:bg-muted/90 group-hover/card:text-accent group-hover/card:shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_28px_-18px_var(--surface-glow)] motion-reduce:transition-none">
+              <Icon className="size-5 transition-transform duration-300 ease-out group-hover/card:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none" />
+            </span>
+            {deepeningLabel ? (
+              <Badge
+                variant="outline"
+                className="rounded-full border-accent/30 bg-accent/10 px-3 py-1 text-[0.7rem] uppercase tracking-[0.16em] text-foreground/80"
+              >
+                {deepeningLabel}
+              </Badge>
+            ) : null}
+          </div>
           <div className="space-y-2">
             <h3 className="text-xl font-semibold tracking-tight text-foreground">
               {capability.title}
@@ -45,6 +57,14 @@ export function CapabilityCard({ capability }: CapabilityCardProps) {
           items={capability.items}
           className="transition-[border-color,background-color,color,box-shadow] duration-300 ease-out motion-reduce:transition-none group-hover/card:[&_[data-slot=badge]]:border-border/85 group-hover/card:[&_[data-slot=badge]]:bg-background/82 group-hover/card:[&_[data-slot=badge]]:text-foreground/78"
         />
+
+        <p className="mt-auto border-t border-border/70 pt-4 text-sm leading-6 text-foreground/88">
+          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            {evidenceLabel}
+          </span>
+          <br />
+          {capability.evidence}
+        </p>
       </CardContent>
     </Card>
   );

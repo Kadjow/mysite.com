@@ -7,7 +7,8 @@ import { ExperienceSection } from "@/components/sections/experience-section";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
-import { WorkMethodSection } from "@/components/sections/work-method-section";
+import { ProofSection } from "@/components/sections/proof-section";
+import { ThinkingSection } from "@/components/sections/thinking-section";
 import { getCurrentContent } from "@/i18n";
 
 export default async function Home() {
@@ -19,11 +20,12 @@ export default async function Home() {
       <SiteHeader content={content} locale={locale} />
       <main>
         <HeroSection content={content} />
-        <AboutSection content={content} />
+        <ProofSection content={content} />
         <ExperienceSection content={content} />
-        <ProjectsSection content={content} />
         <CapabilitiesSection content={content} />
-        <WorkMethodSection content={content} />
+        <ProjectsSection content={content} />
+        <ThinkingSection content={content} />
+        <AboutSection content={content} />
         <BeyondCodeSection content={content} />
         <FinalCtaSection content={content} />
       </main>

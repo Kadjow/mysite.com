@@ -17,18 +17,18 @@ type SiteHeaderProps = {
 export function SiteHeader({ content, locale }: SiteHeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navItems = [
-    { label: content.navigation.items.home, href: "#inicio" },
-    { label: content.navigation.items.about, href: "#sobre" },
     { label: content.navigation.items.experience, href: "#experiencia" },
+    { label: content.navigation.items.capabilities, href: "#capacidades" },
     { label: content.navigation.items.projects, href: "#projetos" },
-    { label: content.navigation.items.stack, href: "#stack" },
+    { label: content.navigation.items.thinking, href: "#como-penso" },
+    { label: content.navigation.items.about, href: "#sobre" },
     { label: content.navigation.items.contact, href: "#contato" },
   ];
-  const mobileMenuButtonLabel = locale === "pt-BR" ? "Abrir menu" : "Open menu";
-  const mobileMenuCloseLabel =
-    locale === "pt-BR" ? "Fechar menu" : "Close menu";
-  const mobileNavigationLabel =
-    locale === "pt-BR" ? "Navegacao principal" : "Primary navigation";
+  const {
+    openMenu: mobileMenuButtonLabel,
+    closeMenu: mobileMenuCloseLabel,
+    primaryNavigation: mobileNavigationLabel,
+  } = content.common.accessibility;
 
   useEffect(() => {
     if (!isMobileMenuOpen) {
@@ -78,7 +78,7 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
           <div className="surface-card relative z-20 flex items-center justify-between rounded-full px-4 py-3 sm:px-5">
             <a
               href="#inicio"
-              className="-mx-1.5 flex min-h-11 touch-manipulation items-center gap-3 rounded-full px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:mx-0 lg:min-h-0 lg:px-0"
+              className="-mx-1.5 flex min-h-11 shrink-0 touch-manipulation items-center gap-3 rounded-full px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:mx-0 lg:min-h-0 lg:px-0"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
                 DAG
@@ -93,12 +93,12 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
               </div>
             </a>
 
-            <nav className="hidden items-center gap-6 lg:flex">
+            <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -142,7 +142,7 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
               </Button>
               <Button
                 asChild
-                className="hidden rounded-full px-5 lg:inline-flex"
+                className="hidden rounded-full px-5 xl:inline-flex"
               >
                 <a href="#contato">
                   {content.common.actions.contact}

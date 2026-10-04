@@ -1,8 +1,10 @@
+import { ArrowUpRight, Flag, Users } from "lucide-react";
+
 import { BeyondCodeCard } from "@/components/cards/beyond-code-card";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
+import { ExternalLinkButton } from "@/components/shared/external-link-button";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { getBeyondCodeExperiences } from "@/data/beyond-code";
 import type { SiteContent } from "@/i18n";
 
 type BeyondCodeSectionProps = {
@@ -10,30 +12,31 @@ type BeyondCodeSectionProps = {
 };
 
 export function BeyondCodeSection({ content }: BeyondCodeSectionProps) {
-  const beyondCodeExperiences = getBeyondCodeExperiences(content);
+  const { devpr, scouting } = content.community.items;
 
   return (
     <SectionWrapper id="alem-do-codigo" className="py-14 sm:py-24">
       <div className="space-y-8 sm:space-y-10">
-        <div className="max-w-4xl">
-          <Reveal>
-            <SectionHeading
-              eyebrow={content.sections.beyondCode.eyebrow}
-              title={content.sections.beyondCode.title}
-              description={content.sections.beyondCode.description}
-            />
-          </Reveal>
-        </div>
+        <Reveal>
+          <SectionHeading {...content.sections.community} />
+        </Reveal>
 
         <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
-          {beyondCodeExperiences.map((experience, index) => (
-            <Reveal key={experience.organization} delay={0.05 * index}>
-              <BeyondCodeCard
-                experience={experience}
-                labels={content.beyondCode.labels}
-              />
-            </Reveal>
-          ))}
+          <Reveal className="h-full">
+            <BeyondCodeCard
+              item={devpr}
+              icon={Users}
+              action={
+                <ExternalLinkButton href="https://devpr.org" variant="outline" size="sm">
+                  {devpr.linkLabel}
+                  <ArrowUpRight />
+                </ExternalLinkButton>
+              }
+            />
+          </Reveal>
+          <Reveal delay={0.05} className="h-full">
+            <BeyondCodeCard item={scouting} icon={Flag} />
+          </Reveal>
         </div>
       </div>
     </SectionWrapper>

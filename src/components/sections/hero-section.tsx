@@ -1,13 +1,11 @@
 import Image from "next/image";
-import { ArrowRight, Download, MessageCircleMore } from "lucide-react";
+import { ArrowRight, MessageCircleMore } from "lucide-react";
 
 import profileImage from "@/assets/images/profile/diogo-gulhak.webp";
-import { MetricCard } from "@/components/cards/metric-card";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { ExternalLinkButton } from "@/components/shared/external-link-button";
 import { Reveal } from "@/components/shared/reveal";
 import { Badge } from "@/components/ui/badge";
-import { profile } from "@/data/profile";
 import type { SiteContent } from "@/i18n";
 
 type HeroSectionProps = {
@@ -23,12 +21,17 @@ export function HeroSection({ content }: HeroSectionProps) {
     >
       <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
         <Reveal className="space-y-5 sm:space-y-7">
-          <Badge
-            variant="outline"
-            className="inline-flex max-w-full justify-center rounded-full border-border/70 bg-background/70 px-3 py-1.25 text-center text-[0.62rem] leading-[1.15] whitespace-normal uppercase tracking-[0.18em] text-muted-foreground sm:max-w-none sm:px-4 sm:py-1.5 sm:text-[0.72rem] sm:leading-normal sm:whitespace-nowrap sm:tracking-[0.24em]"
-          >
-            {content.hero.badge}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-sm font-semibold text-foreground sm:text-base">
+              {content.site.brand.fullName}
+            </p>
+            <Badge
+              variant="outline"
+              className="inline-flex max-w-full justify-center rounded-full border-border/70 bg-background/70 px-3 py-1.25 text-center text-[0.62rem] leading-[1.15] whitespace-normal uppercase tracking-[0.18em] text-muted-foreground sm:max-w-none sm:px-4 sm:py-1.5 sm:text-[0.72rem] sm:leading-normal sm:whitespace-nowrap sm:tracking-[0.24em]"
+            >
+              {content.hero.badge}
+            </Badge>
+          </div>
 
           <div className="space-y-4 sm:space-y-5">
             <h1 className="text-balance text-4xl leading-[1.02] font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
@@ -41,11 +44,11 @@ export function HeroSection({ content }: HeroSectionProps) {
 
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
             <ExternalLinkButton
-              href="#projetos"
+              href="#experiencia"
               variant="default"
               className="w-full px-3.5 sm:w-auto sm:px-5"
             >
-              {content.common.actions.viewProjects}
+              {content.common.actions.viewExperience}
               <ArrowRight />
             </ExternalLinkButton>
             <ExternalLinkButton
@@ -56,23 +59,6 @@ export function HeroSection({ content }: HeroSectionProps) {
               {content.common.actions.contact}
               <MessageCircleMore />
             </ExternalLinkButton>
-            <ExternalLinkButton
-              href={profile.resumeUrl}
-              variant="ghost"
-              className="col-span-2 w-full border border-border/70 bg-background/65 px-3.5 sm:col-span-1 sm:w-auto sm:px-5"
-              download
-            >
-              {content.common.actions.downloadResume}
-              <Download />
-            </ExternalLinkButton>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-4">
-            {content.hero.metrics.map(({ id, ...metric }, index) => (
-              <Reveal key={id} delay={0.06 * (index + 1)}>
-                <MetricCard {...metric} />
-              </Reveal>
-            ))}
           </div>
         </Reveal>
 
@@ -100,31 +86,7 @@ export function HeroSection({ content }: HeroSectionProps) {
                       {content.common.person.location}
                     </p>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className="h-auto shrink-0 rounded-full border-border/70 bg-background/88 px-2.5 py-1 text-[0.68rem] font-semibold text-foreground shadow-[0_12px_30px_-24px_rgba(15,23,42,0.9)] backdrop-blur-md hover:bg-background/95 sm:px-3 sm:py-1.5 sm:text-[0.72rem]"
-                  >
-                    {content.hero.productDeliveryBadge}
-                  </Badge>
                 </div>
-              </div>
-
-              <div className="absolute left-2.5 top-2.5 z-10 rounded-2xl border border-border/65 bg-background/84 px-3 py-2 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.9)] backdrop-blur-md sm:left-4 sm:top-4 sm:px-3.5 sm:py-2.5">
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:text-xs sm:tracking-[0.18em]">
-                  {content.hero.productionLabel}
-                </p>
-                <p className="mt-0.5 text-[0.8125rem] font-medium text-foreground sm:mt-1 sm:text-sm">
-                  {content.hero.publishedAppsLabel}
-                </p>
-              </div>
-
-              <div className="absolute bottom-24 right-2.5 z-10 rounded-2xl border border-border/65 bg-background/84 px-3 py-2 shadow-[0_18px_40px_-28px_rgba(15,23,42,0.9)] backdrop-blur-md sm:bottom-32 sm:right-4 sm:px-3.5 sm:py-2.5">
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:text-xs sm:tracking-[0.18em]">
-                  {content.hero.scaleLabel}
-                </p>
-                <p className="mt-0.5 text-[0.8125rem] font-medium text-foreground sm:mt-1 sm:text-sm">
-                  {content.hero.whiteLabelSaasLabel}
-                </p>
               </div>
             </div>
           </div>

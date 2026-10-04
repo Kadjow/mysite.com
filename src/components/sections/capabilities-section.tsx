@@ -1,34 +1,58 @@
+import {
+  Boxes,
+  BriefcaseBusiness,
+  Globe,
+  Smartphone,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+
 import { CapabilityCard } from "@/components/cards/capability-card";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { getCapabilities } from "@/data/capabilities";
 import type { SiteContent } from "@/i18n";
 
 type CapabilitiesSectionProps = {
   content: SiteContent;
 };
 
+const iconMap = {
+  web: Globe,
+  mobile: Smartphone,
+  product: BriefcaseBusiness,
+  architecture: Boxes,
+} satisfies Record<keyof SiteContent["capabilities"]["items"], LucideIcon>;
+
 export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
-  const capabilities = getCapabilities(content);
+  const { capabilities } = content;
+  const keys = Object.keys(iconMap) as Array<keyof typeof iconMap>;
 
   return (
-    <SectionWrapper id="stack">
+    <SectionWrapper id="capacidades">
       <div className="space-y-10">
         <Reveal>
-          <SectionHeading
-            eyebrow={content.sections.capabilities.eyebrow}
-            title={content.sections.capabilities.title}
-            description={content.sections.capabilities.description}
-          />
+          <SectionHeading {...content.sections.capabilities} />
         </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {capabilities.map((capability, index) => (
-            <Reveal key={capability.title} delay={0.05 * index}>
-              <CapabilityCard capability={capability} />
+          {keys.map((key, index) => (
+            <Reveal key={key} delay={0.05 * index} className="h-full">
+              <CapabilityCard
+                capability={capabilities.items[key]}
+                icon={iconMap[key]}
+                evidenceLabel={capabilities.labels.evidence}
+              />
             </Reveal>
           ))}
+          <Reveal className="md:col-span-2">
+            <CapabilityCard
+              capability={capabilities.deepening}
+              icon={Sparkles}
+              evidenceLabel={capabilities.labels.evidence}
+              deepeningLabel={capabilities.labels.deepening}
+            />
+          </Reveal>
         </div>
       </div>
     </SectionWrapper>

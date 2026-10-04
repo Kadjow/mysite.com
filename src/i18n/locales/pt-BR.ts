@@ -1,417 +1,446 @@
 import type { SiteContent } from "@/i18n/types";
 
 export const ptBR = {
-  capabilities: {
-    items: {
-      mobileEngineering: {
-        title: "Mobile Engineering",
-        description:
-          "Apps pensados como produto em produção: uso claro, integrações confiáveis e cuidado até release e evolução.",
-        items: [
-          "Flutter",
-          "Dart",
-          "React Native",
-          "Firebase",
-          "FCM",
-          "Android/iOS",
-        ],
-      },
-      frontEndSaas: {
-        title: "Front-end & SaaS",
-        description:
-          "Interfaces para SaaS com foco em fluxo, consistência visual, adaptação de marca e base pronta para escalar.",
-        items: ["Angular", "TypeScript", "React", "Next.js", "Tailwind", "shadcn/ui"],
-      },
-      architectureQuality: {
-        title: "Arquitetura & Qualidade",
-        description:
-          "Estrutura para tornar evolução previsível, reduzir atrito de manutenção e proteger qualidade ao longo do tempo.",
-        items: [
-          "Clean Architecture",
-          "MVVM",
-          "Modular",
-          "BLoC",
-          "QA",
-          "CI/CD",
-        ],
-      },
-      productBusiness: {
-        title: "Produto & Negócio",
-        description:
-          "Leitura de contexto, usuário e conversão para tomar decisões técnicas mais conectadas ao objetivo do produto.",
-        items: [
-          "UX",
-          "Métricas",
-          "Conversão",
-          "White label",
-          "Multi-tenant",
-          "Landing pages",
-        ],
-      },
-    },
-  },
   site: {
     metadata: {
-      title: "Diogo Arthur Gulhak | Produto, Front-end e Mobile",
+      title: "Diogo Arthur Gulhak | Software Engineer",
       description:
-        "Portfólio profissional de Diogo Arthur Gulhak, desenvolvedor orientado a produto com experiência em mobile, front-end, arquitetura, UI/UX, apps publicados e SaaS.",
+        "Diogo Arthur Gulhak é Software Engineer com experiência em produtos web e mobile em produção: apps publicados, SaaS multi-tenant e integrações entre sistemas.",
       keywords: [
         "Diogo Arthur Gulhak",
-        "portfolio",
-        "Next.js",
+        "Software Engineer",
+        "web",
         "mobile",
-        "front-end",
-        "produto digital",
-        "UI UX",
         "Flutter",
+        "Angular",
+        "Next.js",
         "TypeScript",
+        "Product Engineering",
       ],
     },
     brand: {
       shortName: "Diogo Gulhak",
       fullName: "Diogo Arthur Gulhak",
-      subtitle: "Produto, front-end e mobile",
+      subtitle: "Software Engineer",
     },
   },
   common: {
     person: {
-      location: "Brasil / Cascavel-PR",
-      education: "Tecnólogo em Análise e Desenvolvimento de Sistemas, 2023–2025",
+      location: "Cascavel-PR",
     },
     actions: {
-      contact: "Falar comigo",
-      viewProjects: "Ver projetos",
-      downloadResume: "Baixar currículo",
+      contact: "Vamos conversar",
+      viewExperience: "Ver experiência",
     },
     accessibility: {
       toggleTheme: "Alternar tema",
       openMenu: "Abrir menu",
+      closeMenu: "Fechar menu",
+      primaryNavigation: "Navegação principal",
     },
-  },
-  hero: {
-    badge: "Mobile, front-end, arquitetura e produto",
-    title:
-      "Construo produtos digitais com visão de produto, arquitetura e entrega em produção.",
-    subtitle:
-      "Atuo entre mobile, front-end, UI/UX, arquitetura e integrações para transformar contexto de negócio em produtos mais claros, consistentes e prontos para evoluir.",
-    profilePhotoAlt: "Foto profissional de Diogo Arthur Gulhak",
-    productDeliveryBadge: "Produto + entrega",
-    productionLabel: "Produção real",
-    publishedAppsLabel: "4 apps publicados",
-    scaleLabel: "Escala",
-    whiteLabelSaasLabel: "White label + SaaS",
-    metrics: [
-      {
-        id: "published-apps",
-        value: "4",
-        label: "apps publicados",
-        description: "Da estrutura inicial até aprovação em Play Store e App Store.",
-      },
-      {
-        id: "white-label-clients",
-        value: "3",
-        label: "clientes white label",
-        description: "Experiência com variações de marca, tema e contexto operacional.",
-      },
-      {
-        id: "experience-years",
-        value: "2+ anos",
-        label: "de experiência",
-        description: "Mobile, front-end, UI/UX, integrações, qualidade e entrega real.",
-      },
-      {
-        id: "product-vision",
-        value: "Mobile + Web",
-        label: "com visão de produto",
-        description: "Código, arquitetura, interface e negócio andando juntos.",
-      },
-    ],
-  },
-  about: {
-    quote:
-      "Eu não gosto de construir tela por construir. Gosto de entender o que está por trás do problema, organizar as ideias e transformar isso em algo simples, funcional e bem pensado.",
-    differentiators: [
-      "Leitura de produto, negócio e usuário para evitar soluções tecnicamente corretas, mas pouco úteis.",
-      "Experiência em produção com apps mobile, white label, multi-tenant, autenticação e integrações reais.",
-      "Cuidado com arquitetura, UI/UX, consistência visual, qualidade e evolução contínua.",
-    ],
-    baseInBrazil:
-      "Base no Brasil, com experiência em produtos digitais, operação e comunicação.",
-    educationAligned:
-      "Formação alinhada com prática profissional e entrega em produção.",
-    workGuidanceTitle: "O que orienta meu trabalho",
   },
   navigation: {
     items: {
-      home: "Início",
-      about: "Sobre",
       experience: "Experiência",
+      capabilities: "Capacidades",
       projects: "Projetos",
-      stack: "Stack",
+      thinking: "Como penso",
+      about: "Sobre",
       contact: "Contato",
     },
-    mobileDescription: "Navegação principal do portfólio.",
+  },
+  hero: {
+    badge: "Software Engineer · Web & Mobile",
+    title:
+      "Construo produtos web e mobile que chegam em produção e continuam evoluindo depois dela.",
+    subtitle:
+      "Tenho experiência construindo aplicações mobile, SaaS e integrações entre sistemas — da implementação ao release. Trabalho com engenharia olhando também para produto, evolução e manutenção. Hoje aprofundo minha atuação em IA aplicada e developer tooling.",
+    profilePhotoAlt: "Foto profissional de Diogo Arthur Gulhak",
+  },
+  proofs: {
+    ariaLabel: "Provas rápidas",
+    items: {
+      publishedApps: {
+        value: "4",
+        label: "apps publicados",
+        context: "Play Store e App Store · Atlas",
+      },
+      whiteLabel: {
+        value: "3",
+        label: "operações white label",
+        context: "Uma única base de código · Atlas",
+      },
+      pages: {
+        value: "300+",
+        label: "páginas em operação",
+        context: "Manutenção e evolução · UNIGUAÇU",
+      },
+      devbox: {
+        value: "DevBox v1.0.0",
+        label: "CLI open source",
+        context: "Developer Tooling",
+      },
+    },
   },
   experience: {
     labels: {
-      productStrengthLabel: "Valor na prática",
+      current: "Atual",
+      case: "Case",
+      context: "Contexto",
+      challenges: "Desafios",
+      actions: "O que fiz",
+      results: "Resultado",
+      stack: "Stack",
+      takeaway: "O que levo",
+      visitSite: "uniscale.tec.br",
+    },
+    current: {
+      role: "Desenvolvedor de Sistemas e Aplicações Pleno",
+      company: "Faculdade UNIGUAÇU · UniScale",
+      period: "mai. 2026 – atual",
+      location: "Cascavel-PR, presencial",
+      summary:
+        "Faço parte do time UniScale, que organiza processos, integra sistemas e desenvolve soluções digitais sob medida.",
+      highlights: [
+        "Entreguei o site do UniScale, do desenvolvimento à publicação.",
+        "Implementei um checkout dinâmico integrado a gateway de pagamento, cobrindo o fluxo de ponta a ponta.",
+        "Desenvolvo integrações entre sistemas que antes operavam isolados, com Next.js, React, Node.js e Prisma.",
+        "Mantenho e evoluo um parque de mais de 300 páginas institucionais (HTML/CSS/JS, WordPress e Webflow), padronizando a estrutura entre projetos.",
+      ],
+      stack: [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Angular",
+        "Prisma",
+        "Python (FastAPI)",
+        "PHP",
+        "Docker",
+      ],
+    },
+    atlas: {
+      role: "Software Engineer (Mobile Flutter)",
+      company: "Atlas",
+      period: "nov. 2024 – mai. 2026",
+      location: "Remoto",
+      context:
+        "Edtech. Apps mobile usados diariamente por alunos de redes escolares, em um ecossistema que precisava atender clientes diferentes.",
+      challenges: [
+        "Atender 3 clientes com identidade visual e configurações próprias sem multiplicar o código.",
+        "Levar apps do zero até a aprovação na Play Store e na App Store.",
+        "Manter autenticação OAuth/OIDC e sessão confiáveis em produção.",
+        "Ter releases repetíveis para distribuição interna e para as lojas.",
+      ],
+      actions: [
+        "Implementei o fluxo white label / multi-tenant: uma única base de código, com marca e configuração por cliente.",
+        "Estruturei o app em arquitetura modular, com módulos independentes para reduzir acoplamento e evoluir o produto com segurança.",
+        "Integrei APIs REST com OAuth/OIDC, fluxo de sessão e tratamento de erros e estados.",
+        "Automatizei o processo de build, testes e distribuição com CodeMagic e GitHub Actions.",
+        "Implementei notificações push (FCM), permissões e WebView.",
+        "Colaborei com UX/UI no refinamento de telas, fluxos e componentes.",
+        "Também atuei em telas Angular/TypeScript e em rotinas de QA, criando um padrão de UI que resolveu um problema recorrente de z-index.",
+      ],
+      results: [
+        "4 aplicativos publicados na Play Store e na App Store.",
+        "3 clientes operando sobre a mesma base white label.",
+        "Build, testes e distribuição automatizados.",
+      ],
+      stack: [
+        "Flutter",
+        "Dart",
+        "OAuth/OIDC",
+        "Firebase/FCM",
+        "CodeMagic",
+        "GitHub Actions",
+        "Arquitetura modular",
+      ],
+    },
+    slingui: {
+      role: "Desenvolvedor Web (Angular)",
+      company: "Slingui",
+      period: "jan. 2025 – mar. 2026",
+      location: "Meio período, remoto",
+      summary:
+        "SaaS multi-tenant de edtech para escolas de idiomas, com atuação em fluxos críticos como onboarding, autenticação e navegação.",
+      highlights: [
+        "White label dinâmico por organização (cores, logos e temas) sobre uma única base.",
+        "Design tokens com CSS variables / mat-sys no lugar de estilos hardcoded.",
+        "Refatoração de telas complexas, como onboarding e hero.",
+        "i18n com troca de idioma e de rotas sem recarregamentos desnecessários.",
+        "Estados de feedback visual em exercícios e múltipla escolha.",
+        "Correções de renderização, estado e manipulação do DOM.",
+      ],
+      stack: ["Angular", "TypeScript", "Design tokens", "i18n", "Multi-tenant"],
+      testimonial: {
+        quote:
+          "Tive o prazer de trabalhar com o Diogo no time de desenvolvimento da Slingui, onde sua contribuição foi fundamental. Além de ser um desenvolvedor muito competente, ele se destaca pela excelente comunicação e pelo otimismo constante, qualidades que elevam o espírito da equipe. É um profissional dedicado e pronto para encarar qualquer desafio.",
+        author: "Thiago Saraiva",
+        authorTitle: "Fundador e CEO da Slingui · supervisor direto",
+      },
+    },
+    earlier: {
+      title: "Antes da engenharia",
+      description: "Experiências que moldaram minha forma de trabalhar.",
+      items: {
+        marcondes: {
+          role: "Traffic Manager",
+          company: "Marcondes Comunicação",
+          period: "fev. – ago. 2024",
+          summary:
+            "Campanhas no Google Ads e no Meta Ads, Google Analytics, testes A/B em anúncios e landing pages, ajustes em WordPress.",
+          takeaway:
+            "Penso a tela dentro do funil: de onde o usuário vem, onde ele trava e o que a métrica vai mostrar depois.",
+        },
+        gocoffee: {
+          role: "Barista",
+          company: "Go Coffee",
+          period: "nov. 2022 – dez. 2024",
+          summary:
+            "Gestão das operações da manhã, treinamento de baristas, estoque e atendimento.",
+          takeaway:
+            "Organização, comunicação e liderança na prática, com contato direto com o cliente.",
+        },
+      },
+    },
+  },
+  capabilities: {
+    labels: {
+      evidence: "Onde aparece",
+      deepening: "Em aprofundamento",
     },
     items: {
-      atlas: {
-        company: "Atlas",
-        role: "Software Engineer Mobile Flutter",
-        category: "Mobile / Produção",
-        summary:
-          "Atuei em +4 produtos mobile trabalhando desde sua criação até o deploy para produção, conectando arquitetura, integrações, release e evolução contínua em aplicações reais.",
-        highlights: [
-          "Entreguei e publiquei 4 aplicativos (do zero até aprovação na Play Store / App Store), garantindo releases estáveis em produção.",
-          "Implementei fluxo white label / multi-tenant para 3 clientes, mantendo identidade visual e configurações específicas por marca com uma única base de código.",
-          " Automatizei CI/CD com CodeMagic e GitHub Actions, acelerando o ciclo de build/test/distribuição (interno + lojas).",
-          "Integrou APIs REST, OAuth/OIDC, JWT, Firebase, FCM, permissões e WebView em fluxos que precisam funcionar em produção.",
-        ],
-        whyItMatters:
-          "Mostra experiência em levar produto para produção, cuidar da base técnica e manter evolução depois do release.",
-        tags: ["Flutter", "Dart", "CI/CD", "OAuth", "Firebase", "Arquitetura modular"],
+      web: {
+        title: "Web Engineering",
+        description:
+          "Aplicações web e SaaS multi-tenant, integrações entre sistemas, checkout, design tokens e i18n.",
+        items: ["TypeScript", "Angular", "React", "Next.js", "Node.js", "Prisma"],
+        evidence: "UNIGUAÇU · Slingui · PDF Transcribe",
       },
-      slingui: {
-        company: "Slingui",
-        role: "Desenvolvedor Web Angular",
-        category: "SaaS / Front-end",
-        summary:
-          "Atuação em SaaS multi-tenant, evoluindo fluxos críticos de produto, white label e consistência visual em interface mantida em produção.",
-        highlights: [
-          "Evoluiu onboarding, autenticação e navegação em um produto SaaS com diferentes contextos de cliente.",
-          "Implementei o white label dinâmico com adaptação de cores, logos e temas sem perder coerência de experiência.",
-          "Estruturei design tokens com CSS variables e mat-sys para dar escala e previsibilidade à interface.",
-          "Refatorei componentes e corrigiu problemas de UI/UX, estado, DOM e i18n para sustentar manutenção contínua.",
-        ],
-        whyItMatters:
-          "Mostra cuidado com produto em escala: fluxos importantes, consistência visual e manutenção contínua.",
-        tags: ["Angular", "TypeScript", "White label", "Design tokens", "i18n", "SaaS"],
+      mobile: {
+        title: "Mobile Engineering",
+        description:
+          "Apps Flutter da estrutura à publicação: autenticação, push, permissões e white label.",
+        items: ["Flutter", "Dart", "Firebase/FCM", "CodeMagic"],
+        evidence: "Atlas · Spark · formAPI",
       },
-      gocoffee: {
-        company: "GoCoffee",
-        role: "Barista / Operação",
-        category: "Operação / Liderança",
-        summary:
-          "Vivência de operação e liderança em ambiente de ritmo intenso, com foco em atendimento, treinamento e execução sob pressão.",
-        highlights: [
-          "Liderei as equipes e treinei baristas na rotina operacional e no padrão de atendimento.",
-          "Cuidei de estoque, organização e resposta rápida em momentos de maior pressão.",
-          "Sustentou a experiência de serviço com comunicação clara, responsabilidade e consistência no dia a dia.",
-        ],
-        whyItMatters:
-          "Conecta operação, atendimento e liderança com uma leitura mais próxima do usuário real.",
-        tags: ["Liderança", "Operação", "Atendimento", "Organização"],
+      product: {
+        title: "Product Engineering",
+        description:
+          "Fluxos críticos (onboarding, autenticação, checkout), white label como requisito de negócio e decisões guiadas por funil e comportamento.",
+        items: ["Onboarding", "Autenticação", "Checkout", "White label", "Funil"],
+        evidence: "Atlas · Slingui · UNIGUAÇU · Marcondes · ClawDex",
       },
-      marcondes: {
-        company: "Marcondes Comunicação",
-        role: "Traffic Manager",
-        category: "Métricas / Conversão",
-        summary:
-          "Atuação em tráfego pago, métricas e conversão, com leitura de funil, landing pages e comportamento do usuário.",
-        highlights: [
-          "Trabalhei com Google Ads, Meta Ads e Google Analytics para acompanhar aquisição e performance.",
-          "Aplicou testes A/B e leitura de ROI como base para decisões orientadas por resultado.",
-          "Participou da análise e criação de landing pages, etapas de funil e comportamento do usuário ao longo da jornada.",
-        ],
-        whyItMatters:
-          "Ajuda a ligar métricas, conversão e comportamento do usuário a decisões de negócio mais claras.",
-        tags: ["ROI", "Conversão", "Analytics", "A/B", "Landing pages"],
+      architecture: {
+        title: "Arquitetura & Entrega",
+        description:
+          "Arquitetura modular, base única multi-marca, CI/CD e ambientes reproduzíveis.",
+        items: ["OAuth/OIDC", "REST", "GraphQL", "GitHub Actions", "Docker"],
+        evidence: "Atlas · Slingui · DevBox",
       },
+    },
+    deepening: {
+      title: "AI Engineering & Developer Tooling",
+      description:
+        "Área em que estou aprofundando minha atuação: agentes conectados a ferramentas reais, LLMs aplicados a produto e ferramentas que melhoram a experiência de quem desenvolve.",
+      items: ["Agentes", "LLMs", "OpenClaw", "CLI", "Docker"],
+      evidence:
+        "ClawDex · Post.IA · DevBox · Pós-graduação em Engenharia de IA Aplicada (UNIPDS, em andamento)",
     },
   },
   projects: {
     labels: {
       github: "GitHub",
       demo: "Demo",
-      case: "Projeto",
+      problem: "Problema",
+      built: "O que construí",
+      myPart: "Minha parte",
+      team: "Equipe",
+      decisions: "Decisões",
+      learning: "Aprendizado",
+      status: "Estado",
+      labsTitle: "Labs",
+      labsDescription: "Estudos e experimentos menores.",
     },
-    carousel: {
-      roleDescription: "carousel",
-    },
-    items: {
-      poAgentOpenclaw: {
-        name: "ClawDex / PO Agent",
-        description:
-          "ClawDex é um Product Owner digital para acompanhar contexto, organizar backlog e apoiar decisões de produto usando Discord, Linear e OpenClaw.",
-        preview: "Product Owner digital em fluxo real.",
-        caseStudy: {
-          problem:
-            "Conversas, decisões e tarefas de projeto se espalham entre canais, backlog e histórico, dificultando priorização, clareza de status e acompanhamento real do progresso.",
-          solution:
-            "Modelei o ClawDex sobre OpenClaw, conectado ao Discord e ao Linear, para interpretar contexto, consultar backlog, diagnosticar issues e sugerir próximos passos com segurança.",
-          impact:
-            "O fluxo reduz ruído operacional, organiza sinais dispersos e apoia decisões de produto sem automatizar mudanças críticas sem preview e confirmação explícita.",
-        },
-        tags: ["Node.js", "OpenClaw", "Discord", "Linear", "Product Owner", "IA"],
-        status: "Produto pessoal",
-        highlight: "Product Owner digital em fluxo real",
+    selected: {
+      devbox: {
+        name: "DevBox",
+        meta: "CLI open source · v1.0.0 · MIT · 2026",
+        summary:
+          "Lê um repositório, entende a stack e gera um ambiente de desenvolvimento local seguro.",
+        problem:
+          "Subir um projeto localmente costuma depender de documentação desatualizada e de tentativa e erro.",
+        built:
+          "Um CLI que inspeciona o repositório, mostra o que encontrou e o que vai criar, e só então monta o ambiente em Docker: aplicação, banco, migrations, seed e sandboxes locais de e-mail, storage e cache quando o projeto precisa.",
+        commands: ["inspect", "plan", "init", "up", "doctor", "fidelity", "down", "reset"],
+        decisions: [
+          "Nunca se conecta à produção nem lê dados de produção.",
+          "Não copia valores do .env nem inventa credenciais.",
+          "Toda detecção vem com evidência, e toda recusa diz o que a causou.",
+          "Quando não consegue provar algo, diz isso em vez de inventar.",
+          "Escopo da v1 fechado de propósito: Next.js + Prisma + PostgreSQL.",
+        ],
+        status:
+          "v1.0.0, testado em Windows com Docker Desktop. Ainda não publicado no npm.",
+        tags: ["TypeScript", "Node.js", "Docker", "Vitest"],
       },
-      sparkSalesSystem: {
-        name: "Spark / CRM de Vendas",
-        description:
-          "CRM de vendas multi-plataforma que conecta emissão de vendas, controle comercial, análise de dados e middleware.",
-        preview: "Mobile, desktop e API conectados.",
-        caseStudy: {
-          problem:
-            "Uma operação comercial precisa conectar vendas, clientes, produtos e análise de dados sem depender de controles soltos ou processos manuais difíceis de manter.",
-          solution:
-            "Construí a frente mobile em Flutter para emissão de vendas e cadastro de clientes, integrada a um ecossistema com desktop em C# e middleware Python conectado ao Supabase.",
-          impact:
-            "O projeto mostra capacidade de conectar interface, operação e dados em uma solução mais clara para uso diário, com responsabilidades bem definidas entre mobile, desktop e backend.",
-        },
-        tags: ["Flutter", "Dart", "C#", "Python", "Supabase", "CRM"],
-        status: "Operação comercial",
-        highlight: "Mobile, desktop e API conectados",
+      clawdex: {
+        name: "ClawDex — Product Owner Agent com IA",
+        meta: "Projeto pessoal · protótipo funcional avançado",
+        summary: "Um agente que valida contexto e backlog antes da execução.",
+        problem:
+          "Muita decisão de produto acontece no feeling: tasks sem contexto, backlog desalinhado e prioridade mudando viram retrabalho.",
+        built:
+          "Um agente sobre OpenClaw, usado pelo Discord e conectado ao Linear via GraphQL. Ele mantém memória do contexto do projeto (fase, objetivo, riscos e briefing), cruza esse contexto com as tasks existentes, aponta o que está mal definido ou desalinhado e sugere priorização e próximos passos.",
+        decisions: [
+          "Operações de leitura separadas das mutações.",
+          "Toda mudança crítica segue preview → confirmação explícita → execução.",
+          "O agente não substitui o PO: cria um ponto de validação antes do desenvolvimento.",
+        ],
+        learning: "IA não organiza projeto bagunçado — ela expõe isso mais rápido.",
+        tags: ["OpenClaw", "Node.js", "Discord", "Linear", "GraphQL", "LLM"],
       },
-      pdfOcrPostTranscribe: {
+      spark: {
+        name: "Spark — CRM de Vendas",
+        meta: "Projeto acadêmico em equipe · Univel · 2025",
+        summary:
+          "CRM em três frentes integradas: mobile para o dia a dia de vendas, desktop para gestão e uma API conectando os dados.",
+        myPart:
+          "O aplicativo mobile em Flutter: autenticação, cadastro de clientes, fluxo de vendas e suporte offline, com foco em arquitetura, organização do código, integração com APIs e componentes reutilizáveis.",
+        team: "O desktop em C#/WPF e a API em Python com Supabase foram desenvolvidos pelos outros integrantes da equipe.",
+        tags: ["Flutter", "Dart", "REST"],
+      },
+      pdfTranscribe: {
         name: "PDF Transcribe",
-        description:
-          "Aplicação para transformar PDFs e imagens em conteúdo revisável, copiável e melhor estruturado.",
-        preview: "PDF, OCR e revisão de conteúdo.",
-        caseStudy: {
-          problem:
-            "Materiais em PDF e imagens podem ser difíceis de acessar, revisar ou transcrever manualmente, consumindo tempo em tarefas repetitivas e pouco produtivas.",
-          solution:
-            "Construí uma aplicação com upload de PDF, extração de páginas, miniaturas, revisão e transcrição, conectando front-end e backend com fluxo pensado para reduzir trabalho manual.",
-          impact:
-            "A solução transforma um processo pesado em uma experiência mais organizada, permitindo revisar, copiar e estruturar conteúdo com menos esforço.",
-        },
-        tags: ["React", "FastAPI", "Python", "OCR", "PDF", "Automação"],
-        status: "Automação de processo",
-        highlight: "PDF, OCR e revisão de conteúdo",
+        meta: "Projeto pessoal com uso real",
+        summary:
+          "Construído para ajudar uma pessoa próxima a estudar a partir de PDFs e imagens.",
+        problem:
+          "Estudar a partir de PDFs e imagens difíceis de acessar ou transcrever consome tempo.",
+        built:
+          "Upload de PDF, extração de páginas, miniaturas, OCR e revisão do texto, em um monorepo com front-end web e API.",
+        tags: ["React", "FastAPI", "Python", "Tesseract (OCR)", "PyMuPDF"],
       },
-      gocoffeeLandingPage: {
-        name: "LP GoCoffee Cascavel",
-        description:
-          "Landing page para trabalhar narrativa visual, apresentação de marca e experiência focada em conversão.",
-        preview: "Marca, UI/UX e conversão.",
-        caseStudy: {
-          problem:
-            "Uma marca local precisa apresentar produtos, ambiente e proposta de valor com clareza, criando confiança e levando o visitante para uma ação simples.",
-          solution:
-            "Desenvolvi uma landing page em Angular com foco em UI/UX, narrativa visual, apresentação editorial dos produtos e experiência de navegação mais clara.",
-          impact:
-            "O projeto mostra cuidado com experiência, marca e decisão do usuário, conectando design, conteúdo e objetivo comercial em uma interface única.",
-        },
-        tags: ["Angular", "TypeScript", "SCSS", "UI/UX", "Landing page", "Conversão"],
-        status: "Landing page",
-        highlight: "Marca, UI/UX e conversão",
-      },
-      currentPortfolio: {
+    },
+    labs: {
+      postIa: {
         name: "Post.IA",
         description:
-          "Produto com IA para transformar briefing em posts mais claros, estratégicos e alinhados ao público certo.",
-        preview: "Briefing, posicionamento e conteúdo.",
-        caseStudy: {
-          problem:
-            "Criar conteúdo estratégico exige transformar briefing, contexto e posicionamento em mensagens claras; sem estrutura, o resultado tende a virar texto genérico.",
-          solution:
-            "Estruturei uma experiência para apoiar a tradução de briefing em conteúdo mais direcionado, usando IA como apoio à clareza, posicionamento e intenção da mensagem.",
-          impact:
-            "O projeto reforça a conexão entre produto, comunicação e IA aplicada, mostrando tecnologia como ferramenta para orientar mensagem, público e posicionamento.",
-        },
-        tags: ["Next.js", "TypeScript", "IA", "Produto", "Conteúdo", "Posicionamento"],
-        status: "Produto com IA",
-        highlight: "Briefing, posicionamento e conteúdo",
+          "MVP que transforma briefing em posts usando LLM local (Ollama).",
+        tags: ["Next.js", "LLM"],
       },
-      seuClimaHoje: {
-        name: "Seu Clima Hoje",
+      formApi: {
+        name: "formAPI",
         description:
-          "Aplicativo Flutter para consultar clima atual de forma simples, rápida e organizada.",
-        preview: "API externa e multi-plataforma.",
-        caseStudy: {
-          problem:
-            "Consultar informações básicas de clima pode ser uma experiência confusa quando os dados não são apresentados de forma direta e objetiva.",
-          solution:
-            "Desenvolvi um app Flutter para exibir informações de clima com consumo de API externa, estrutura multi-plataforma e base preparada para evoluções futuras.",
-          impact:
-            "O projeto demonstra prática mobile com Flutter, integração com API externa e organização inicial de uma aplicação pensada para Android, iOS, Web e Desktop.",
-        },
-        tags: ["Flutter", "Dart", "API externa", "Mobile", "Multi-plataforma"],
-        status: "App Flutter",
-        highlight: "API externa e multi-plataforma",
+          "App Flutter com MVVM + Riverpod, paginação, cache local e testes unitários e de widget.",
+        tags: ["Flutter", "Riverpod"],
+      },
+      sobControle: {
+        name: "SobControle",
+        description:
+          "App React Native + TypeScript com autenticação JWT e rotas protegidas.",
+        tags: ["React Native", "JWT"],
+      },
+      gocoffeeLp: {
+        name: "LP GoCoffee",
+        description: "Landing page em Angular com foco em narrativa visual e UI.",
+        tags: ["Angular", "SCSS"],
       },
     },
   },
-  workMethod: {
+  thinking: {
     labels: {
-      step: "Etapa",
+      evidence: "Onde aparece",
+      studying: "Em estudo",
     },
-    items: {
-      understandProblem: {
-        title: "Entender o problema",
-        kicker: "Contexto",
+    items: [
+      {
+        title: "Boa parte dos problemas nasce antes do código.",
         description:
-          "Antes de codar, busco entender objetivo, usuário, restrições, risco e o que a empresa precisa resolver.",
-        outcome: "A entrega começa com mais clareza e menos retrabalho.",
+          "Decisões que ninguém registrou, tasks sem contexto e backlog desalinhado aparecem depois como retrabalho. Por isso, definição vem antes da execução.",
+        evidence: "ClawDex · decisões documentadas no DevBox",
       },
-      structureSolution: {
-        title: "Estruturar a solução",
-        kicker: "Arquitetura",
+      {
+        title: "Quando não dá para provar, não invente.",
         description:
-          "Organizo fluxos, responsabilidades, estados, padrões visuais e integrações para reduzir ruído na execução.",
-        outcome: "O time ganha alinhamento e uma base mais fácil de evoluir.",
+          "Seja numa ferramenta, num agente ou numa estimativa: sem evidência, o sistema deve dizer isso em vez de preencher a lacuna com suposição.",
+        evidence: "DevBox",
       },
-      buildWithQuality: {
-        title: "Construir com qualidade",
-        kicker: "Execução",
+      {
+        title: "Variação é configuração, não cópia.",
         description:
-          "Implemento com atenção a código, interface, acessibilidade, estados e manutenção sem perder ritmo de entrega.",
-        outcome: "A solução chega mais consistente e preparada para uso real.",
+          "O mesmo produto para marcas diferentes pede uma única base, com marca e tema tratados como configuração.",
+        evidence: "Atlas (3 clientes) · Slingui (white label por organização)",
       },
-      validateTestEvolve: {
-        title: "Validar, testar e evoluir",
-        kicker: "Iteração",
+      {
+        title: "Padronizar cedo custa menos que corrigir tarde.",
         description:
-          "Valido fluxos, ajusto comportamento e uso feedback para evoluir o produto com segurança depois da entrega.",
-        outcome: "As próximas mudanças acontecem com mais propósito e menos risco.",
+          "Tokens de design, textos centralizados, camadas de z-index: detalhes que ninguém vê e que evitam retrabalho quando o produto cresce.",
+        evidence: "Slingui · Atlas",
       },
-    },
+      {
+        title: "Interface também é funil.",
+        description:
+          "Cada tela tem um antes e um depois: de onde o usuário vem, onde ele trava e o que a métrica vai mostrar.",
+        evidence: "Marcondes · checkout na UNIGUAÇU",
+      },
+      {
+        title: "Agentes úteis precisam continuar previsíveis quando algo dá errado.",
+        description:
+          "Fazer um agente funcionar numa demo é fácil. Em produção, ele precisa de retries controlados, operações idempotentes, estado recuperável e execução observável — e ação crítica passa por confirmação humana.",
+        evidence:
+          "ClawDex (preview → confirmação) · pós em Engenharia de IA Aplicada",
+        studying: true,
+      },
+    ],
   },
-  beyondCode: {
-    labels: {
-      humanNarrative: "Narrativa humana",
-      softSkillsHighlight: "Soft skills em evidência",
-      strategicDifferential: "Diferencial profissional",
-    },
+  about: {
+    paragraphs: [
+      "Hoje atuo como Desenvolvedor de Sistemas e Aplicações Pleno na Faculdade UNIGUAÇU, dentro do time UniScale, trabalhando com aplicações web, integrações entre sistemas e checkout.",
+      "Antes da engenharia, trabalhei com operação — liderando o turno de uma cafeteria e treinando equipe — e com tráfego pago, lendo funil, métricas e testes A/B. Foi ali que aprendi a olhar para quem está do outro lado da tela.",
+      "Na Atlas, o mobile se tornou uma parte central da minha atuação profissional: publiquei apps Flutter usados diariamente por alunos e aprendi a cuidar de arquitetura, white label e release. Em paralelo, na Slingui, trabalhei em um SaaS multi-tenant em Angular, com design tokens e i18n. Na UNIGUAÇU, o escopo se ampliou para web, integrações e manutenção em escala.",
+      "Gosto de construir produtos que atendem mais de um cliente, fluxos críticos como autenticação e checkout, e ferramentas que tiram trabalho manual das pessoas — de um CLI que monta ambientes a um agente que valida backlog.",
+      "Agora estou aprofundando minha atuação em engenharia de IA aplicada, com uma pós-graduação em andamento e projetos próprios com agentes.",
+    ],
+    quote:
+      "Eu não gosto de construir tela por construir. Gosto de entender o que está por trás do problema, organizar as ideias e transformar isso em algo simples, funcional e bem pensado.",
+    factsTitle: "Dados",
+    facts: [
+      {
+        label: "Formação",
+        value:
+          "Tecnólogo em Análise e Desenvolvimento de Sistemas · Univel · 2023–2025 (concluído)",
+      },
+      {
+        label: "Pós-graduação",
+        value:
+          "Engenharia de Inteligência Artificial Aplicada · UNIPDS · 2026–2027 (em andamento)",
+      },
+      {
+        label: "Idiomas",
+        value: "Português (nativo) · Inglês (intermediário)",
+      },
+      {
+        label: "Base",
+        value: "Cascavel-PR",
+      },
+    ],
+  },
+  community: {
     items: {
-      devprDevParana: {
-        organization: "DevPR / DevParaná",
-        role: "Comunidade, networking e organização de meetups",
-        category: "Comunidade técnica",
+      devpr: {
+        organization: "DevParaná",
+        role: "Community Manager (voluntário)",
+        period: "fev. 2025 – atual",
         summary:
-          "Atuação na DevPR em encontros técnicos que aproximam profissionais, criam networking e fortalecem a troca prática entre pessoas da área.",
-        narrative:
-          "Na comunidade, pratico comunicação, organização e leitura de contexto ao conectar pessoas, apoiar encontros e manter conversas técnicas úteis para quem está construindo carreira e produto.",
-        highlights: [
-          "Organização e apoio a meetups técnicos, com cuidado para aproximar pessoas e temas relevantes.",
-          "Networking com profissionais de diferentes repertórios, favorecendo troca técnica e colaboração.",
-          "Participação ativa em uma comunidade que exige constância, comunicação clara e responsabilidade com o coletivo.",
-        ],
-        strategicValue:
-          "Traz para o trabalho uma postura mais aberta a contexto, colaboração e alinhamento entre pessoas, além da entrega individual.",
-        softSkills: ["Comunicação", "Organização", "Networking", "Colaboração"],
-        tags: ["Comunidade", "Eventos", "Networking", "Organização"],
+          "Ajudo a organizar os eventos da comunidade, da divulgação à recepção e ao apoio no dia, incluindo a DevPR Conference 2025.",
+        linkLabel: "devpr.org",
       },
-      grupoEscoteiroAldeiaVerde: {
+      scouting: {
         organization: "Grupo Escoteiro Aldeia Verde",
-        role: "Escotismo, mentoria e formação humana",
-        category: "Disciplina e liderança",
+        role: "Escotismo",
+        period: "desde 2016",
         summary:
-          "Vivência contínua desde 2016 em ambientes que exigem responsabilidade, disciplina, comunicação e tomada de decisão em grupo.",
-        narrative:
-          "No escotismo, liderança acontece em situações práticas: orientar pessoas, assumir responsabilidades, decidir com calma e manter o grupo organizado mesmo quando o contexto muda.",
-        highlights: [
-          "Trajetória no escotismo desde 2016, incluindo o título de Escoteiro da Pátria.",
-          "Experiência com mentoria, planejamento, tomada de decisão e colaboração em grupo.",
-          "Formação orientada a autonomia, confiança, responsabilidade e cuidado com pessoas.",
-        ],
-        strategicValue:
-          "Reforça uma forma de liderar com constância, comunicar com clareza e assumir responsabilidade pelo andamento do grupo e das entregas.",
-        softSkills: ["Mentoria", "Disciplina", "Responsabilidade", "Tomada de decisão"],
-        tags: ["Escotismo", "Mentoria", "Disciplina", "Responsabilidade"],
+          "Escoteiro da Pátria. Uma escola de responsabilidade, planejamento e decisão em grupo.",
       },
     },
   },
@@ -424,62 +453,40 @@ export const ptBR = {
     },
   },
   sections: {
-    about: {
-      eyebrow: "Sobre",
-      title: "Mais do que escolher tecnologia, meu trabalho é dar forma a produtos que façam sentido.",
-      description:
-        "Atuo conectando contexto, produto e execução para transformar problemas reais em soluções claras, úteis e prontas para evoluir.",
-    },
     experience: {
-      eyebrow: "Experiência profissional",
-      title: "Uma trajetória construída entre produto, operação, tecnologia e entrega real.",
+      eyebrow: "Experiência",
+      title: "Software em produção, em contextos diferentes.",
       description:
-        "Minha experiência reúne software, operação e conversão em contextos que pedem responsabilidade, clareza de execução e leitura de negócio.",
-    },
-    projects: {
-      eyebrow: "Projetos",
-      title: "Projetos que mostram como transformo contexto em produto.",
-      description:
-        "Cada projeto evidencia o problema, as escolhas feitas e o impacto buscado, com foco em solução aplicável e resultado percebido.",
+        "De apps mobile publicados a SaaS multi-tenant e integrações entre sistemas.",
     },
     capabilities: {
       eyebrow: "Capacidades",
-      title: "Capacidades que conectam tecnologia, produto e execução.",
-      description:
-        "As stacks entram como ferramentas para construir interfaces, arquitetura e decisões que sustentam produto em uso real.",
+      title: "O que sei construir — e onde isso aparece.",
     },
-    workMethod: {
-      eyebrow: "Método",
-      title: "Um processo simples para transformar contexto em entrega.",
+    projects: {
+      eyebrow: "Projetos",
+      title: "Projetos selecionados",
       description:
-        "Começo pelo contexto, organizo a solução e executo com previsibilidade para alinhar decisões, reduzir risco e facilitar manutenção.",
+        "Projetos próprios e acadêmicos, cada um com problema, decisões e estado real.",
     },
-    beyondCode: {
+    thinking: {
+      eyebrow: "Como penso",
+      title: "Como penso sobre engenharia e produto",
+    },
+    about: {
+      eyebrow: "Sobre",
+      title: "Um caminho que começou longe do código.",
+    },
+    community: {
       eyebrow: "Além do código",
-      title: "Experiências fora da entrega técnica que fortalecem liderança, comunicação e responsabilidade.",
-      description:
-        "Comunidade e escotismo fazem parte da minha formação profissional: ajudam a lidar com pessoas, organizar contextos, tomar decisões e sustentar compromissos com maturidade.",
+      title: "Comunidade e formação pessoal",
     },
     finalCta: {
       eyebrow: "Contato",
-      title: "Se o desafio envolve produto, operação e entrega, vale a conversa.",
+      title: "Vamos conversar",
       description:
-        "Estou aberto a conversar com empresas, times e pessoas que precisem construir ou evoluir produtos digitais com clareza técnica, visão de negócio e cuidado com a experiência.",
+        "Aberto a boas oportunidades em times de produto, projetos interessantes, colaborações e conversas técnicas — sobre web, mobile, arquitetura ou IA aplicada. Comunidade e eventos também são assunto bem-vindo.",
     },
-  },
-  projectSpotlight: {
-    carouselLabel: "Projeto em destaque",
-    carouselDescription:
-      "Um projeto por vez em leitura completa, com previews laterais para navegação contextual.",
-    carouselAriaLabel: "Carrossel spotlight de projetos",
-    previousProjectAriaLabel: "Ver projeto anterior",
-    nextProjectAriaLabel: "Ver próximo projeto",
-    currentProjectSrLabel: " Projeto atual: {name}.",
-    problemLabel: "Problema",
-    solutionLabel: "Solução",
-    impactLabel: "Impacto",
-    viewHighlightLabel: "Ver projeto",
-    selectProjectAriaLabel: "Selecionar projeto {name}",
   },
   footer: {
     socialLinksAriaLabel: "Links sociais",
