@@ -1,0 +1,45 @@
+{
+  "method": "Same-session A/B: production builds of E0 (631032a, src = 47e14c2) on :3300 and E2 (9ab6e92) on :3100, Lighthouse 12 mobile simulate, 5 runs each, alternating; medians.",
+  "runs": 5,
+  "results": {
+    "E0": {
+      "tbtMs": 189,
+      "tbtRuns": [
+        189,
+        299,
+        658,
+        50,
+        47
+      ],
+      "mainThreadMs": 2628,
+      "lcpMs": 3896,
+      "cls": 0,
+      "performanceScore": 0.85,
+      "accessibilityScore": 1,
+      "benchmarkIndex": 2442
+    },
+    "E2": {
+      "tbtMs": 60,
+      "tbtRuns": [
+        510,
+        60,
+        76,
+        47,
+        32
+      ],
+      "mainThreadMs": 1251,
+      "lcpMs": 3631,
+      "cls": 0,
+      "performanceScore": 0.89,
+      "accessibilityScore": 1,
+      "benchmarkIndex": 2514
+    }
+  },
+  "tbtProxy": {
+    "method": "Playwright Chromium trace, 412x823 DPR 1.75 mobile, CPU throttle 4x, 8s after navigation; sum of (long task - 50ms). Median of 5, alternating.",
+    "E0": 887,
+    "E1b": 1138,
+    "E2_before_fix": 1307,
+    "E2": 777
+  }
+}

@@ -48,3 +48,37 @@ for (const shot of SUPPLEMENTARY) {
     });
   });
 }
+
+// Hero gate (E2+): viewport-only captures of #inicio with the intro finished, plus one ambient cycle on video.
+const HERO_DIR = `docs/superpowers/baselines/${process.env.BASELINE_STAGE ?? "e2"}`;
+const HERO_SHOTS = [
+  { name: "desktop-light", width: 1440, scheme: "light", locale: "pt-BR", reduced: false },
+  { name: "desktop-dark", width: 1440, scheme: "dark", locale: "pt-BR", reduced: false },
+  { name: "tablet", width: 768, scheme: "light", locale: "pt-BR", reduced: false },
+  { name: "mobile-pt", width: 390, scheme: "light", locale: "pt-BR", reduced: false },
+  { name: "mobile-en", width: 390, scheme: "dark", locale: "en-US", reduced: false },
+  { name: "reduced", width: 1440, scheme: "light", locale: "pt-BR", reduced: true },
+] as const;
+
+for (const shot of HERO_SHOTS) {
+  test(`@baseline hero ${shot.name}`, async ({ page, context }) => {
+    await setLocale(context, shot.locale);
+    await page.setViewportSize({ width: shot.width, height: 900 });
+    await page.emulateMedia({ colorScheme: shot.scheme, reducedMotion: shot.reduced ? "reduce" : "no-preference" });
+    await page.goto("/");
+    await page.waitForTimeout(2000); // intro finished; capture only, not an assertion
+    // Viewport capture: an element screenshot scrolls the page when #inicio is taller than the viewport,
+    // which (correctly) starts the scroll exit and misrepresents the resting Hero.
+    await page.screenshot({ path: `${HERO_DIR}/hero/${shot.name}.jpg`, type: "jpeg", quality: 80 });
+  });
+}
+
+test("@baseline hero video", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: `${HERO_DIR}/video` } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.waitForTimeout(14_000); // one full ambient cycle; capture only, not an assertion
+  await page.mouse.wheel(0, 700);
+  await page.waitForTimeout(1500);
+  await context.close();
+});
