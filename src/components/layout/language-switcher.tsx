@@ -62,7 +62,7 @@ export function LanguageSwitcher({
     <div
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center rounded-full border border-border/70 bg-background/70 p-1 backdrop-blur",
+        "inline-flex items-center rounded-full border border-border/70 bg-background/70 p-0.5 backdrop-blur sm:p-1",
         className,
       )}
       role="group"

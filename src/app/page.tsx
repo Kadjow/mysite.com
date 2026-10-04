@@ -15,10 +15,13 @@ export default async function Home() {
   const { content, locale } = await getCurrentContent();
 
   return (
-    <div className="relative overflow-x-clip">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_left,oklch(0.86_0.11_190_/_0.22),transparent_40%),radial-gradient(circle_at_top_right,oklch(0.78_0.08_150_/_0.14),transparent_30%)]" />
+    <div className="relative">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_left,oklch(0.86_0.11_190_/_0.12),transparent_40%),radial-gradient(circle_at_top_right,oklch(0.78_0.08_150_/_0.08),transparent_30%)]" />
+      <a href="#conteudo" className="skip-link">
+        {content.common.accessibility.skipToContent}
+      </a>
       <SiteHeader content={content} locale={locale} />
-      <main>
+      <main id="conteudo" tabIndex={-1} className="outline-none">
         <HeroSection content={content} />
         <ProofSection content={content} />
         <ExperienceSection content={content} />

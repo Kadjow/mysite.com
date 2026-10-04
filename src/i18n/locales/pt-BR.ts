@@ -37,6 +37,7 @@ export const ptBR = {
       openMenu: "Abrir menu",
       closeMenu: "Fechar menu",
       primaryNavigation: "Navegação principal",
+      skipToContent: "Pular para o conteúdo",
     },
   },
   navigation: {

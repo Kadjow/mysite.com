@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 type ExperienceLabels = SiteContent["experience"]["labels"];
 
 const cardClassName =
-  "surface-card scroll-mt-28 rounded-[1.5rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)] sm:rounded-[1.8rem]";
+  "surface-card rounded-[1.5rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)] sm:rounded-[1.8rem]";
 const labelClassName =
   "text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:text-[0.72rem] sm:tracking-[0.18em]";
 const boxClassName =

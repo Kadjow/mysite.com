@@ -41,6 +41,10 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-pillar-web: var(--pillar-web);
+  --color-pillar-mobile: var(--pillar-mobile);
+  --color-pillar-product: var(--pillar-product);
+  --color-pillar-ai: var(--pillar-ai);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,6 +61,8 @@
 
   html {
     @apply font-sans;
+    /* Single source of anchor/focus offset under the sticky header (WCAG 2.4.11). */
+    scroll-padding-top: 7rem;
   }
 
   body {

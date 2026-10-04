@@ -37,6 +37,7 @@ export const enUS = {
       openMenu: "Open menu",
       closeMenu: "Close menu",
       primaryNavigation: "Primary navigation",
+      skipToContent: "Skip to content",
     },
   },
   navigation: {

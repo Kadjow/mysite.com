@@ -75,16 +75,16 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
             />
           ) : null}
 
-          <div className="surface-card relative z-20 flex items-center justify-between rounded-full px-4 py-3 sm:px-5">
+          <div className="surface-card relative z-20 flex items-center justify-between rounded-full px-3 py-3 sm:px-5">
             <a
               href="#inicio"
-              className="-mx-1.5 flex min-h-11 shrink-0 touch-manipulation items-center gap-3 rounded-full px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:mx-0 lg:min-h-0 lg:px-0"
+              className="-mx-1.5 flex min-h-11 min-w-0 touch-manipulation items-center gap-2 rounded-full sm:gap-3 px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:mx-0 lg:min-h-0 lg:px-0"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
                 DAG
               </span>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground">
+              <div className="min-w-0 max-[389px]:hidden">
+                <p className="truncate text-sm font-semibold text-foreground">
                   {content.site.brand.shortName}
                 </p>
                 <p className="hidden text-xs text-muted-foreground sm:block">
@@ -105,7 +105,7 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
               ))}
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-3">
               <LanguageSwitcher
                 currentLocale={locale}
                 className="min-h-12 sm:min-h-0"

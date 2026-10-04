@@ -4,10 +4,23 @@ import { headerBottom } from "./fixtures";
 test.use({ viewport: { width: 1440, height: 900 } });
 
 test("primeiro Tab foca o skip link", async ({ page }) => {
-  test.fail(true, "EXPECTED-FAIL[E0→E1b]: skip link inexistente");
   await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toHaveAttribute("href", "#conteudo");
+});
+
+test("skip link leva o próximo Tab para dentro do conteúdo", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.locator(":focus");
+  await expect(skip).toHaveAttribute("href", "#conteudo");
+  // toBeVisible() accepts the 1×1 sr-only box: assert the real, revealed box instead.
+  const box = await skip.boundingBox();
+  expect(box?.width).toBeGreaterThan(40);
+  expect(box?.height).toBeGreaterThanOrEqual(24);
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("main"))).toBe(true);
 });
 
 test("foco nunca fica escondido sob o header sticky", async ({ page }) => {
@@ -20,7 +33,9 @@ test("foco nunca fica escondido sob o header sticky", async ({ page }) => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
       const r = el.getBoundingClientRect();
-      return { inHeader: !!el.closest("header"), top: r.top, label: (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40) };
+      // Fixed elements (the skip link, stacked above the header) never scroll under it.
+      const fixed = getComputedStyle(el).position === "fixed";
+      return { inHeader: !!el.closest("header") || fixed, top: r.top, label: (el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 40) };
     });
     if (!info || info.inHeader) continue;
     if (info.top < (await headerBottom(page)) - 1) problems.push(info.label);

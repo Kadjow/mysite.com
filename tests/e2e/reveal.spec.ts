@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { BASE_URL, effectivelyHiddenText, runningSystemAnimations } from "./fixtures";
+import { BASE_URL, effectivelyHiddenText, headerBottom, runningSystemAnimations } from "./fixtures";
 
 async function scrollThrough(page: Page) {
   const height = await page.evaluate(() => document.body.scrollHeight);
@@ -39,25 +39,35 @@ test("reduced motion: nada fica escondido e nenhuma animação do sistema roda",
   expect(await runningSystemAnimations(page, "[data-reveal]")).toEqual([]);
 });
 
-// The "target below the sticky header" assertion needs scroll-padding-top: owned by E1b Task 1.9.
-test("deep link: alvo visível imediatamente, sem fade de entrada", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto("/#capacidades");
-  await page.waitForLoadState("networkidle");
-  const target = page.locator("#capacidades");
-  // Everything of the target inside the reveal zone must have been revealed as "instant" (no pending, no fade-in).
-  const states = await target.evaluate((el) =>
-    [...el.querySelectorAll<HTMLElement>("[data-reveal]")]
-      .filter((n) => {
-        const rect = n.getBoundingClientRect();
-        return rect.bottom > 0 && rect.top < window.innerHeight * 0.9;
-      })
-      .map((n) => n.dataset.reveal),
-  );
-  expect(states.length).toBeGreaterThan(0);
-  expect(states).toEqual(states.map(() => "instant"));
-  expect(await target.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(await page.evaluate(() => window.innerHeight));
-});
+const DEEP_LINK_TARGETS = ["#experiencia", "#capacidades", "#projetos", "#como-penso", "#sobre", "#contato", "#uniguacu", "#atlas", "#slingui", "#devbox"];
+const DEEP_LINK_VIEWPORTS = [
+  { width: 1280, height: 720 },
+  { width: 390, height: 844 },
+];
+
+for (const viewport of DEEP_LINK_VIEWPORTS) {
+  for (const target of DEEP_LINK_TARGETS) {
+    test(`deep link ${target} @ ${viewport.width}px: visível imediatamente, sem fade, abaixo do header`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(`/${target}`);
+      await page.waitForLoadState("networkidle");
+      // Everything inside the reveal zone must have been revealed as "instant" (no pending, no fade-in).
+      const states = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("[data-reveal]")]
+          .filter((n) => {
+            const rect = n.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight * 0.9;
+          })
+          .map((n) => n.dataset.reveal),
+      );
+      expect(states.length).toBeGreaterThan(0);
+      expect(states).toEqual(states.map(() => "instant"));
+      const top = await page.locator(target).evaluate((el) => el.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual((await headerBottom(page)) - 1);
+      expect(top).toBeLessThan(viewport.height);
+    });
+  }
+}
 
 test("print media shows everything", async ({ page }) => {
   await page.goto("/");
