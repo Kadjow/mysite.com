@@ -82,6 +82,15 @@ test("desktop: --p acompanha o scroll (e é reversível)", async ({ page }) => {
   await expect.poll(() => pOf(page, ".atlas-diagram")).toBeLessThan(0.3);
 });
 
+test("desktop: rolar rápido para além do diagrama o deixa no estado final", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await placeCanvas(page, ".atlas-diagram", 0.8);
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBeLessThan(0.3);
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect.poll(() => pOf(page, ".atlas-diagram")).toBe(1);
+});
+
 test("mobile: one-shot por in-view, termina no estado final", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

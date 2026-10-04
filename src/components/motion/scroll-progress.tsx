@@ -32,7 +32,17 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: "20% 0px" });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setNear(entry.isIntersecting);
+        // Leaving the band (the driver unmounts): settle at the end the diagram left through, so a fast scroll
+        // never strands it half drawn. Above the viewport = scrolled past = final; below = not reached yet.
+        if (!entry.isIntersecting && el.hasAttribute("data-scrub")) {
+          el.style.setProperty("--p", entry.boundingClientRect.top < 0 ? "1" : "0");
+        }
+      },
+      { rootMargin: "20% 0px" },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);

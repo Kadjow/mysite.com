@@ -14,8 +14,8 @@ export function ScrollDriver({ target }: { target: RefObject<HTMLDivElement | nu
   useMotionValueEvent(scrollYProgress, "change", (v) => write(target.current, v));
   useEffect(() => {
     write(target.current, scrollYProgress.get());
-    // The last value stays when the diagram leaves the viewport (scrolled past = final); ScrollProgress
-    // removes it only when scrubbing stops.
+    // On leaving the viewport ScrollProgress settles the value (1 past it, 0 before it) and removes it only
+    // when scrubbing stops.
   }, [scrollYProgress, target]);
   return null;
 }
