@@ -4,7 +4,6 @@ import { ArrowRight, MessageCircleMore } from "lucide-react";
 import profileImage from "@/assets/images/profile/diogo-gulhak.webp";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { ExternalLinkButton } from "@/components/shared/external-link-button";
-import { Reveal } from "@/components/shared/reveal";
 import { Badge } from "@/components/ui/badge";
 import type { SiteContent } from "@/i18n";
 
@@ -20,7 +19,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       containerClassName="space-y-10"
     >
       <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-        <Reveal className="space-y-5 sm:space-y-7">
+        <div className="space-y-5 sm:space-y-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="text-sm font-semibold text-foreground sm:text-base">
               {content.site.brand.fullName}
@@ -60,9 +59,9 @@ export function HeroSection({ content }: HeroSectionProps) {
               <MessageCircleMore />
             </ExternalLinkButton>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={0.08}>
+        <div>
           <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[30rem]">
             <div className="absolute -inset-4 rounded-[2.35rem] bg-[radial-gradient(circle,oklch(0.74_0.111_190_/_0.16),transparent_62%)] blur-3xl sm:-inset-5 sm:rounded-[2.6rem]" />
             <div className="surface-card mesh-border relative rounded-[2.2rem] border border-border/55 p-2.5 shadow-[0_28px_80px_-42px_rgba(15,23,42,0.7)] sm:rounded-[2.5rem] sm:p-4">
@@ -90,7 +89,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               </div>
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </SectionWrapper>
   );

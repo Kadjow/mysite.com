@@ -1,0 +1,17 @@
+{
+  "runs": 3,
+  "environment": {
+    "lighthouseVersion": "12.8.2",
+    "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/154.0.0.0 Safari/537.36",
+    "benchmarkIndex": 2082.5,
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate"
+  },
+  "performanceScore": 0.88,
+  "accessibilityScore": 1,
+  "lcpMs": 3703.9535,
+  "cls": 0,
+  "tbtMs": 35,
+  "mainThreadMs": 1141.9440000000004,
+  "bootupMs": 313.2559999999993
+}

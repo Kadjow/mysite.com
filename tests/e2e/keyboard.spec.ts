@@ -11,7 +11,6 @@ test("primeiro Tab foca o skip link", async ({ page }) => {
 });
 
 test("foco nunca fica escondido sob o header sticky", async ({ page }) => {
-  test.fail(true, "EXPECTED-FAIL[E0→E1b]: html sem scroll-padding-top (E1b) e scroll-smooth incondicional, ignora reduced motion (E1a); foco cai sob o header");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const problems: string[] = [];

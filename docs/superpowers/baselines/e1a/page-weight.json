@@ -1,0 +1,18 @@
+{
+  "buildId": "vV_5DEHqdFhY3MYQF6Z70",
+  "chromium": "153.0.8010.12",
+  "mobile": {
+    "jsBytes": 167368,
+    "cssBytes": 17658,
+    "fontBytes": 84244,
+    "imageBytes": 111736,
+    "domNodes": 990
+  },
+  "desktop": {
+    "jsBytes": 167368,
+    "cssBytes": 17658,
+    "fontBytes": 84244,
+    "imageBytes": 111736,
+    "domNodes": 990
+  }
+}

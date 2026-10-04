@@ -34,7 +34,7 @@ export function BeyondCodeSection({ content }: BeyondCodeSectionProps) {
               }
             />
           </Reveal>
-          <Reveal delay={0.05} className="h-full">
+          <Reveal index={1} className="h-full">
             <BeyondCodeCard item={scouting} icon={Flag} />
           </Reveal>
         </div>

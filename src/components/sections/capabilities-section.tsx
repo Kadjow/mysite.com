@@ -37,7 +37,7 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
 
         <div className="grid gap-6 md:grid-cols-2">
           {keys.map((key, index) => (
-            <Reveal key={key} delay={0.05 * index} className="h-full">
+            <Reveal key={key} index={index} className="h-full">
               <CapabilityCard
                 capability={capabilities.items[key]}
                 icon={iconMap[key]}

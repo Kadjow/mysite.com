@@ -23,7 +23,7 @@ export function ThinkingSection({ content }: ThinkingSectionProps) {
         <ol className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, index) => (
             <li key={item.title}>
-              <Reveal delay={0.05 * (index % 3)} className="h-full">
+              <Reveal index={index % 3} className="h-full">
                 <Card
                   className={cn(
                     "surface-card h-full rounded-[1.8rem] py-0 transition-all duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",

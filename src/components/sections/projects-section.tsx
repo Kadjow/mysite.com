@@ -23,7 +23,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
         <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
           {selected.map((project, index) => (
-            <Reveal key={project.key} delay={0.05 * (index % 2)} className="h-full">
+            <Reveal key={project.key} index={index % 2} className="h-full">
               <SelectedProjectCard project={project} labels={labels} />
             </Reveal>
           ))}
@@ -41,7 +41,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {labs.map((project, index) => (
               <li key={project.name}>
-                <Reveal delay={0.04 * index} className="h-full">
+                <Reveal index={index} className="h-full">
                   <LabProjectCard project={project} githubLabel={labels.github} />
                 </Reveal>
               </li>

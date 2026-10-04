@@ -1,0 +1,47 @@
+:root {
+  --motion-instant: 120ms;
+  --motion-quick: 200ms;
+  --motion-base: 400ms;
+  --motion-reveal: 600ms;
+  --motion-draw: 1000ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* CSS approximation of the `settle` spring (stiffness 120 / damping 18). */
+  --ease-settle: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --reveal-distance: 12px;
+  --stagger-step: 50ms;
+  --stagger-max: 200ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --reveal-distance: 16px;
+    --stagger-max: 300ms;
+  }
+}
+
+/* Smooth anchor scrolling only when motion is allowed (policy, not the raw media query).
+   Gated on hydration so the initial jump to a deep-link fragment stays instant. */
+html[data-motion="full"][data-hydrated] {
+  scroll-behavior: smooth;
+}
+
+/* Reveal: only "pending" (set by RevealObserver) is ever hidden. */
+html[data-js][data-motion="full"] [data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+}
+
+html[data-js][data-motion="full"] [data-reveal="in"] {
+  transition:
+    opacity var(--motion-reveal) var(--ease-out),
+    translate var(--motion-reveal) var(--ease-out);
+  transition-delay: min(calc(var(--i, 0) * var(--stagger-step)), var(--stagger-max));
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}

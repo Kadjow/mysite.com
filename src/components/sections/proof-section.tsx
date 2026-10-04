@@ -30,7 +30,7 @@ export function ProofSection({ content }: ProofSectionProps) {
 
           return (
             <li key={key}>
-              <Reveal delay={0.06 * index} className="h-full">
+              <Reveal index={index} className="h-full">
                 <a
                   href={href}
                   className="block h-full rounded-[1.75rem] transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none"

@@ -23,7 +23,7 @@ export function AboutSection({ content }: AboutSectionProps) {
           </div>
         </Reveal>
 
-        <Reveal delay={0.06}>
+        <Reveal index={1}>
           <Card className="surface-card rounded-[2rem] py-0">
             <CardContent className="space-y-6 px-6 pt-6 pb-7 sm:px-7 sm:pt-7 sm:pb-8">
               <p className="display-title text-2xl leading-[1.35] text-foreground sm:text-3xl">

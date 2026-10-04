@@ -1,30 +1,17 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  delay?: number;
+  /** Stagger position; delay = min(index × 50ms, cap). */
+  index?: number;
+  as?: "div" | "li";
 };
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const reducedMotion = useReducedMotion();
-
-  if (reducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
+export function Reveal({ children, className, index = 0, as: Tag = "div" }: RevealProps) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <Tag data-reveal="" className={className} style={{ "--i": index } as CSSProperties}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }

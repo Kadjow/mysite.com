@@ -52,7 +52,7 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
                 testimonial={experience.slingui.testimonial}
               />
             </Reveal>
-            <Reveal delay={0.05} className="lg:self-start">
+            <Reveal index={1} className="lg:self-start">
               <EarlierExperienceCard
                 title={experience.earlier.title}
                 description={experience.earlier.description}

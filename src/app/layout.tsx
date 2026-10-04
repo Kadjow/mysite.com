@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist_Mono, Manrope } from "next/font/google";
 
+import { RevealObserver } from "@/components/motion/reveal-observer";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { getCurrentContent, getCurrentLocale } from "@/i18n";
+import { motionBootstrapScript } from "@/lib/motion/policy";
 
 import "./globals.css";
 
@@ -44,6 +46,9 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${manrope.variable} ${fraunces.variable} ${geistMono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrapScript }} />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider
           attribute="class"
@@ -52,6 +57,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <RevealObserver />
         </ThemeProvider>
       </body>
     </html>
