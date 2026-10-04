@@ -1,3 +1,5 @@
+import type { SourceId } from "@/data/evidence";
+
 type SectionCopy = {
   eyebrow: string;
   title: string;
@@ -14,7 +16,6 @@ type Capability = {
   title: string;
   description: string;
   items: string[];
-  evidence: string;
 };
 
 export type ExperienceCopy = {
@@ -186,10 +187,14 @@ export type SiteContent = {
       };
     };
   };
+  evidenceSources: Record<SourceId, { name: string; short: string }>;
   capabilities: {
     labels: {
       evidence: string;
       deepening: string;
+      matrixCaption: string;
+      hasEvidence: string;
+      noEvidence: string;
     };
     items: {
       web: Capability;

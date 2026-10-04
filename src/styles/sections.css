@@ -317,3 +317,97 @@ html[data-js][data-motion="full"] .proof-rail[data-reveal="in"] li::before {
 html[data-motion="full"] .nav-indicator {
   transition: transform var(--motion-base) var(--ease-out), width var(--motion-base) var(--ease-out);
 }
+
+/* ---------- Evidence matrix (md+) / tags (base): exactly one representation is rendered at a time ---------- */
+.evidence-matrix-wrap { display: none; }
+@media (min-width: 768px) {
+  .evidence-matrix-wrap { display: block; overflow-x: auto; }
+  .capability-evidence { display: none; }
+  /* The Hero "Produto" pillar lands on the product card: leave room above it so the matrix row it lights up is
+     in view too (the matrix sits right above the cards). */
+  #capacidades-product { scroll-margin-top: 27rem; }
+}
+.evidence-matrix { width: 100%; max-width: 64rem; border-collapse: collapse; font-size: 0.8125rem; }
+.evidence-matrix th[scope="row"] {
+  min-width: 10rem;
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  text-align: left;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.evidence-matrix__tag {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.evidence-matrix thead th {
+  height: 8.5rem;
+  padding: 0;
+  vertical-align: bottom;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.evidence-matrix thead a,
+.evidence-matrix thead span {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  padding-block: 0.25rem;
+}
+.evidence-matrix thead a { color: var(--foreground); }
+.evidence-matrix thead a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.evidence-matrix tbody tr { border-top: 1px solid var(--border); }
+.evidence-matrix tbody tr[data-status="deepening"] { border-top-style: dashed; border-top-color: var(--muted-foreground); }
+.evidence-matrix td { --col-active: 0; padding: 0.55rem 0; text-align: center; }
+.evidence-matrix__dot {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.evidence-matrix td[data-yes] .evidence-matrix__dot {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--row-accent) calc(var(--col-active) * 100%), var(--foreground));
+  scale: calc(1 + var(--col-active) * 0.45);
+}
+.evidence-matrix tr[data-status="deepening"] td[data-yes] .evidence-matrix__dot {
+  background: color-mix(in oklab, var(--row-accent) 100%, var(--foreground));
+}
+html[data-motion="full"] .evidence-matrix td[data-yes] .evidence-matrix__dot {
+  transition: background-color var(--motion-quick), scale var(--motion-quick) var(--ease-settle);
+}
+/* Landing on the product pillar (#capacidades-product): its row in the matrix is highlighted. */
+#capacidades:has(#capacidades-product:target) .evidence-matrix tr[data-row="product"] {
+  background: color-mix(in oklab, var(--pillar-product) 12%, transparent);
+}
+#capacidades-product:target { border-color: var(--pillar-product); }
+html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="pending"] tbody tr { opacity: 0; }
+html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="in"] tbody tr {
+  transition: opacity var(--motion-reveal) var(--ease-out);
+  transition-delay: calc(var(--i) * 80ms);
+}
+@media (forced-colors: active) {
+  .evidence-matrix td[data-yes] .evidence-matrix__dot { background: CanvasText; }
+}
+
+/* Print: never hide anything that a reveal would hold back (spec 8.2: print shows the final state). */
+@media print {
+  .evidence-matrix tbody tr,
+  .career-map__text { opacity: 1 !important; }
+  .career-map__bars a::before,
+  .proof-rail li::before { scale: 1 !important; }
+}

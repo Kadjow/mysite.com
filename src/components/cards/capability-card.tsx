@@ -8,8 +8,12 @@ import { cn } from "@/lib/utils";
 
 type Capability = SiteContent["capabilities"]["deepening"];
 
+type EvidenceTag = { id: string; name: string; target?: string };
+
 type CapabilityCardProps = {
   capability: Capability;
+  /** Derived from src/data/evidence.ts: the same relations the matrix draws. */
+  evidence: EvidenceTag[];
   icon: LucideIcon;
   evidenceLabel: string;
   deepeningLabel?: string;
@@ -18,6 +22,7 @@ type CapabilityCardProps = {
 
 export function CapabilityCard({
   capability,
+  evidence,
   icon: Icon,
   evidenceLabel,
   deepeningLabel,
@@ -61,13 +66,28 @@ export function CapabilityCard({
           className="transition-[border-color,background-color,color,box-shadow] duration-300 ease-out motion-reduce:transition-none group-hover/card:[&_[data-slot=badge]]:border-border/85 group-hover/card:[&_[data-slot=badge]]:bg-background/82 group-hover/card:[&_[data-slot=badge]]:text-foreground/78"
         />
 
-        <p className="mt-auto border-t border-border/70 pt-4 text-sm leading-6 text-foreground/88">
-          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+        {/* Below md the matrix is display:none and these tags carry the same relations; from md up they are hidden. */}
+        <div className="capability-evidence mt-auto border-t border-border/70 pt-4">
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             {evidenceLabel}
-          </span>
-          <br />
-          {capability.evidence}
-        </p>
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {evidence.map((item) => {
+              const chip = "inline-flex min-h-11 items-center rounded-full border border-border/70 px-3 text-xs text-foreground/88";
+              return (
+                <li key={item.id}>
+                  {item.target ? (
+                    <a href={item.target} className={cn(chip, "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
+                      {item.name}
+                    </a>
+                  ) : (
+                    <span className={chip}>{item.name}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </CardContent>
     </Card>
   );

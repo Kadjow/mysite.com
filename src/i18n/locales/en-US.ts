@@ -232,10 +232,26 @@ export const enUS = {
       },
     },
   },
+  evidenceSources: {
+    uniguacu: { name: "UNIGUAÇU", short: "UNIGUAÇU" },
+    atlas: { name: "Atlas", short: "Atlas" },
+    slingui: { name: "Slingui", short: "Slingui" },
+    marcondes: { name: "Marcondes", short: "Marcondes" },
+    devbox: { name: "DevBox", short: "DevBox" },
+    clawdex: { name: "ClawDex", short: "ClawDex" },
+    spark: { name: "Spark", short: "Spark" },
+    pdfTranscribe: { name: "PDF Transcribe", short: "PDF Transcribe" },
+    formApi: { name: "formAPI", short: "formAPI" },
+    postIa: { name: "Post.IA", short: "Post.IA" },
+    unipds: { name: "Graduate program in Applied AI Engineering (UNIPDS, in progress)", short: "UNIPDS program" },
+  },
   capabilities: {
     labels: {
       evidence: "Where it shows",
       deepening: "Deepening",
+      matrixCaption: "Evidence matrix: where each capability shows",
+      hasEvidence: "evidence",
+      noEvidence: "no evidence",
     },
     items: {
       web: {
@@ -243,28 +259,24 @@ export const enUS = {
         description:
           "Web apps and multi-tenant SaaS, system integrations, checkout, design tokens, and i18n.",
         items: ["TypeScript", "Angular", "React", "Next.js", "Node.js", "Prisma"],
-        evidence: "UNIGUAÇU · Slingui · PDF Transcribe",
       },
       mobile: {
         title: "Mobile Engineering",
         description:
           "Flutter apps from structure to store release: authentication, push, permissions, and white-label.",
         items: ["Flutter", "Dart", "Firebase/FCM", "CodeMagic"],
-        evidence: "Atlas · Spark · formAPI",
       },
       product: {
         title: "Product Engineering",
         description:
           "Critical flows (onboarding, authentication, checkout), white-label as a business requirement, and decisions guided by funnel and user behavior.",
         items: ["Onboarding", "Authentication", "Checkout", "White-label", "Funnel"],
-        evidence: "Atlas · Slingui · UNIGUAÇU · Marcondes · ClawDex",
       },
       architecture: {
         title: "Architecture & Delivery",
         description:
           "Modular architecture, a single multi-brand codebase, CI/CD, and reproducible environments.",
         items: ["OAuth/OIDC", "REST", "GraphQL", "GitHub Actions", "Docker"],
-        evidence: "Atlas · Slingui · DevBox",
       },
     },
     deepening: {
@@ -272,8 +284,6 @@ export const enUS = {
       description:
         "An area I'm actively deepening: agents connected to real tools, LLMs applied to products, and tools that improve the developer experience.",
       items: ["Agents", "LLMs", "OpenClaw", "CLI", "Docker"],
-      evidence:
-        "ClawDex · Post.IA · DevBox · Graduate program in Applied AI Engineering (UNIPDS, in progress)",
     },
   },
   projects: {

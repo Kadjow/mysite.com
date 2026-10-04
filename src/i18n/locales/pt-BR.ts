@@ -232,10 +232,26 @@ export const ptBR = {
       },
     },
   },
+  evidenceSources: {
+    uniguacu: { name: "UNIGUAÇU", short: "UNIGUAÇU" },
+    atlas: { name: "Atlas", short: "Atlas" },
+    slingui: { name: "Slingui", short: "Slingui" },
+    marcondes: { name: "Marcondes", short: "Marcondes" },
+    devbox: { name: "DevBox", short: "DevBox" },
+    clawdex: { name: "ClawDex", short: "ClawDex" },
+    spark: { name: "Spark", short: "Spark" },
+    pdfTranscribe: { name: "PDF Transcribe", short: "PDF Transcribe" },
+    formApi: { name: "formAPI", short: "formAPI" },
+    postIa: { name: "Post.IA", short: "Post.IA" },
+    unipds: { name: "Pós-graduação em Engenharia de IA Aplicada (UNIPDS, em andamento)", short: "Pós UNIPDS" },
+  },
   capabilities: {
     labels: {
       evidence: "Onde aparece",
       deepening: "Em aprofundamento",
+      matrixCaption: "Matriz de evidências: onde cada capacidade aparece",
+      hasEvidence: "há evidência",
+      noEvidence: "sem evidência",
     },
     items: {
       web: {
@@ -243,28 +259,24 @@ export const ptBR = {
         description:
           "Aplicações web e SaaS multi-tenant, integrações entre sistemas, checkout, design tokens e i18n.",
         items: ["TypeScript", "Angular", "React", "Next.js", "Node.js", "Prisma"],
-        evidence: "UNIGUAÇU · Slingui · PDF Transcribe",
       },
       mobile: {
         title: "Mobile Engineering",
         description:
           "Apps Flutter da estrutura à publicação: autenticação, push, permissões e white label.",
         items: ["Flutter", "Dart", "Firebase/FCM", "CodeMagic"],
-        evidence: "Atlas · Spark · formAPI",
       },
       product: {
         title: "Product Engineering",
         description:
           "Fluxos críticos (onboarding, autenticação, checkout), white label como requisito de negócio e decisões guiadas por funil e comportamento.",
         items: ["Onboarding", "Autenticação", "Checkout", "White label", "Funil"],
-        evidence: "Atlas · Slingui · UNIGUAÇU · Marcondes · ClawDex",
       },
       architecture: {
         title: "Arquitetura & Entrega",
         description:
           "Arquitetura modular, base única multi-marca, CI/CD e ambientes reproduzíveis.",
         items: ["OAuth/OIDC", "REST", "GraphQL", "GitHub Actions", "Docker"],
-        evidence: "Atlas · Slingui · DevBox",
       },
     },
     deepening: {
@@ -272,8 +284,6 @@ export const ptBR = {
       description:
         "Área em que estou aprofundando minha atuação: agentes conectados a ferramentas reais, LLMs aplicados a produto e ferramentas que melhoram a experiência de quem desenvolve.",
       items: ["Agentes", "LLMs", "OpenClaw", "CLI", "Docker"],
-      evidence:
-        "ClawDex · Post.IA · DevBox · Pós-graduação em Engenharia de IA Aplicada (UNIPDS, em andamento)",
     },
   },
   projects: {
