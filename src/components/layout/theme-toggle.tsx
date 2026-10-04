@@ -12,6 +12,23 @@ type ThemeToggleProps = {
   className?: string;
 };
 
+/**
+ * Theme switch without a cascade of colour transitions. Done here, on the click only, instead of next-themes'
+ * `disableTransitionOnChange`: that option also runs at mount and inserts/removes a global stylesheet twice
+ * during hydration, each time recalculating the style of the whole document (Gate Hero: TBT).
+ */
+function switchThemeWithoutTransitions(apply: () => void) {
+  const style = document.createElement("style");
+  style.textContent = "*,*::before,*::after{transition:none!important}";
+  document.head.appendChild(style);
+  apply();
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      style.remove();
+    }),
+  );
+}
+
 const toggleSurfaceClassName =
   "rounded-full border-border/70 bg-background/70 backdrop-blur";
 
@@ -55,7 +72,7 @@ export function ThemeToggle({ ariaLabel, className }: ThemeToggleProps) {
       className={cn(toggleSurfaceClassName, className)}
       aria-label={ariaLabel}
       aria-pressed={isDark}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={() => switchThemeWithoutTransitions(() => setTheme(isDark ? "light" : "dark"))}
     >
       {isDark ? (
         <SunMedium className="h-5 w-5" aria-hidden="true" />

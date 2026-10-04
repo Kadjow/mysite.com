@@ -256,9 +256,18 @@
 html[data-motion="full"] [data-node] [data-connect] { transition: stroke-dashoffset var(--motion-base) var(--ease-out); }
 
 /* ---------- Reduced motion: identity even if a stale --exit/--px is still on the stage ---------- */
-html[data-motion="reduced"] :is(.instrument-body, .instrument-rotor) { transform: none; }
-html[data-motion="reduced"] :is([data-layer="graduation"], [data-layer="phases"], [data-layer="pillars"]) { translate: none; }
-html[data-motion="reduced"] :is(.instrument-dots, [data-layer="graduation"], [data-layer="pillars"], .instrument-phase-labels, .instrument-pillars) { opacity: 1; }
+/* Explicit selector lists, not :is(): a complex :is() as the rightmost compound makes a change of the <html>
+   attribute invalidate the whole document instead of just these elements. */
+html[data-motion="reduced"] .instrument-body,
+html[data-motion="reduced"] .instrument-rotor { transform: none; }
+html[data-motion="reduced"] [data-layer="graduation"],
+html[data-motion="reduced"] [data-layer="phases"],
+html[data-motion="reduced"] [data-layer="pillars"] { translate: none; }
+html[data-motion="reduced"] .instrument-dots,
+html[data-motion="reduced"] [data-layer="graduation"],
+html[data-motion="reduced"] [data-layer="pillars"],
+html[data-motion="reduced"] .instrument-phase-labels,
+html[data-motion="reduced"] .instrument-pillars { opacity: 1; }
 html[data-motion="reduced"] .instrument-handoff { display: none; }
 
 /* ---------- Intro (one-shot) ----------
@@ -335,6 +344,19 @@ html[data-js][data-motion="full"] [data-stage] {
     animation-delay: calc(var(--intro-on) * 1.3s);
     animation-play-state: running !important;
   }
+}
+
+@media (max-width: 767px) {
+  /* Mobile intro exists only while InstrumentStage holds it (data-intro): created paused at its first frame
+     while the stage is below the fold ("pending"), resumed on entry ("play"). Without that attribute (no JS,
+     reduced motion, stage already on screen at load) there is no intro animation at all: final state. */
+  [data-stage]:not([data-intro]) :is(.instrument-dots, [data-layer="graduation"] line, [data-layer="phases"] line[data-major], [data-phase], .instrument-phase-labels li, [data-node] [data-dot], .instrument-pillars li, [data-closure], .instrument-photo img, [data-layer="playhead"]) {
+    animation-name: none;
+  }
+  [data-stage][data-intro="pending"] :is(.instrument-dots, [data-layer="graduation"] line, [data-layer="phases"] line[data-major], [data-phase], .instrument-phase-labels li, [data-node] [data-dot], .instrument-pillars li, [data-closure], .instrument-photo img) {
+    animation-play-state: paused;
+  }
+  [data-stage][data-intro="pending"] [data-layer="playhead"] { animation-play-state: paused !important; }
 }
 
 /* ---------- Ambient (gated by policy + toggle + visibility) ---------- */

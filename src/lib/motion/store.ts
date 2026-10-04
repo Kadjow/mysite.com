@@ -29,8 +29,10 @@ function recompute() {
     stored: readStored() ?? memoryStored,
   });
   const root = document.documentElement;
-  root.setAttribute(ATTR_MOTION, policy.reduced ? "reduced" : "full");
-  root.setAttribute(ATTR_AMBIENT, policy.ambient);
+  // Only write on change: any attribute write on <html> can invalidate styles across the whole document.
+  const motion = policy.reduced ? "reduced" : "full";
+  if (root.getAttribute(ATTR_MOTION) !== motion) root.setAttribute(ATTR_MOTION, motion);
+  if (root.getAttribute(ATTR_AMBIENT) !== policy.ambient) root.setAttribute(ATTR_AMBIENT, policy.ambient);
   if (snapshot?.reduced !== policy.reduced || snapshot?.ambient !== policy.ambient) {
     snapshot = policy;
     listeners.forEach((listener) => listener());
