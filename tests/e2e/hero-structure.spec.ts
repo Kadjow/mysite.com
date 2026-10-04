@@ -33,6 +33,8 @@ test("sem JS: ciclo desenhado e playhead estacionado em evolução", async ({ br
 });
 
 test("estático: nenhuma animação do sistema no Hero", async ({ page }) => {
+  // With full motion the ambient runs by design (E2b); the static contract is the reduced one.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   expect(await runningSystemAnimations(page, "[data-stage]")).toEqual([]);

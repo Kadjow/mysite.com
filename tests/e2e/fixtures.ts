@@ -27,6 +27,9 @@ export async function effectivelyHiddenText(page: Page) {
     if (!main) return ["<main> not found"];
     for (const el of main.querySelectorAll<HTMLElement>("h1, h2, h3, p, li, a, dd, dt, td, th")) {
       if (!el.textContent?.trim()) continue;
+      // The Hero's scroll exit is a deliberate, reversible fade (spec §3.7): ignore it once the stage has exited.
+      const stage = el.closest<HTMLElement>("[data-stage]");
+      if (stage && Number(getComputedStyle(stage).getPropertyValue("--exit")) > 0) continue;
       const style = getComputedStyle(el);
       if (style.display === "none" || style.visibility === "hidden") continue;
       let opacity = 1;

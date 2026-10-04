@@ -68,6 +68,7 @@ export const ptBR = {
         product: { label: "Produto", destination: "ver capacidade de Product Engineering" },
         ai: { label: "IA", destination: "ver projeto ClawDex" },
       },
+      motion: { name: "Motion", description: "animação ambiente", on: "ON", off: "OFF" },
     },
   },
   proofs: {

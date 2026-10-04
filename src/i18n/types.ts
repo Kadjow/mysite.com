@@ -119,6 +119,7 @@ export type SiteContent = {
       caption: string;
       phases: { idea: string; build: string; release: string; evolve: string };
       pillars: Record<"web" | "mobile" | "product" | "ai", { label: string; destination: string }>;
+      motion: { name: string; description: string; on: string; off: string };
     };
   };
   proofs: {

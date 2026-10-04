@@ -68,6 +68,7 @@ export const enUS = {
         product: { label: "Product", destination: "see Product Engineering capability" },
         ai: { label: "AI", destination: "see the ClawDex project" },
       },
+      motion: { name: "Motion", description: "ambient animation", on: "ON", off: "OFF" },
     },
   },
   proofs: {

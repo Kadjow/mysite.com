@@ -12,10 +12,18 @@ import {
   polar,
   toPercent,
 } from "@/components/hero/instrument-geometry";
+import { InstrumentStage } from "@/components/hero/instrument-stage";
+import { MotionToggle } from "@/components/motion/motion-toggle";
 import type { SiteContent } from "@/i18n";
 
 const { viewBox: V, center: C, radius: R } = GEOMETRY;
 const VIEW = `0 0 ${V} ${V}`;
+const TICKS = buildTicks();
+const tickLine = (angle: number, innerRadius: number) => {
+  const outer = polar(angle, R.gradOuter);
+  const inner = polar(angle, innerRadius);
+  return { x1: outer.x, y1: outer.y, x2: inner.x, y2: inner.y };
+};
 const vars = (value: Record<string, string | number>) => value as CSSProperties;
 
 type HeroInstrumentProps = { content: SiteContent };
@@ -25,7 +33,7 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
 
   return (
     <figure className="hero-instrument" aria-labelledby="instrument-caption">
-      <div className="instrument-stage" data-stage="" data-bleed="">
+      <InstrumentStage>
         {/* The square is the positioning context for floating pillar labels (md+); on mobile the
             pillar list flows below the dial inside it as chips. */}
         <div className="instrument-square">
@@ -35,22 +43,11 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
             <div className="instrument-rotor">
               <div className="instrument-layer" data-layer="graduation" data-ambient-loop="">
                 <svg viewBox={VIEW} aria-hidden="true">
-                  {buildTicks().map((tick, i) => {
-                    const outer = polar(tick.angle, R.gradOuter);
-                    const inner = polar(tick.angle, tick.major ? R.gradMajorInner : R.gradMinorInner);
-                    return (
-                      <line
-                        key={tick.angle}
-                        x1={outer.x}
-                        y1={outer.y}
-                        x2={inner.x}
-                        y2={inner.y}
-                        data-major={tick.major ? "" : undefined}
-                        data-fine={tick.fine ? "" : undefined}
-                        style={vars({ "--i": i })}
-                      />
-                    );
-                  })}
+                  {TICKS.map((tick, i) =>
+                    tick.major ? null : (
+                      <line key={tick.angle} {...tickLine(tick.angle, R.gradMinorInner)} data-fine={tick.fine ? "" : undefined} style={vars({ "--i": i })} />
+                    ),
+                  )}
                 </svg>
               </div>
 
@@ -75,6 +72,10 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
                     />
                   ))}
                   <path d={closurePath()} pathLength={1} data-closure="" />
+                  {/* Real phase boundaries: fixed, never part of the rotating graduation. */}
+                  {TICKS.filter((tick) => tick.major).map((tick) => (
+                    <line key={tick.angle} {...tickLine(tick.angle, R.gradMajorInner)} data-major="" />
+                  ))}
                 </svg>
               </div>
 
@@ -122,11 +123,10 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
                   <li
                     key={phase.id}
                     data-phase-label={phase.id}
-                    data-ambient-loop=""
                     lang={phase.id === "build" || phase.id === "release" ? "en" : undefined}
                     style={vars({ left: `${pos.x}%`, top: `${pos.y}%`, "--phase-index": i })}
                   >
-                    {copy.phases[phase.id]}
+                    <span data-ambient-loop="">{copy.phases[phase.id]}</span>
                   </li>
                 );
               })}
@@ -159,7 +159,13 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
             })}
           </ul>
         </div>
-      </div>
+
+        <MotionToggle copy={copy.motion} />
+
+        <svg className="instrument-handoff" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 1 0 L 1 100" pathLength={1} />
+        </svg>
+      </InstrumentStage>
       <figcaption id="instrument-caption" className="sr-only">
         {copy.caption}
       </figcaption>
