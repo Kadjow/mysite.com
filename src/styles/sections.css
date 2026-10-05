@@ -437,3 +437,91 @@ html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="in"] tbody 
 .labs-list__row:hover .labs-list__link,
 .labs-list__row:focus-visible .labs-list__link { color: var(--foreground); }
 .labs-list__row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ---------- Thinking (editorial list; heading sticky with native CSS, no pin) ---------- */
+.thinking { display: grid; gap: 2.5rem; }
+@media (min-width: 1024px) {
+  .thinking { grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
+  .thinking__heading > * { position: sticky; top: 8rem; }
+}
+.thinking__list { margin: 0; padding: 0; list-style: none; }
+.thinking__list > li { position: relative; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding-block: 1.5rem; }
+.thinking__list > li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--border);
+  transform-origin: left;
+}
+.thinking__list > li.is-studying::before {
+  background: repeating-linear-gradient(90deg, var(--muted-foreground) 0 6px, transparent 6px 12px);
+}
+.thinking__index { font-family: var(--font-mono); font-size: 1.75rem; line-height: 1; color: var(--muted-foreground); }
+.thinking__body { display: grid; gap: 0.5rem; min-width: 0; }
+.thinking__studying {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  border: 1px dashed var(--muted-foreground);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+.thinking__evidence { font-size: 0.875rem; color: var(--foreground); }
+.thinking__evidence > span {
+  margin-right: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+html[data-js][data-motion="full"] .thinking__list > li[data-reveal="pending"]::before { scale: 0 1; }
+html[data-js][data-motion="full"] .thinking__list > li[data-reveal="in"]::before { transition: scale var(--motion-draw) var(--ease-out); }
+@media print { .thinking__list > li::before { scale: 1 !important; } }
+
+/* ---------- About spec sheet ---------- */
+.about-aside { display: grid; gap: 2rem; align-content: start; }
+.about-spec__title {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.about-spec dl { margin: 0; border-top: 1px solid var(--border); }
+.about-spec dl > div { display: grid; gap: 0.25rem; padding-block: 0.75rem; border-bottom: 1px solid var(--border); }
+@media (min-width: 640px) { .about-spec dl > div { grid-template-columns: 9rem 1fr; gap: 1rem; } }
+.about-spec dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.about-spec dd { margin: 0; font-size: 0.875rem; line-height: 1.6; color: var(--foreground); }
+
+/* ---------- Community: the "current" node ---------- */
+.community-current {
+  display: inline-block;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--pillar-web);
+  vertical-align: middle;
+}
+
+/* ---------- CTA: the closing arc (evolve → idea) ---------- */
+.cycle-arc { position: absolute; right: 1.5rem; top: 1.5rem; width: 6rem; height: auto; pointer-events: none; }
+@media (min-width: 640px) { .cycle-arc { width: 8rem; } }
+.cycle-arc path { fill: none; stroke: var(--pillar-web); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+html[data-js][data-motion="full"] .cycle-arc[data-reveal="pending"] path { stroke-dashoffset: 1; }
+html[data-js][data-motion="full"] .cycle-arc[data-reveal="in"] path { transition: stroke-dashoffset var(--motion-draw) var(--ease-out); }
+html[data-js][data-motion="full"] .cycle-arc[data-reveal="in"] path + path { transition-delay: 600ms; }
+@media print { .cycle-arc path { stroke-dashoffset: 0 !important; } }
+@media (forced-colors: active) { .cycle-arc path { stroke: CanvasText; } }

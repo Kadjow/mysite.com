@@ -1,7 +1,6 @@
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Card, CardContent } from "@/components/ui/card";
 import type { SiteContent } from "@/i18n";
 
 type AboutSectionProps = {
@@ -23,30 +22,19 @@ export function AboutSection({ content }: AboutSectionProps) {
           </div>
         </Reveal>
 
-        <Reveal index={1}>
-          <Card className="surface-card rounded-[2rem] py-0">
-            <CardContent className="space-y-6 px-6 pt-6 pb-7 sm:px-7 sm:pt-7 sm:pb-8">
-              <p className="display-title text-2xl leading-[1.35] text-foreground sm:text-3xl">
-                “{about.quote}”
-              </p>
-
-              <div className="space-y-3">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  {about.factsTitle}
-                </p>
-                <dl className="divide-y divide-border/70 rounded-[1.4rem] border border-border/70 bg-background/60">
-                  {about.facts.map((fact) => (
-                    <div key={fact.label} className="space-y-1 px-4 py-3">
-                      <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                        {fact.label}
-                      </dt>
-                      <dd className="text-sm leading-6 text-foreground">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </CardContent>
-          </Card>
+        <Reveal index={1} className="about-aside">
+          <p className="display-title text-2xl leading-[1.35] text-foreground sm:text-3xl">“{about.quote}”</p>
+          <div className="about-spec">
+            <p className="about-spec__title">{about.factsTitle}</p>
+            <dl>
+              {about.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
       </div>
     </SectionWrapper>

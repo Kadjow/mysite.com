@@ -25,6 +25,7 @@ export function BeyondCodeSection({ content }: BeyondCodeSectionProps) {
           <Reveal className="h-full">
             <BeyondCodeCard
               item={devpr}
+              current
               icon={Users}
               action={
                 <ExternalLinkButton href="https://devpr.org" variant="outline" size="sm">
