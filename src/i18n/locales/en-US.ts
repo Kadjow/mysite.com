@@ -300,6 +300,24 @@ export const enUS = {
       labsTitle: "Labs",
       labsDescription: "Smaller studies and experiments.",
     },
+    diagrams: {
+      devbox: {
+        caption:
+          "DevBox main flow: inspect, plan, init and up; doctor, fidelity, down and reset as auxiliary commands. The flow never crosses the production boundary: DevBox does not connect to production.",
+        boundary: "production",
+      },
+      clawdex: {
+        caption:
+          "ClawDex: the agent takes requests from Discord and reads and writes Linear via GraphQL, keeping memory of phase, goal, risks and briefing. Reads flow freely; mutations go through a preview, wait for explicit human confirmation, and only then execute.",
+        agent: "agent",
+        memory: "memory: phase · goal · risks · briefing",
+        human: "human",
+        read: "read",
+        mutation: "mutation",
+        free: "free",
+        states: { preview: "preview", waiting: "waiting for human", confirmed: "confirmed", execute: "execute" },
+      },
+    },
     selected: {
       devbox: {
         name: "DevBox",

@@ -218,6 +218,19 @@ export type SiteContent = {
       labsTitle: string;
       labsDescription: string;
     };
+    diagrams: {
+      devbox: { caption: string; boundary: string };
+      clawdex: {
+        caption: string;
+        agent: string;
+        memory: string;
+        human: string;
+        read: string;
+        mutation: string;
+        free: string;
+        states: { preview: string; waiting: string; confirmed: string; execute: string };
+      };
+    };
     selected: {
       devbox: SelectedProjectCopy;
       clawdex: SelectedProjectCopy;

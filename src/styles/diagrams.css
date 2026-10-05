@@ -92,3 +92,59 @@ html[data-motion="reduced"] .diagram-canvas { --p: 1 !important; }
   white-space: normal;
   max-width: 12rem;
 }
+
+/* Labels that may wrap (long text in narrow frames) and quiet labels. */
+.diagram .diagram-labels li[data-wrap] { white-space: normal; max-width: 12rem; }
+.diagram .diagram-labels li[data-narrow] { max-width: 5rem; }
+.diagram .diagram-labels li[data-quiet] { color: var(--muted-foreground); text-transform: none; letter-spacing: 0.04em; }
+.diagram .diagram-labels li[data-align="center"] { text-align: center; }
+
+/* ---------- DevBox (cyan): real commands, a production boundary the flow never crosses ---------- */
+.devbox-diagram { --diagram-duration: 2000ms; max-width: 46rem; }
+.devbox-diagram__frame { position: relative; }
+.devbox-diagram [data-orientation="vertical"] { max-width: 15rem; margin-inline: auto; }
+.diagram .devbox-diagram__rail { stroke: var(--pillar-web); stroke-width: 1.5; }
+.devbox-diagram__node { fill: var(--background); stroke: var(--pillar-web); stroke-width: 1.5; }
+.devbox-diagram__aux { fill: var(--background); stroke: var(--muted-foreground); stroke-width: 1; }
+.diagram .diagram-labels li.devbox-diagram__aux-label { color: var(--muted-foreground); }
+.devbox-diagram__boundary {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4; /* a dashed pattern cannot be drawn with dashoffset: it fades in with its stage */
+  opacity: var(--s, 1);
+}
+.devbox-diagram__playhead circle { fill: var(--pillar-web); }
+.devbox-diagram__playhead {
+  translate:
+    calc(var(--s, 1) * var(--travel) * (1 - var(--vertical)) * 1px)
+    calc(var(--s, 1) * var(--travel) * var(--vertical) * 1px);
+}
+@media (forced-colors: active) {
+  .devbox-diagram__boundary { stroke: CanvasText; }
+  .devbox-diagram__playhead circle { fill: Highlight; }
+}
+
+/* ---------- ClawDex (violet): the gate opens only after the human confirmation arrives ---------- */
+.clawdex-diagram { --diagram-duration: 2400ms; max-width: 52rem; }
+.clawdex-diagram__frame { position: relative; }
+.clawdex-diagram [data-orientation="vertical"] { max-width: 15rem; margin-inline: auto; }
+.clawdex-diagram__endpoint { fill: var(--background); stroke: var(--foreground); stroke-width: 1.5; }
+.clawdex-diagram__agent { fill: var(--pillar-ai); }
+.diagram .clawdex-diagram__read { stroke: var(--foreground); }
+.diagram .clawdex-diagram__mutation { stroke: var(--pillar-ai); }
+.clawdex-diagram__human { fill: var(--background); stroke: var(--foreground); stroke-width: 2; }
+.diagram .clawdex-diagram__human-line { stroke: var(--foreground); stroke-width: 1.5; }
+.clawdex-diagram [data-gate] rect { fill: var(--pillar-ai); }
+/* The bars slide apart perpendicular to the lane; --s is the gateOpen stage, which starts after `human` ends. */
+.clawdex-diagram [data-gate-bar="a"] {
+  translate: calc(var(--s, 1) * -14px * var(--vertical)) calc(var(--s, 1) * -14px * (1 - var(--vertical)));
+}
+.clawdex-diagram [data-gate-bar="b"] {
+  translate: calc(var(--s, 1) * 14px * var(--vertical)) calc(var(--s, 1) * 14px * (1 - var(--vertical)));
+}
+.clawdex-diagram [data-state="waiting"] { font-weight: 700; }
+@media (forced-colors: active) {
+  .clawdex-diagram [data-gate] rect { fill: Highlight; }
+  .clawdex-diagram__human { stroke: CanvasText; }
+}

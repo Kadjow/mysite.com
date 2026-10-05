@@ -300,6 +300,24 @@ export const ptBR = {
       labsTitle: "Labs",
       labsDescription: "Estudos e experimentos menores.",
     },
+    diagrams: {
+      devbox: {
+        caption:
+          "Fluxo principal do DevBox: inspect, plan, init e up; doctor, fidelity, down e reset como comandos auxiliares. O fluxo nunca cruza a fronteira de produção: o DevBox não se conecta à produção.",
+        boundary: "produção",
+      },
+      clawdex: {
+        caption:
+          "ClawDex: o agente recebe pedidos pelo Discord e lê e escreve no Linear via GraphQL, com memória de fase, objetivo, riscos e briefing. Leituras fluem livremente; mutações passam por preview, aguardam confirmação humana explícita e só então são executadas.",
+        agent: "agente",
+        memory: "memória: fase · objetivo · riscos · briefing",
+        human: "humano",
+        read: "leitura",
+        mutation: "mutação",
+        free: "livre",
+        states: { preview: "preview", waiting: "aguardando humano", confirmed: "confirmado", execute: "execução" },
+      },
+    },
     selected: {
       devbox: {
         name: "DevBox",

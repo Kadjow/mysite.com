@@ -1,4 +1,4 @@
-import { LabProjectCard, SelectedProjectCard } from "@/components/cards/project-card";
+import { SelectedProjectCard } from "@/components/cards/project-card";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -12,7 +12,12 @@ type ProjectsSectionProps = {
 export function ProjectsSection({ content }: ProjectsSectionProps) {
   const selected = getSelectedProjects(content);
   const labs = getLabProjects(content);
-  const { labels } = content.projects;
+  const { labels, diagrams } = content.projects;
+  const byKey = Object.fromEntries(selected.map((project) => [project.key, project])) as Record<
+    (typeof selected)[number]["key"],
+    (typeof selected)[number]
+  >;
+  const interlude = [byKey.spark, byKey.pdfTranscribe];
 
   return (
     <SectionWrapper id="projetos">
@@ -21,30 +26,44 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           <SectionHeading {...content.sections.projects} />
         </Reveal>
 
-        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
-          {selected.map((project, index) => (
-            <Reveal key={project.key} index={index % 2} className="h-full">
-              <SelectedProjectCard project={project} labels={labels} />
-            </Reveal>
-          ))}
+        {/* Rhythm: intensity (DevBox) → calm (interlude) → intensity (ClawDex) → Labs. */}
+        <div className="projects-flow">
+          <Reveal className="projects-flow__feature">
+            <SelectedProjectCard project={byKey.devbox} labels={labels} diagrams={diagrams} />
+          </Reveal>
+          <div className="projects-flow__interlude">
+            {interlude.map((project, index) => (
+              <Reveal key={project.key} index={index} className="h-full">
+                <SelectedProjectCard project={project} labels={labels} diagrams={diagrams} />
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="projects-flow__feature">
+            <SelectedProjectCard project={byKey.clawdex} labels={labels} diagrams={diagrams} />
+          </Reveal>
         </div>
 
         <div className="space-y-5">
           <Reveal>
             <div className="space-y-1">
-              <h3 className="text-xl font-semibold tracking-tight text-foreground">
-                {labels.labsTitle}
-              </h3>
+              <h3 className="text-xl font-semibold tracking-tight text-foreground">{labels.labsTitle}</h3>
               <p className="text-sm leading-6 text-muted-foreground">{labels.labsDescription}</p>
             </div>
           </Reveal>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="labs-list">
             {labs.map((project, index) => (
-              <li key={project.name}>
-                <Reveal index={index} className="h-full">
-                  <LabProjectCard project={project} githubLabel={labels.github} />
-                </Reveal>
-              </li>
+              <Reveal as="li" key={project.name} index={index}>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="labs-list__row"
+                >
+                  <span className="labs-list__name">{project.name}</span>
+                  <span className="labs-list__desc">{project.description}</span>
+                  <span className="labs-list__link">{labels.github} ↗</span>
+                </a>
+              </Reveal>
             ))}
           </ul>
         </div>

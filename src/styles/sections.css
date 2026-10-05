@@ -411,3 +411,29 @@ html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="in"] tbody 
   .career-map__bars a::before,
   .proof-rail li::before { scale: 1 !important; }
 }
+
+/* ---------- Projects rhythm: intensity → calm → intensity ---------- */
+.projects-flow { display: grid; gap: 1.5rem; }
+.projects-flow__interlude { display: grid; gap: 1.25rem; }
+@media (min-width: 1024px) {
+  .projects-flow { gap: 0; }
+  .projects-flow__interlude {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: 6rem; /* G7: physical breathing room between the two L3 diagrams */
+  }
+}
+
+/* ---------- Labs ---------- */
+.labs-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.labs-list li { border-bottom: 1px solid var(--border); }
+.labs-list__row { display: grid; gap: 0.25rem; min-height: 44px; padding: 1rem 0.25rem; }
+@media (min-width: 768px) {
+  .labs-list__row { grid-template-columns: 12rem 1fr auto; align-items: baseline; gap: 1.5rem; }
+}
+.labs-list__name { font-weight: 600; color: var(--foreground); }
+.labs-list__desc { font-size: 0.875rem; color: var(--muted-foreground); }
+.labs-list__link { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-foreground); }
+.labs-list__row:hover .labs-list__link,
+.labs-list__row:focus-visible .labs-list__link { color: var(--foreground); }
+.labs-list__row:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

@@ -1,22 +1,17 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
 
+import { ClawdexDiagram } from "@/components/diagrams/clawdex-diagram";
+import { DevboxDiagram } from "@/components/diagrams/devbox-diagram";
 import { ExternalLinkButton } from "@/components/shared/external-link-button";
 import { TagList } from "@/components/shared/tag-list";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import type { LabProject, SelectedProject } from "@/data/projects";
+import type { SelectedProject } from "@/data/projects";
 import type { SiteContent } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 type ProjectLabels = SiteContent["projects"]["labels"];
-
-const toneMap = {
-  cyan: "from-cyan-400/18 via-cyan-300/5 to-transparent",
-  emerald: "from-emerald-400/18 via-emerald-300/5 to-transparent",
-  violet: "from-violet-400/18 via-violet-300/5 to-transparent",
-  indigo: "from-indigo-400/18 via-indigo-300/5 to-transparent",
-} satisfies Record<SelectedProject["tone"], string>;
 
 const labelClassName =
   "text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground";
@@ -33,26 +28,21 @@ function Block({ label, children }: { label: string; children: ReactNode }) {
 type SelectedProjectCardProps = {
   project: SelectedProject;
   labels: ProjectLabels;
+  diagrams: SiteContent["projects"]["diagrams"];
 };
 
-export function SelectedProjectCard({ project, labels }: SelectedProjectCardProps) {
+export function SelectedProjectCard({ project, labels, diagrams }: SelectedProjectCardProps) {
   const { featured } = project;
 
   return (
     <Card
       id={project.key}
       className={cn(
-        "surface-card relative h-full overflow-hidden rounded-[2rem] py-0 transition-[transform,border-color,box-shadow] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
-        featured && "mesh-border",
+        "surface-card relative h-full overflow-hidden rounded-[2rem] py-0",
+        // The accent now lives in the diagram (DevBox cyan, ClawDex violet): no tone gradient behind the card.
+        !featured && "shadow-none backdrop-blur-none",
       )}
     >
-      <div
-        className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-br",
-          toneMap[project.tone],
-          featured ? "h-56" : "h-40",
-        )}
-      />
 
       <CardContent
         className={cn(
@@ -79,6 +69,11 @@ export function SelectedProjectCard({ project, labels }: SelectedProjectCardProp
             {project.summary}
           </p>
         </div>
+
+        {project.key === "devbox" && project.commands ? (
+          <DevboxDiagram commands={project.commands} copy={diagrams.devbox} />
+        ) : null}
+        {project.key === "clawdex" ? <ClawdexDiagram copy={diagrams.clawdex} /> : null}
 
         <div className="grid gap-4">
           {project.problem ? <Block label={labels.problem}>{project.problem}</Block> : null}
@@ -143,33 +138,5 @@ export function SelectedProjectCard({ project, labels }: SelectedProjectCardProp
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-type LabProjectCardProps = {
-  project: LabProject;
-  githubLabel: string;
-};
-
-export function LabProjectCard({ project, githubLabel }: LabProjectCardProps) {
-  return (
-    <a
-      href={project.repoUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${project.name} · ${githubLabel}`}
-      className="group block h-full rounded-[1.5rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <Card className="surface-card h-full rounded-[1.5rem] bg-background/40 py-0 transition-[transform,border-color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:border-border/90 motion-reduce:transform-none motion-reduce:transition-none">
-        <CardContent className="flex h-full flex-col gap-3 px-5 py-5">
-          <div className="flex items-start justify-between gap-3">
-            <p className="font-semibold text-foreground">{project.name}</p>
-            <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-          </div>
-          <p className="text-sm leading-6 text-muted-foreground">{project.description}</p>
-          <TagList items={project.tags} className="mt-auto" />
-        </CardContent>
-      </Card>
-    </a>
   );
 }
