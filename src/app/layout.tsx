@@ -13,9 +13,11 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+// Only used below the fold (About quote, project learnings): not worth competing with the hero for bandwidth.
 const fraunces = Fraunces({
   variable: "--font-display",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({

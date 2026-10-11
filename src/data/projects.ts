@@ -1,10 +1,7 @@
 import type { LabProjectCopy, SelectedProjectCopy, SiteContent } from "@/i18n";
 
-type Tone = "cyan" | "emerald" | "violet" | "indigo";
-
 export type SelectedProject = SelectedProjectCopy & {
   key: keyof SiteContent["projects"]["selected"];
-  tone: Tone;
   featured: boolean;
   repoUrl?: string;
   demoUrl?: string;
@@ -17,24 +14,20 @@ export type LabProject = LabProjectCopy & {
 const selectedConfigs = [
   {
     key: "devbox",
-    tone: "cyan",
     featured: true,
     repoUrl: "https://github.com/Kadjow/DevBox",
   },
   {
     key: "clawdex",
-    tone: "indigo",
     featured: true,
   },
   {
     key: "spark",
-    tone: "emerald",
     featured: false,
     repoUrl: "https://github.com/BugMasters/Sistema_Vendas",
   },
   {
     key: "pdfTranscribe",
-    tone: "violet",
     featured: false,
     repoUrl: "https://github.com/Kadjow/post_transcribe",
     demoUrl: "https://post-transcribe-web.vercel.app",
