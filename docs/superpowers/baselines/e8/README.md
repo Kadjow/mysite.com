@@ -106,3 +106,10 @@ Cobertura pedida para a E8 → onde está: JS desabilitado e bundle bloqueado (`
 2. **NVDA + Chrome** e **alto contraste real do Windows** (checklist §5.8, itens 2 e 6): exigem execução humana.
 3. **G6**: recolocar o link do UniScale quando o domínio voltar (commit separado).
 4. Revisão final da branch inteira (plano §3).
+
+## 9. Atualização em 2026-10-11 (após a E8)
+
+- Item 1: **LCP lab target ≤ 2.0s — EXCEPTION ACCEPTED** pelo usuário. O orçamento acima continua registrado como
+  VIOLADO e não foi alterado. Registro completo em `../final/README.md` §1.
+- Item 4: revisão final da branch feita em `../final/README.md` (commit `fix: address final phase 2 review findings`).
+- Itens 2 e 3 continuam pendentes.
