@@ -129,7 +129,9 @@ for (const locale of LOCALES) {
       await page.goto("/");
       const problems = await page.evaluate(() => {
         const out: string[] = [];
-        const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+        // Labels must keep a visible gap: two words that merely touch read as one ("LEITURALIVRE").
+        const GAP = 3;
+        const hit = (a: DOMRect, b: DOMRect) => a.left < b.right + GAP && b.left < a.right + GAP && a.top < b.bottom + GAP && b.top < a.bottom + GAP;
         for (const figure of document.querySelectorAll<HTMLElement>(".atlas-diagram, .devbox-diagram, .clawdex-diagram")) {
           const frame = [...figure.querySelectorAll<HTMLElement>("[data-orientation]")].find((el) => getComputedStyle(el).display !== "none")!;
           const box = frame.getBoundingClientRect();

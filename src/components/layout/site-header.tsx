@@ -33,17 +33,22 @@ export function SiteHeader({ content, locale }: SiteHeaderProps) {
     primaryNavigation: mobileNavigationLabel,
   } = content.common.accessibility;
 
-  // Active section: one observer on the sections the nav points to; no layout reads on scroll.
+  // Active section: one observer on every section of <main>; no layout reads on scroll. Sections the nav does not
+  // point to (Hero, proofs, "beyond code") clear the state, so returning to the top never leaves a stale item.
   useEffect(() => {
-    const sections = ["#experiencia", "#capacidades", "#projetos", "#como-penso", "#sobre", "#contato"]
-      .map((href) => document.querySelector<HTMLElement>(href))
-      .filter((el): el is HTMLElement => el !== null);
+    const navTargets = new Set(["#experiencia", "#capacidades", "#projetos", "#como-penso", "#sobre", "#contato"]);
+    const sections = [...document.querySelectorAll<HTMLElement>("main section")];
+    const inBand = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (visible) setActiveHref(`#${visible.target.id}`);
+        for (const entry of entries) {
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
+        }
+        const current = sections.find((section) => inBand.has(section));
+        if (!current) return; // band between <main> and the footer: keep the last state
+        const href = `#${current.id}`;
+        setActiveHref(navTargets.has(href) ? href : null);
       },
       // A thin band around the middle of the viewport decides which section is "current".
       { rootMargin: "-40% 0px -55% 0px" },

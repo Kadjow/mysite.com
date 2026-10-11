@@ -324,8 +324,9 @@ html[data-motion="full"] .nav-indicator {
   .evidence-matrix-wrap { display: block; overflow-x: auto; }
   .capability-evidence { display: none; }
   /* The Hero "Produto" pillar lands on the product card: leave room above it so the matrix row it lights up is
-     in view too (the matrix sits right above the cards). */
-  #capacidades-product { scroll-margin-top: 27rem; }
+     in view too (the matrix sits right above the cards). Short viewports give that room back so the card itself
+     (the target) still lands on screen: at least 16rem of it below the 7rem scroll-padding. */
+  #capacidades-product { scroll-margin-top: clamp(0rem, 100vh - 23rem, 27rem); }
 }
 .evidence-matrix { width: 100%; max-width: 64rem; border-collapse: collapse; font-size: 0.8125rem; }
 .evidence-matrix th[scope="row"] {

@@ -61,7 +61,9 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
                 >
                   <span className="labs-list__name">{project.name}</span>
                   <span className="labs-list__desc">{project.description}</span>
-                  <span className="labs-list__link">{labels.github} ↗</span>
+                  <span className="labs-list__link">
+                    {labels.github} <span aria-hidden="true">↗</span>
+                  </span>
                 </a>
               </Reveal>
             ))}

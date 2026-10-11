@@ -29,17 +29,21 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // Which end the diagram left the band through: above the viewport = scrolled past = final; below = not reached.
+  const exitedAbove = useRef(false);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries[entries.length - 1]; // the latest state wins if several were queued
         setNear(entry.isIntersecting);
-        // Leaving the band (the driver unmounts): settle at the end the diagram left through, so a fast scroll
-        // never strands it half drawn. Above the viewport = scrolled past = final; below = not reached yet.
-        if (!entry.isIntersecting && el.hasAttribute("data-scrub")) {
-          el.style.setProperty("--p", entry.boundingClientRect.top < 0 ? "1" : "0");
-        }
+        if (entry.isIntersecting) return;
+        exitedAbove.current = entry.boundingClientRect.top < 0;
+        // Settle at once, so a fast scroll never strands it half drawn (also covers a diagram that starts
+        // outside the band, where `near` never changes).
+        if (el.hasAttribute("data-scrub")) el.style.setProperty("--p", exitedAbove.current ? "1" : "0");
       },
       { rootMargin: "20% 0px" },
     );
@@ -49,10 +53,18 @@ export function ScrollProgress({ children }: { children: ReactNode }) {
 
   const scrubbing = desktop && !reduced;
 
-  // Leaving scrub mode (resize below 1024px, reduced motion turned on): drop the value, CSS goes back to final.
   useEffect(() => {
-    if (!scrubbing) ref.current?.style.removeProperty("--p");
-  }, [scrubbing]);
+    const el = ref.current;
+    if (!el) return;
+    // Leaving scrub mode (resize below 1024px, reduced motion turned on): drop the value, CSS goes back to final.
+    if (!scrubbing) {
+      el.style.removeProperty("--p");
+      return;
+    }
+    // Leaving the band: settle again in the commit that unmounts the driver. A driver that mounted late could
+    // write its first, not yet measured value (0) after the observer's settle; nothing can write after this.
+    if (!near) el.style.setProperty("--p", exitedAbove.current ? "1" : "0");
+  }, [near, scrubbing]);
 
   return (
     <div ref={ref} className="diagram-scrub" data-scrub={scrubbing ? "" : undefined}>

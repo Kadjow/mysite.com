@@ -95,7 +95,6 @@ html[data-motion="reduced"] .diagram-canvas { --p: 1 !important; }
 
 /* Labels that may wrap (long text in narrow frames) and quiet labels. */
 .diagram .diagram-labels li[data-wrap] { white-space: normal; max-width: 12rem; }
-.diagram .diagram-labels li[data-narrow] { max-width: 5rem; }
 .diagram .diagram-labels li[data-quiet] { color: var(--muted-foreground); text-transform: none; letter-spacing: 0.04em; }
 .diagram .diagram-labels li[data-align="center"] { text-align: center; }
 

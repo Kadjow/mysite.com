@@ -110,7 +110,8 @@ const VERTICAL: Layout = {
   linearLabel: { x: 205, y: 70 },
   memoryLabel: { x: 140, y: 132 },
   readLabel: { x: 140, y: 182 },
-  freeLabel: { x: 240, y: 182 },
+  // Below the read lane, at its end: on one line with "read" the two words touched in pt-BR ("LEITURALIVRE").
+  freeLabel: { x: 236, y: 218 },
   mutationLabel: { x: 4, y: 232 },
   humanLabel: { x: 205, y: 346 },
   previewLabel: { x: 68, y: 270 },

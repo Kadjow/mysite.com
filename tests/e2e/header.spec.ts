@@ -10,6 +10,18 @@ test("aria-current acompanha a seção visível", async ({ page }) => {
   await expect(page.locator('header nav a[aria-current="location"]')).toHaveAttribute("href", "#sobre");
 });
 
+test("aria-current some ao voltar ao Hero e em seção fora do menu", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#experiencia");
+  const current = page.locator('header nav a[aria-current="location"]');
+  await expect(current).toHaveAttribute("href", "#experiencia");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(current).toHaveCount(0);
+  await expect(page.locator("header .nav-indicator")).toHaveCount(0);
+  await page.evaluate(() => document.getElementById("alem-do-codigo")!.scrollIntoView({ behavior: "instant" }));
+  await expect(current).toHaveCount(0);
+});
+
 test("indicador de seção ativa existe, é decorativo e acompanha o link", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#capacidades");

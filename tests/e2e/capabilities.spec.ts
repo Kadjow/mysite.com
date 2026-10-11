@@ -68,6 +68,16 @@ test("deep link do pillar Produto: linha destacada e visível junto do card", as
   expect(inView).toBe(true);
 });
 
+for (const viewport of [{ width: 1024, height: 500 }, { width: 844, height: 390 }]) {
+  test(`deep link do pillar Produto em viewport curta ${viewport.width}×${viewport.height}: o card aterrissa na tela`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#capacidades-product");
+    const top = await page.locator("#capacidades-product").evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeLessThan(viewport.height - 200);
+  });
+}
+
 test("IA: linha tracejada com rótulo de aprofundamento", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");

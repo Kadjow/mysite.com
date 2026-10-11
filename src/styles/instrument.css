@@ -274,8 +274,8 @@ html[data-motion="reduced"] .instrument-handoff { display: none; }
  * Every intro animation is always declared; its duration and delay are scaled by --intro-on.
  * --intro-on = 0 (no JS, reduced motion, mobile before the stage enters) ⇒ zero-length ⇒ final state.
  * Desktop/tablet: --intro-on = 1 at first paint (policy attributes come from the inline bootstrap).
- * Mobile: InstrumentStage sets data-intro="pending" and rewinds/pauses these animations via WAAPI,
- * then plays them on entry. If that JS never runs, nothing is ever hidden.
+ * Mobile: InstrumentStage sets data-intro="pending" (CSS holds these animations paused at their first frame),
+ * then "play" on entry. If that JS never runs, nothing is ever hidden.
  */
 html[data-js][data-motion="full"] [data-stage] {
   &[data-intro] { --intro-on: 1; }
