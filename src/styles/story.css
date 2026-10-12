@@ -22,7 +22,8 @@
  *   k6      interlude     0.00–0.30   respiro: the DevBox shrinks into the point that remains
  *   k7  T6  clawdex-head  0.00–0.80   the point travels to the agent
  *   pcx     clawdex-*     problem → built → split → HOLD → human → execute drive the ClawDex figure's own --p
- *   kx      labs          0.00–0.12   S3 placeholder: the layers leave (S4 takes over from here)
+ *   k8  T7  labs          0.00–0.80   desmontagem: the ClawDex figure undraws in reverse (edges recede, nodes go out
+ *                                     one by one) while the Labs pass; the stage is empty at the end of the track
  * ========================================================= */
 
 @property --e0 { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -31,7 +32,7 @@
 @property --k2b { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --k3 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --kp { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --kx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --k8 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --k4 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --m4 { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --k5 { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -121,7 +122,7 @@
           0.22 * var(--c5) + 0.28 * clamp(0, var(--sp-clawdex-execute, 0) / 0.6, 1)
       );
       --hold: calc(clamp(0, var(--sp-clawdex-hold, 0) / 0.25, 1) * (1 - min(1, var(--c5) * 10)));
-      --kx: clamp(0, var(--sp-labs, 0) / 0.12, 1);
+      --k8: clamp(0, var(--sp-labs, 0) / 0.8, 1);
       position: sticky;
       top: var(--header-h);
       height: calc(100svh - var(--header-h));
@@ -212,7 +213,6 @@
       top: 0;
       width: 100%;
       aspect-ratio: 1;
-      opacity: calc(1 - var(--kx));
       /* Moving HTML labels translate in container units (cq = canvas): no layout per frame. */
       container-type: size;
     }
@@ -419,7 +419,8 @@
     }
     /* The DevBox node is the playhead. */
     & .story-devbox .devbox-diagram__playhead { display: none; }
-    & .story-clawdex { --p: var(--pcx); }
+    /* T7: the same drawing, run backwards (no fade): the last stage to draw is the first to leave. */
+    & .story-clawdex { --p: calc(var(--pcx) * (1 - var(--k8))); }
     /* HOLD: the mutation stops at the closed gate; "waiting for human" holds the stage while the scroll goes on. */
     & .story-clawdex [data-state="waiting"] {
       color: color-mix(in oklab, var(--pillar-ai) calc(var(--hold) * 100%), var(--foreground));

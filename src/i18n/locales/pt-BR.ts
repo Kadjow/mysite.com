@@ -332,7 +332,7 @@ export const ptBR = {
           "Escopo da v1 fechado de propósito: Next.js + Prisma + PostgreSQL.",
         ],
         status:
-          "v1.0.0, testado em Windows com Docker Desktop. Ainda não publicado no npm.",
+          "Testado em Windows com Docker Desktop. Ainda não publicado no npm.",
         tags: ["TypeScript", "Node.js", "Docker", "Vitest"],
       },
       clawdex: {
@@ -447,9 +447,7 @@ export const ptBR = {
   },
   about: {
     paragraphs: [
-      "Hoje atuo como Desenvolvedor de Sistemas e Aplicações Pleno na Faculdade UNIGUAÇU, dentro do time UniScale, trabalhando com aplicações web, integrações entre sistemas e checkout.",
       "Antes da engenharia, trabalhei com operação — liderando o turno de uma cafeteria e treinando equipe — e com tráfego pago, lendo funil, métricas e testes A/B. Foi ali que aprendi a olhar para quem está do outro lado da tela.",
-      "Na Atlas, o mobile se tornou uma parte central da minha atuação profissional: publiquei apps Flutter usados diariamente por alunos e aprendi a cuidar de arquitetura, white label e release. Em paralelo, na Slingui, trabalhei em um SaaS multi-tenant em Angular, com design tokens e i18n. Na UNIGUAÇU, o escopo se ampliou para web, integrações e manutenção em escala.",
       "Gosto de construir produtos que atendem mais de um cliente, fluxos críticos como autenticação e checkout, e ferramentas que tiram trabalho manual das pessoas — de um CLI que monta ambientes a um agente que valida backlog.",
       "Agora estou aprofundando minha atuação em engenharia de IA aplicada, com uma pós-graduação em andamento e projetos próprios com agentes.",
     ],

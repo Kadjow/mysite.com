@@ -107,13 +107,13 @@ test("story: --p do DevBox no palco acompanha o scroll (e é reversível)", asyn
   await expect.poll(() => pOf(page, ".story-devbox")).toBe(early);
 });
 
-test("story: rolar rápido para além das figuras as deixa no estado final; voltar ao topo, no inicial", async ({ page }) => {
+test("story: rolar rápido até o fim deixa o DevBox no estado final e o ClawDex desmontado (T7); voltar ao topo, no inicial", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(page.locator(".story-devbox")).toHaveCount(1);
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await expect.poll(() => pOf(page, ".story-devbox")).toBe(1);
-  await expect.poll(() => pOf(page, ".story-clawdex")).toBe(1);
+  await expect.poll(() => pOf(page, ".story-clawdex")).toBe(0);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await expect.poll(() => pOf(page, ".story-devbox")).toBe(0);
   await expect.poll(() => pOf(page, ".story-clawdex")).toBe(0);

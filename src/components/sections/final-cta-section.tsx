@@ -30,8 +30,8 @@ export function FinalCtaSection({ content }: FinalCtaSectionProps) {
   return (
     <SectionWrapper id="contato" className="pb-20 sm:pb-24">
       <Reveal>
-        <div className="surface-card mesh-border relative overflow-hidden rounded-[2.4rem] border border-transparent px-6 py-8 sm:px-8 sm:py-10 lg:px-12">
-          <CycleArc />
+        <div className="cta-card surface-card mesh-border relative overflow-hidden rounded-[2.4rem] border border-transparent px-6 py-8 sm:px-8 sm:py-10 lg:px-12">
+          <CycleArc phases={content.hero.instrument.phases} />
 
           <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-2xl space-y-5">

@@ -35,7 +35,7 @@ const SCENES = [
   { attr: "data-scene-t5", seg: "devbox-head", at: 0.8 }, // k5 done: the matrix is gone but for the DevBox column
   { attr: "data-scene-t6", seg: "interlude", at: 0.3 }, // k6 done: the DevBox is a point
   { attr: "data-scene-clawdex", seg: "clawdex-problem", at: 1e-4 }, // the ClawDex figure starts drawing
-  { attr: "data-scene-end", seg: "labs", at: 0.12 }, // kx done: every layer is gone
+  { attr: "data-scene-end", seg: "labs", at: 0.8 }, // k8 done: the ClawDex has undrawn, the stage is empty
 ] as const;
 
 /**

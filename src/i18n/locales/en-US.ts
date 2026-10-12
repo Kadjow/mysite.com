@@ -332,7 +332,7 @@ export const enUS = {
           "V1 scope is deliberately narrow: Next.js + Prisma + PostgreSQL.",
         ],
         status:
-          "v1.0.0, tested on Windows with Docker Desktop. Not yet published to npm.",
+          "Tested on Windows with Docker Desktop. Not yet published to npm.",
         tags: ["TypeScript", "Node.js", "Docker", "Vitest"],
       },
       clawdex: {
@@ -445,9 +445,7 @@ export const enUS = {
   },
   about: {
     paragraphs: [
-      "Today I work as a Systems and Applications Developer (Mid-level) at Faculdade UNIGUAÇU, on the UniScale team, building web applications, integrations between systems, and checkout flows.",
       "Before engineering, I worked in operations — running the morning shift at a coffee shop and training the team — and in paid traffic, reading funnels, metrics, and A/B tests. That's where I learned to pay attention to the person on the other side of the screen.",
-      "At Atlas, mobile became a central part of my professional work: I shipped Flutter apps used daily by students and learned to care for architecture, white-label, and releases. In parallel, at Slingui, I worked on a multi-tenant Angular SaaS with design tokens and i18n. At UNIGUAÇU, my scope expanded to web, integrations, and maintenance at scale.",
       "I enjoy building products that serve more than one client, critical flows like authentication and checkout, and tools that take manual work off people's plates — from a CLI that sets up environments to an agent that validates a backlog.",
       "Now I'm deepening my work in applied AI engineering, with a graduate program in progress and my own projects with agents.",
     ],

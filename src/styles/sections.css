@@ -487,6 +487,22 @@ html[data-tier]:not([data-tier="static"]) .thinking__list > li[data-reveal="in"]
 
 /* ---------- About spec sheet ---------- */
 .about-aside { display: grid; gap: 2rem; align-content: start; }
+/* The photo comes back: two thin lines draw its crop, then the photo settles in (one-shot; static: final). */
+.about-photo { position: relative; width: 9rem; aspect-ratio: 4 / 5; margin: 0; }
+@media (min-width: 1024px) { .about-photo { width: 12rem; } }
+.about-photo__img { width: 100%; height: 100%; object-fit: cover; object-position: 82% center; border-radius: 0.25rem; }
+.about-photo__lines { position: absolute; inset: -0.5rem; width: calc(100% + 1rem); height: calc(100% + 1rem); overflow: visible; pointer-events: none; }
+.about-photo__lines path { fill: none; stroke: var(--pillar-web); stroke-width: 0.6; stroke-dasharray: 1; stroke-dashoffset: 0; }
+html[data-tier]:not([data-tier="static"]) .about-photo[data-reveal="pending"] .about-photo__lines path { stroke-dashoffset: 1; }
+html[data-tier]:not([data-tier="static"]) .about-photo[data-reveal="pending"] .about-photo__img { opacity: 0; scale: 1.04; }
+html[data-tier]:not([data-tier="static"]) .about-photo[data-reveal="in"] .about-photo__lines path {
+  transition: stroke-dashoffset var(--motion-draw) var(--ease-out);
+}
+html[data-tier]:not([data-tier="static"]) .about-photo[data-reveal="in"] .about-photo__img {
+  transition: opacity var(--motion-reveal) var(--ease-out) 450ms, scale var(--motion-reveal) var(--ease-out) 450ms;
+}
+@media print { .about-photo__lines path { stroke-dashoffset: 0 !important; } .about-photo__img { opacity: 1 !important; scale: none !important; } }
+@media (forced-colors: active) { .about-photo__lines path { stroke: CanvasText; } }
 .about-spec__title {
   margin-bottom: 0.5rem;
   font-family: var(--font-mono);
@@ -519,11 +535,47 @@ html[data-tier]:not([data-tier="static"]) .thinking__list > li[data-reveal="in"]
 }
 
 /* ---------- CTA: the closing arc (evolve → idea) ---------- */
-.cycle-arc { position: absolute; right: 1.5rem; top: 1.5rem; width: 6rem; height: auto; pointer-events: none; }
-@media (min-width: 640px) { .cycle-arc { width: 8rem; } }
+.cycle-arc-wrap { position: absolute; right: 1.5rem; top: 1.5rem; width: 6rem; pointer-events: none; }
+@media (min-width: 640px) { .cycle-arc-wrap { width: 8rem; } }
+.cycle-arc { display: block; width: 100%; height: auto; }
+.cycle-arc__phases {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.1rem 0.6rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+/* Story tier: drawn by the scroll while the CTA card enters the viewport (view timeline; one-shot elsewhere or without
+   support). The arc first, then the closing arrow back to "idea"; the phases light up in order with it. The timeline
+   is the card's (the card clips, so it is the scroll container of anything inside it), and every range ends before
+   the card can no longer move: at the end of the page it sits at ~28 % of its `contain` range. */
+@supports (animation-timeline: view()) {
+  html[data-tier="story"] .cta-card { view-timeline: --cycle block; }
+  html[data-tier="story"] .cycle-arc path {
+    transition: none;
+    animation: cycle-draw linear both;
+    animation-timeline: --cycle;
+    animation-range: entry 10% entry 80%;
+  }
+  html[data-tier="story"] .cycle-arc path + path { animation-range: entry 70% contain 20%; }
+  html[data-tier="story"] .cycle-arc__phases li {
+    animation: cycle-phase linear both;
+    animation-timeline: --cycle;
+    animation-range: entry calc(30% + var(--i) * 15%) entry calc(45% + var(--i) * 15%);
+  }
+}
+@keyframes cycle-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cycle-phase { from { opacity: 0.25; } to { opacity: 1; } }
 .cycle-arc path { fill: none; stroke: var(--pillar-web); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
 html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="pending"] path { stroke-dashoffset: 1; }
 html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="in"] path { transition: stroke-dashoffset var(--motion-draw) var(--ease-out); }
 html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="in"] path + path { transition-delay: 600ms; }
-@media print { .cycle-arc path { stroke-dashoffset: 0 !important; } }
+@media print { .cycle-arc path { stroke-dashoffset: 0 !important; animation: none !important; } .cycle-arc__phases li { animation: none !important; } }
 @media (forced-colors: active) { .cycle-arc path { stroke: CanvasText; } }

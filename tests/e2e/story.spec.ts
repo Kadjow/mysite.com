@@ -460,7 +460,8 @@ test.describe("S2 · camadas do palco", () => {
         ["cap-web", 0.5, { ".story-matrix__dot": true, ".story-atlas": false, ".story-bar": false, ".story-devbox": false }],
         ["devbox-status", 0.5, { ".story-devbox": true, ".story-matrix__dot": false, '.story-node[data-node="web"]': false, '.story-matrix-cols li[data-col="devbox"]': true }],
         ["clawdex-built", 0.5, { ".story-clawdex": true, ".story-devbox": false, ".story-matrix-cols li": false }],
-        ["labs", 0.5, { ".story-layers": false }],
+        ["labs", 0.4, { ".story-clawdex": true }],
+        ["labs", 0.9, { ".story-layers": false }],
       ];
       for (const order of [stops, [...stops].reverse()]) {
         for (const [seg, p, scene] of order) {
@@ -636,6 +637,22 @@ test.describe("S3 · capacidades → DevBox → respiro → ClawDex", () => {
     expect(opened).toBe(true);
     await scrollToSeg(page, "clawdex-execute", 1);
     expect(await numberStyle(page, `${H_STAGE} [data-state="execute"]`, "opacity")).toBeGreaterThan(0.99);
+  });
+
+  test("T7 Labs: o ClawDex se desmonta ao contrário (sem fade); o portão fecha antes de a linha humana recuar", async ({ page }) => {
+    const p = () => numberStyle(page, ".story-clawdex", "--p");
+    await scrollToSeg(page, "labs", 0);
+    let last = await p();
+    expect(last).toBeGreaterThan(0.99);
+    for (let v = 0.05; v <= 0.8001; v += 0.05) {
+      await scrollToSeg(page, "labs", v);
+      const now = await p();
+      expect(now, `labs ${v.toFixed(2)}`).toBeLessThanOrEqual(last + 1e-6);
+      last = now;
+      if ((await stageGateOpen(page)) > 0) expect(await stageHumanLine(page), `linha humana em ${v.toFixed(2)}`).toBeGreaterThan(0.999);
+      expect(await numberStyle(page, ".story-layers", "opacity"), "desmontagem, não fade").toBe(1);
+    }
+    expect(last).toBeLessThan(0.001);
   });
 
   for (const locale of ["pt-BR", "en-US"] as const) {

@@ -44,7 +44,8 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
           </Reveal>
         </div>
 
-        <div data-seg="labs" className="space-y-5">
+        {/* T7 (desmontagem): next to the stage while the ClawDex undraws. */}
+        <div data-seg="labs" className="story-text space-y-5">
           <Reveal>
             <div className="space-y-1">
               <h3 className="text-xl font-semibold tracking-tight text-foreground">{labels.labsTitle}</h3>

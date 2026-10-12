@@ -1,3 +1,6 @@
+import Image from "next/image";
+
+import profileImage from "@/assets/images/profile/diogo-gulhak.webp";
 import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -23,6 +26,15 @@ export function AboutSection({ content }: AboutSectionProps) {
         </Reveal>
 
         <Reveal index={1} className="about-aside">
+          {/* The photo folded into its mask in T1; it comes back here, its crop drawn by two thin lines (blueprint §5).
+              Decorative: the Hero carries the described photo. */}
+          <figure className="about-photo" data-reveal="">
+            <Image src={profileImage} alt="" sizes="(min-width: 1024px) 12rem, 9rem" className="about-photo__img" />
+            <svg className="about-photo__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 42 V0 H58" pathLength={1} />
+              <path d="M100 58 V100 H42" pathLength={1} />
+            </svg>
+          </figure>
           <p className="display-title text-2xl leading-[1.35] text-foreground sm:text-3xl">“{about.quote}”</p>
           <div className="about-spec">
             <p className="about-spec__title">{about.factsTitle}</p>
