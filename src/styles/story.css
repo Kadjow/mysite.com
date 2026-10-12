@@ -1,0 +1,110 @@
+/* =========================================================
+ * Story (Fase 2.5): one track, one sticky stage, text that scrolls past it (blueprint §4).
+ * Only the story tier (html[data-tier="story"], screen) changes layout here. In every other tier the rig, stage,
+ * frame and canvas are plain blocks: the instrument sits in the Hero row exactly as before.
+ *
+ * Progress vars (--sp-<segment>, 0 → 1) are written on .story-stage by the story driver and inherited below it.
+ * Unset (driver not started yet, or out of the story tier) ⇒ the fallback 0 in every var() = the first frame.
+ * ========================================================= */
+
+/* Sticky header height (pt-4 + 66 px pill, bordered): the stage sticks right under it. */
+:root { --header-h: 5.125rem; }
+
+.story-track { position: relative; }
+
+@keyframes story-failsafe { to { opacity: 1; } }
+
+@media screen {
+  html[data-tier="story"] {
+    /* ---------- Layout: the text scrolls in front, the rig spans the whole track behind it ---------- */
+    & .story-hero {
+      min-height: calc(100svh - var(--header-h));
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+      align-content: center;
+    }
+    & .story-hero__text,
+    & .story-track > :not(.story-hero) {
+      position: relative;
+      z-index: 1;
+    }
+    & .story-rig {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    & .story-stage {
+      /* T0 (segment "hero", first 55 %): immersive first fold → stage pose. Smoothstep, shared by every layer. */
+      --t0: clamp(0, var(--sp-hero, 0) / 0.55, 1);
+      --e0: calc(var(--t0) * var(--t0) * (3 - 2 * var(--t0)));
+      position: sticky;
+      top: var(--header-h);
+      height: calc(100svh - var(--header-h));
+      overflow: clip;
+    }
+    /* Immersive fold: the instrument's dot field covers the whole stage, then recedes into the dial during T0. */
+    & .story-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 16%, transparent) 1px, transparent 1.5px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 70% 90% at 72% 50%, black 25%, transparent 80%);
+      opacity: calc(1 - var(--e0));
+    }
+    /* Same box as the page container: cq units below are fractions of the content width/height. */
+    & .story-frame {
+      position: relative;
+      height: 100%;
+      max-width: 80rem;
+      margin-inline: auto;
+      padding-inline: 2rem;
+      container-type: size;
+    }
+
+    /* ---------- Canvas: the instrument's coordinate system, shared by every layer ----------
+     * Layout box = the "stage pose" (centered in the right part of the frame). The immersive first fold is the same
+     * box scaled up and pushed toward the right edge (--immersive-*); T0 brings it back to the stage pose. */
+    & .story-canvas {
+      --S: min(40cqw, 62cqh);
+      /* Ring ≈ 72–74 % of the stage height, pushed by the page margin against the right edge. Measured limits
+         (1200×600 … 2560×1440, room for a 17 px scrollbar): the motion toggle (below the dial) and the pillar links
+         are focusable and must stay inside the viewport, so the scale steps down with the height (below). */
+      --immersive-scale: 0.4;
+      --immersive-shift: calc((100vw - 100cqw) / 2 + 2rem);
+      position: absolute;
+      width: var(--S);
+      left: calc(73cqw - var(--S) / 2);
+      top: calc(50cqh - var(--S) / 2 - 1.5rem);
+      transform-origin: 50% calc(var(--S) / 2);
+      transform: translateX(calc((1 - var(--e0)) * var(--immersive-shift)))
+        scale(calc(1 + var(--immersive-scale) * (1 - var(--e0))));
+      /* S1 placeholder: the Hero layer leaves while the proofs pass; S2 replaces this with the decomposition. */
+      opacity: calc(1 - clamp(0, (var(--sp-proofs, 0) - 0.5) / 0.5, 1));
+    }
+    @media (max-height: 899px) {
+      & .story-canvas { --immersive-scale: 0.3; }
+    }
+    @media (max-height: 700px) {
+      & .story-canvas { --immersive-scale: 0.2; }
+    }
+    & .story-canvas .hero-instrument {
+      width: 100%;
+      margin: 0;
+    }
+    & .story-canvas :is(a, button) { pointer-events: auto; }
+
+    /* T0, inside the instrument: it reacts (the graduation turns a little and drops its fine ticks) and the inner dot
+       field recedes as it reaches the stage pose. `transform` is free here: ambient owns `rotate`, parallax `translate`. */
+    & .story-canvas [data-layer="graduation"] { transform: rotate(calc(var(--e0) * -20deg)); }
+    & .story-canvas [data-layer="graduation"] line[data-fine] { opacity: calc(1 - var(--e0)); }
+    & .story-canvas [data-layer="graduation"],
+    & .story-canvas .instrument-dots { opacity: calc(1 - 0.55 * var(--e0)); }
+
+    /* Reload / back-forward / deep link: hidden until the driver's first write (failsafe: shown after 2.5 s). */
+    &[data-story-pending] .story-stage {
+      opacity: 0;
+      animation: story-failsafe 0s linear 2.5s forwards;
+    }
+  }
+}

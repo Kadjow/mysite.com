@@ -1,8 +1,8 @@
 /* =========================================================
- * Diagrams (E4+): one definition, two engines for --p (0 → 1).
- *   desktop + full motion : ScrollProgress writes --p on .diagram-scrub (scroll-synced, reversible)
- *   mobile/tablet + full  : --p transitions 0 → 1 once, when the canvas enters (data-reveal="in")
- *   reduced / no JS / print: --p stays 1 (final state)
+ * Diagrams (E4+): one definition, engines for --p (0 → 1) per tier (blueprint §3).
+ *   story  : ScrollProgress writes --p on .diagram-scrub (scroll-synced, reversible)
+ *   mid    : --p transitions 0 → 1 once, when the canvas enters (data-reveal="in")
+ *   static / no JS / print: --p stays 1 (final state)
  * ========================================================= */
 
 /* Unregistered or unsupported ⇒ --p behaves as 1 (final state). */
@@ -24,20 +24,20 @@
   .diagram [data-orientation="horizontal"] { display: block; }
 }
 
-/* Engine 2 (mobile/tablet, full motion): one-shot. */
-html[data-js][data-motion="full"] .diagram-canvas[data-reveal="pending"] { --p: 0; }
-html[data-js][data-motion="full"] .diagram-canvas[data-reveal="in"] {
+/* Engine 2 (mid tier): one-shot. */
+html[data-tier="mid"] .diagram-canvas[data-reveal="pending"] { --p: 0; }
+html[data-tier="mid"] .diagram-canvas[data-reveal="in"] {
   transition:
     --p var(--diagram-duration, 1800ms) linear,
     opacity var(--motion-reveal) var(--ease-out),
     translate var(--motion-reveal) var(--ease-out);
 }
-/* Engine 1 (desktop, full motion): the wrapper holds 0 until ScrollProgress writes the real value; no lag. */
-html[data-js][data-motion="full"] .diagram-scrub[data-scrub] { --p: 0; }
-html[data-js][data-motion="full"] .diagram-scrub[data-scrub] .diagram-canvas[data-reveal="in"] {
+/* Engine 1 (story tier): the wrapper holds 0 until ScrollProgress writes the real value; no lag. */
+html[data-tier="story"] .diagram-scrub[data-scrub] { --p: 0; }
+html[data-tier="story"] .diagram-scrub[data-scrub] .diagram-canvas[data-reveal="in"] {
   transition: opacity var(--motion-reveal) var(--ease-out), translate var(--motion-reveal) var(--ease-out);
 }
-/* Engine 3 (reduced / print): final. */
+/* Engine 3 (static tier: reduced, <768; print): final. */
 html[data-motion="reduced"] .diagram-canvas { --p: 1 !important; }
 @media print { .diagram-canvas { --p: 1 !important; } }
 

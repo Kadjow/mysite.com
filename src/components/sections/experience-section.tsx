@@ -25,7 +25,7 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
   };
 
   return (
-    <SectionWrapper id="experiencia" className="py-14 sm:py-24">
+    <SectionWrapper id="experiencia" className="py-14 sm:py-24" seg="career">
       <div className="space-y-8 sm:space-y-10">
         <Reveal>
           <SectionHeading {...content.sections.experience} />

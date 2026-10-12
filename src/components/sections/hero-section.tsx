@@ -1,24 +1,24 @@
+import type { ReactNode } from "react";
 import { ArrowRight, MessageCircleMore } from "lucide-react";
 
-import { HeroInstrument } from "@/components/hero/hero-instrument";
-import { SectionWrapper } from "@/components/layout/section-wrapper";
 import { ExternalLinkButton } from "@/components/shared/external-link-button";
 import { Badge } from "@/components/ui/badge";
 import type { SiteContent } from "@/i18n";
 
 type HeroSectionProps = {
   content: SiteContent;
+  /** The story rig holding the instrument: a grid cell here, the sticky stage of the whole track in the story tier. */
+  stage: ReactNode;
 };
 
-export function HeroSection({ content }: HeroSectionProps) {
+/**
+ * Hero row. The text is the section (segment "hero": the Hero reorganizes into the story while it scrolls away);
+ * the instrument lives in the story rig, which comes right after it in the DOM (reading and tab order unchanged).
+ */
+export function HeroSection({ content, stage }: HeroSectionProps) {
   return (
-    <SectionWrapper
-      id="inicio"
-      className="overflow-x-clip py-14 pt-8 sm:py-24 sm:pt-14"
-      containerClassName="space-y-10"
-    >
-      <div className="grid items-center gap-8 sm:gap-10 md:grid-cols-[1fr_0.85fr] lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-        <div className="space-y-5 sm:space-y-7">
+    <div className="story-hero mx-auto grid w-full max-w-7xl items-center gap-8 overflow-x-clip px-4 py-14 pt-8 sm:gap-10 sm:px-6 sm:py-24 sm:pt-14 md:grid-cols-[1fr_0.85fr] lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-8">
+        <section id="inicio" data-seg="hero" data-seg-line="0" className="story-hero__text space-y-5 sm:space-y-7">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="text-sm font-semibold text-foreground sm:text-base">
               {content.site.brand.fullName}
@@ -58,10 +58,9 @@ export function HeroSection({ content }: HeroSectionProps) {
               <MessageCircleMore />
             </ExternalLinkButton>
           </div>
-        </div>
+        </section>
 
-        <HeroInstrument content={content} />
-      </div>
-    </SectionWrapper>
+        {stage}
+    </div>
   );
 }

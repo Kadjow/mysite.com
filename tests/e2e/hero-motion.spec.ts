@@ -108,11 +108,14 @@ test("ambiente pausa fora do viewport", async ({ page }) => {
   await expect.poll(() => ambientPlayState(page)).toBe("paused");
 });
 
-test("saída por scroll aplica transform no desktop (sem pin: a página rola normalmente)", async ({ page }) => {
+test("T0 no story: o instrumento sai da pose imersiva pelo scroll; a página rola normalmente", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  const canvasTransform = () => page.locator(".story-canvas").evaluate((el) => getComputedStyle(el).transform);
+  const immersive = await canvasTransform();
+  expect(immersive).not.toBe("none");
   await page.evaluate(() => window.scrollTo(0, 500));
-  await expect.poll(() => page.locator(".instrument-rotor").evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+  await expect.poll(canvasTransform).not.toBe(immersive);
   expect(await page.evaluate(() => window.scrollY)).toBe(500);
   await expect(page.locator("h1")).toHaveCSS("transform", "none");
 });
@@ -127,24 +130,14 @@ test("pillar em hover: halo do nó fixado acende e a linha até a foto desenha",
   await expect(page.locator('[data-node="mobile"] [data-connect]')).toHaveCSS("stroke-dashoffset", /^0(px|%)?$/);
 });
 
-test("mobile: intro fica pendente fora da dobra e toca ao entrar", async ({ page }) => {
+test("mobile (static, D7): sem intro nem ambient; estado final já ao entrar, playhead em evolução", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 560 });
   await page.goto("/");
-  const stage = page.locator("[data-stage]");
-  await expect(stage).toHaveAttribute("data-intro", "pending");
-  await stage.scrollIntoViewIfNeeded();
-  await expect(stage).toHaveAttribute("data-intro", "play");
-  await expect.poll(() => page.locator("[data-phase]").first().evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset)), { timeout: 5000 }).toBe(0);
-});
-
-test("mobile: com ambiente OFF o playhead one-shot ainda percorre o ciclo e estaciona em evolução", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 560 });
-  await page.addInitScript((key) => localStorage.setItem(key, "off"), STORAGE_KEY);
-  await page.goto("/");
-  const playhead = page.locator('[data-layer="playhead"]');
-  await expect(playhead).toHaveCSS("animation-name", "instrument-playhead-once");
+  await expect(page.locator("html")).toHaveAttribute("data-tier", "static");
   await page.locator("[data-stage]").scrollIntoViewIfNeeded();
-  await expect.poll(() => playheadRotate(page), { timeout: 9000 }).toBe("315deg");
+  expect(await runningSystemAnimations(page, "[data-stage]")).toEqual([]);
+  expect(await page.locator("[data-phase]").first().evaluate((el) => parseFloat(getComputedStyle(el).strokeDashoffset))).toBe(0);
+  expect(await playheadRotate(page)).toBe("315deg");
 });
 
 test("mobile: chips continuam visíveis quando o instrumento chega ao centro da tela", async ({ page }) => {

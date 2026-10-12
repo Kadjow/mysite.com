@@ -1,6 +1,7 @@
 /* =========================================================
  * Section-level graphics (E3+): proof rail, career map, header indicator.
- * Same rules as the Hero: final state by default; motion only under html[data-js][data-motion="full"];
+ * Same rules as the Hero: final state by default; one-shot drawing only in the animated tiers
+ * (html[data-tier]:not([data-tier="static"]) = mid or story, blueprint §3); plain reveal stays on data-motion="full";
  * no complex :is() as the rightmost compound under html[data-...] (document-wide invalidation).
  * ========================================================= */
 
@@ -205,18 +206,18 @@
 }
 
 /* Motion (L2): bars grow from their start in start-date order; one temporal sweep (md+). */
-html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 0 1; }
-html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__text { opacity: 0; }
-html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__bars a::before {
+html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 0 1; }
+html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="pending"] .career-map__text { opacity: 0; }
+html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="in"] .career-map__bars a::before {
   transition: scale var(--motion-draw) var(--ease-out);
   transition-delay: calc(var(--i) * 120ms);
 }
-html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__text {
+html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="in"] .career-map__text {
   transition: opacity var(--motion-base) var(--ease-out);
   transition-delay: calc(var(--i) * 120ms + 350ms);
 }
 @media (max-width: 767px) {
-  html[data-js][data-motion="full"] .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 1 0; }
+  html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="pending"] .career-map__bars a::before { scale: 1 0; }
 }
 @keyframes career-sweep {
   from { translate: -100% 0; opacity: 1; }
@@ -224,14 +225,14 @@ html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__tex
   to { translate: 0 0; opacity: 0; }
 }
 @media (min-width: 768px) {
-  html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__sweep {
+  html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="in"] .career-map__sweep {
     display: block;
     position: absolute;
     inset: 0;
     overflow: clip;
     pointer-events: none;
   }
-  html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__sweep span {
+  html[data-tier]:not([data-tier="static"]) .career-map[data-reveal="in"] .career-map__sweep span {
     position: absolute;
     inset: 0;
     border-right: 1px solid var(--pillar-web);
@@ -300,8 +301,8 @@ html[data-js][data-motion="full"] .career-map[data-reveal="in"] .career-map__tex
   html[data-motion="full"] .proof-rail__destination { transition: opacity var(--motion-quick) var(--ease-out); }
 }
 /* Receives the Hero handoff: the top hairline of each segment draws on entry. */
-html[data-js][data-motion="full"] .proof-rail[data-reveal="pending"] li::before { scale: 0 1; }
-html[data-js][data-motion="full"] .proof-rail[data-reveal="in"] li::before {
+html[data-tier]:not([data-tier="static"]) .proof-rail[data-reveal="pending"] li::before { scale: 0 1; }
+html[data-tier]:not([data-tier="static"]) .proof-rail[data-reveal="in"] li::before {
   transition: scale var(--motion-draw) var(--ease-out);
   transition-delay: calc(var(--i) * var(--stagger-step));
 }
@@ -396,8 +397,8 @@ html[data-motion="full"] .evidence-matrix td[data-yes] .evidence-matrix__dot {
   background: color-mix(in oklab, var(--pillar-product) 12%, transparent);
 }
 #capacidades-product:target { border-color: var(--pillar-product); }
-html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="pending"] tbody tr { opacity: 0; }
-html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="in"] tbody tr {
+html[data-tier]:not([data-tier="static"]) .evidence-matrix-wrap[data-reveal="pending"] tbody tr { opacity: 0; }
+html[data-tier]:not([data-tier="static"]) .evidence-matrix-wrap[data-reveal="in"] tbody tr {
   transition: opacity var(--motion-reveal) var(--ease-out);
   transition-delay: calc(var(--i) * 80ms);
 }
@@ -480,8 +481,8 @@ html[data-js][data-motion="full"] .evidence-matrix-wrap[data-reveal="in"] tbody 
   text-transform: uppercase;
   color: var(--muted-foreground);
 }
-html[data-js][data-motion="full"] .thinking__list > li[data-reveal="pending"]::before { scale: 0 1; }
-html[data-js][data-motion="full"] .thinking__list > li[data-reveal="in"]::before { transition: scale var(--motion-draw) var(--ease-out); }
+html[data-tier]:not([data-tier="static"]) .thinking__list > li[data-reveal="pending"]::before { scale: 0 1; }
+html[data-tier]:not([data-tier="static"]) .thinking__list > li[data-reveal="in"]::before { transition: scale var(--motion-draw) var(--ease-out); }
 @media print { .thinking__list > li::before { scale: 1 !important; } }
 
 /* ---------- About spec sheet ---------- */
@@ -521,8 +522,8 @@ html[data-js][data-motion="full"] .thinking__list > li[data-reveal="in"]::before
 .cycle-arc { position: absolute; right: 1.5rem; top: 1.5rem; width: 6rem; height: auto; pointer-events: none; }
 @media (min-width: 640px) { .cycle-arc { width: 8rem; } }
 .cycle-arc path { fill: none; stroke: var(--pillar-web); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
-html[data-js][data-motion="full"] .cycle-arc[data-reveal="pending"] path { stroke-dashoffset: 1; }
-html[data-js][data-motion="full"] .cycle-arc[data-reveal="in"] path { transition: stroke-dashoffset var(--motion-draw) var(--ease-out); }
-html[data-js][data-motion="full"] .cycle-arc[data-reveal="in"] path + path { transition-delay: 600ms; }
+html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="pending"] path { stroke-dashoffset: 1; }
+html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="in"] path { transition: stroke-dashoffset var(--motion-draw) var(--ease-out); }
+html[data-tier]:not([data-tier="static"]) .cycle-arc[data-reveal="in"] path + path { transition-delay: 600ms; }
 @media print { .cycle-arc path { stroke-dashoffset: 0 !important; } }
 @media (forced-colors: active) { .cycle-arc path { stroke: CanvasText; } }

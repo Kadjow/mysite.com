@@ -1,0 +1,557 @@
+{
+  "buildId": "C3pMi2ODwJ2HJxEkb9OEh",
+  "runs": [
+    {
+      "locale": "pt-BR",
+      "viewport": "1920x1080",
+      "story": false,
+      "pageVh": 10.87,
+      "pagePx": 11740,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.7
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.13
+        },
+        {
+          "id": "experiencia",
+          "vh": 2.55
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.38
+        },
+        {
+          "id": "projetos",
+          "vh": 3.03
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.17
+        },
+        {
+          "id": "sobre",
+          "vh": 0.84
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.48
+        },
+        {
+          "id": "contato",
+          "vh": 0.46
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "viewport": "1440x900",
+      "story": false,
+      "pageVh": 13.04,
+      "pagePx": 11740,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.84
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.16
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.06
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.65
+        },
+        {
+          "id": "projetos",
+          "vh": 3.63
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.41
+        },
+        {
+          "id": "sobre",
+          "vh": 1
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.58
+        },
+        {
+          "id": "contato",
+          "vh": 0.55
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "viewport": "1366x768",
+      "story": false,
+      "pageVh": 15.29,
+      "pagePx": 11740,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.98
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.18
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.58
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.94
+        },
+        {
+          "id": "projetos",
+          "vh": 4.26
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.65
+        },
+        {
+          "id": "sobre",
+          "vh": 1.18
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.67
+        },
+        {
+          "id": "contato",
+          "vh": 0.65
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "viewport": "1200x800",
+      "story": false,
+      "pageVh": 14.96,
+      "pagePx": 11970,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 1.1
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.2
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.47
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.89
+        },
+        {
+          "id": "projetos",
+          "vh": 4.09
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.62
+        },
+        {
+          "id": "sobre",
+          "vh": 1.13
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.65
+        },
+        {
+          "id": "contato",
+          "vh": 0.62
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "viewport": "1024x768",
+      "story": false,
+      "pageVh": 16.59,
+      "pagePx": 12741,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 1.3
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.22
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.91
+        },
+        {
+          "id": "capacidades",
+          "vh": 2.08
+        },
+        {
+          "id": "projetos",
+          "vh": 4.35
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.75
+        },
+        {
+          "id": "sobre",
+          "vh": 1.34
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.7
+        },
+        {
+          "id": "contato",
+          "vh": 0.73
+        }
+      ]
+    },
+    {
+      "locale": "pt-BR",
+      "viewport": "390x844",
+      "story": false,
+      "pageVh": 22.83,
+      "pagePx": 19266,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 1.36
+        },
+        {
+          "id": "(Provas rápidas)",
+          "vh": 0.38
+        },
+        {
+          "id": "experiencia",
+          "vh": 5.99
+        },
+        {
+          "id": "capacidades",
+          "vh": 3.05
+        },
+        {
+          "id": "projetos",
+          "vh": 5.94
+        },
+        {
+          "id": "como-penso",
+          "vh": 2.27
+        },
+        {
+          "id": "sobre",
+          "vh": 2.04
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.79
+        },
+        {
+          "id": "contato",
+          "vh": 0.75
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "1920x1080",
+      "story": false,
+      "pageVh": 10.9,
+      "pagePx": 11769,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.7
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.15
+        },
+        {
+          "id": "experiencia",
+          "vh": 2.57
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.34
+        },
+        {
+          "id": "projetos",
+          "vh": 3.05
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.17
+        },
+        {
+          "id": "sobre",
+          "vh": 0.83
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.48
+        },
+        {
+          "id": "contato",
+          "vh": 0.46
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "1440x900",
+      "story": false,
+      "pageVh": 13.08,
+      "pagePx": 11769,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.84
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.18
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.09
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.61
+        },
+        {
+          "id": "projetos",
+          "vh": 3.66
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.41
+        },
+        {
+          "id": "sobre",
+          "vh": 1
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.58
+        },
+        {
+          "id": "contato",
+          "vh": 0.55
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "1366x768",
+      "story": false,
+      "pageVh": 15.32,
+      "pagePx": 11769,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.98
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.21
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.62
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.88
+        },
+        {
+          "id": "projetos",
+          "vh": 4.29
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.65
+        },
+        {
+          "id": "sobre",
+          "vh": 1.17
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.67
+        },
+        {
+          "id": "contato",
+          "vh": 0.65
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "1200x800",
+      "story": false,
+      "pageVh": 14.82,
+      "pagePx": 11860,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 0.98
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.2
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.47
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.81
+        },
+        {
+          "id": "projetos",
+          "vh": 4.12
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.62
+        },
+        {
+          "id": "sobre",
+          "vh": 1.16
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.65
+        },
+        {
+          "id": "contato",
+          "vh": 0.62
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "1024x768",
+      "story": false,
+      "pageVh": 16.61,
+      "pagePx": 12754,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 1.3
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.22
+        },
+        {
+          "id": "experiencia",
+          "vh": 3.91
+        },
+        {
+          "id": "capacidades",
+          "vh": 1.99
+        },
+        {
+          "id": "projetos",
+          "vh": 4.35
+        },
+        {
+          "id": "como-penso",
+          "vh": 1.81
+        },
+        {
+          "id": "sobre",
+          "vh": 1.3
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.74
+        },
+        {
+          "id": "contato",
+          "vh": 0.77
+        }
+      ]
+    },
+    {
+      "locale": "en-US",
+      "viewport": "390x844",
+      "story": false,
+      "pageVh": 22.64,
+      "pagePx": 19106,
+      "domNodes": 1574,
+      "sections": [
+        {
+          "id": "inicio",
+          "vh": 1.28
+        },
+        {
+          "id": "(Quick proof)",
+          "vh": 0.4
+        },
+        {
+          "id": "experiencia",
+          "vh": 5.91
+        },
+        {
+          "id": "capacidades",
+          "vh": 3.05
+        },
+        {
+          "id": "projetos",
+          "vh": 5.89
+        },
+        {
+          "id": "como-penso",
+          "vh": 2.2
+        },
+        {
+          "id": "sobre",
+          "vh": 2.08
+        },
+        {
+          "id": "alem-do-codigo",
+          "vh": 0.79
+        },
+        {
+          "id": "contato",
+          "vh": 0.79
+        }
+      ]
+    }
+  ]
+}

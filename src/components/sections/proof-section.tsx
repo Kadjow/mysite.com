@@ -35,7 +35,7 @@ export function ProofSection({ content }: ProofSectionProps) {
   >;
 
   return (
-    <SectionWrapper className="py-0 sm:py-0">
+    <SectionWrapper className="py-0 sm:py-0" seg="proofs">
       <ul aria-label={content.proofs.ariaLabel} className="proof-rail" data-reveal="">
         {proofs.map(([key, target], index) => {
           const proof = content.proofs.items[key];

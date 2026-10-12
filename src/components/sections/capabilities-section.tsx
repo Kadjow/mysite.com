@@ -37,7 +37,7 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
     }));
 
   return (
-    <SectionWrapper id="capacidades">
+    <SectionWrapper id="capacidades" seg="capabilities">
       <div className="space-y-10">
         <Reveal>
           <SectionHeading {...content.sections.capabilities} />

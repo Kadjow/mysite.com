@@ -6,6 +6,7 @@
 @import "../styles/instrument.css";
 @import "../styles/sections.css";
 @import "../styles/diagrams.css";
+@import "../styles/story.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -111,7 +111,7 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
                 src={profileImage}
                 alt={content.hero.profilePhotoAlt}
                 preload
-                sizes="(min-width: 1024px) 19rem, (min-width: 768px) 12.5rem, 47vw"
+                sizes="(min-width: 1200px) 22rem, (min-width: 1024px) 19rem, (min-width: 768px) 12.5rem, 47vw"
                 className="size-full object-cover object-[82%_center]"
               />
             </div>
@@ -161,10 +161,6 @@ export function HeroInstrument({ content }: HeroInstrumentProps) {
         </div>
 
         <MotionToggle copy={copy.motion} />
-
-        <svg className="instrument-handoff" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 1 0 L 1 100" pathLength={1} />
-        </svg>
       </InstrumentStage>
       <figcaption id="instrument-caption" className="sr-only">
         {copy.caption}

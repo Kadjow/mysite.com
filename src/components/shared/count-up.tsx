@@ -17,15 +17,18 @@ function easeOutQuint(progress: number) {
   return 1 - Math.pow(1 - progress, 5);
 }
 
-/** SSR and no-JS render the final value; the count only replays for values the visitor has not seen yet. */
+/**
+ * SSR and no-JS render the final value. Only the mid tier counts (blueprint §3): story shows the value lit by the
+ * stage, static shows it plain. The count only replays for values the visitor has not seen yet.
+ */
 export function CountUp({ to, suffix = "", duration = 950, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const { reduced } = useMotionPolicy();
+  const { tier } = useMotionPolicy();
   const [value, setValue] = useState(to);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced || isInViewport(el)) return;
+    if (!el || tier !== "mid" || isInViewport(el)) return;
 
     let frameId = 0;
     setValue(0);
@@ -45,7 +48,7 @@ export function CountUp({ to, suffix = "", duration = 950, className }: CountUpP
       cancelAnimationFrame(frameId);
       setValue(to);
     };
-  }, [duration, reduced, to]);
+  }, [duration, tier, to]);
 
   return (
     <span ref={ref} className={cn("inline-block tabular-nums", className)}>

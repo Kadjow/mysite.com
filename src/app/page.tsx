@@ -1,3 +1,4 @@
+import { HeroInstrument } from "@/components/hero/hero-instrument";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AboutSection } from "@/components/sections/about-section";
@@ -9,6 +10,8 @@ import { HeroSection } from "@/components/sections/hero-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { ProofSection } from "@/components/sections/proof-section";
 import { ThinkingSection } from "@/components/sections/thinking-section";
+import { StoryStage } from "@/components/story/story-stage";
+import { StoryTrack } from "@/components/story/story-track";
 import { getCurrentContent } from "@/i18n";
 
 export default async function Home() {
@@ -22,11 +25,20 @@ export default async function Home() {
       </a>
       <SiteHeader content={content} locale={locale} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        <HeroSection content={content} />
-        <ProofSection content={content} />
-        <ExperienceSection content={content} />
-        <CapabilitiesSection content={content} />
-        <ProjectsSection content={content} />
+        <StoryTrack>
+          <HeroSection
+            content={content}
+            stage={
+              <StoryStage>
+                <HeroInstrument content={content} />
+              </StoryStage>
+            }
+          />
+          <ProofSection content={content} />
+          <ExperienceSection content={content} />
+          <CapabilitiesSection content={content} />
+          <ProjectsSection content={content} />
+        </StoryTrack>
         <ThinkingSection content={content} />
         <AboutSection content={content} />
         <BeyondCodeSection content={content} />

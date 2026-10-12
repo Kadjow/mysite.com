@@ -195,53 +195,18 @@
  * ========================================================= */
 
 .instrument-stage {
-  --exit: 0;
-  --exit-rotate: 0;
   --px: 0;
   --py: 0;
   /* 0 ⇒ every intro animation has zero duration/delay ⇒ the final state shows immediately. */
   --intro-on: 0;
 }
 
-/* ---------- Scroll exit + parallax (vars written by InstrumentStage) ---------- */
-.instrument-body { transform: scale(calc(1 - 0.08 * var(--exit))); }
-.instrument-rotor { transform: rotate(calc(24deg * var(--exit-rotate))); }
-@media (max-width: 767px) {
-  .instrument-rotor { transform: none; }
-}
-/* Individual transform properties: parallax uses `translate`, ambient uses `rotate`, exit uses `transform`. */
+/* ---------- Pointer parallax (story tier only; vars written by InstrumentStage) ----------
+ * Individual transform properties: parallax uses `translate`, ambient uses `rotate`, the story stage uses
+ * `transform` on its own wrappers (story.css). */
 [data-layer="graduation"] { translate: calc(var(--px) * 2px) calc(var(--py) * 2px); }
 [data-layer="phases"] { translate: calc(var(--px) * 3px) calc(var(--py) * 3px); }
 [data-layer="pillars"] { translate: calc(var(--px) * 5px) calc(var(--py) * 5px); }
-.instrument-dots,
-[data-layer="graduation"] { opacity: calc(1 - 0.7 * var(--exit)); }
-[data-layer="pillars"],
-.instrument-phase-labels,
-.instrument-pillars { opacity: calc(1 - min(1, var(--exit) / 0.6)); }
-
-/* Handoff connector toward the proof section (desktop only). */
-.instrument-handoff { display: none; }
-@media (min-width: 1024px) {
-  .instrument-handoff {
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    width: 2px;
-    height: 6rem;
-  }
-  .instrument-handoff path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - clamp(0, (var(--exit) - 0.4) / 0.6, 1));
-  }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .instrument-handoff { display: none; }
-}
 
 /* ---------- Respond: hovering/focusing a pillar pins it (node accent + Connect line to the photo) ---------- */
 [data-node] { --pinned: 0; }
@@ -255,40 +220,24 @@
 [data-node] [data-connect] { stroke-dashoffset: calc(1 - var(--pinned)); }
 html[data-motion="full"] [data-node] [data-connect] { transition: stroke-dashoffset var(--motion-base) var(--ease-out); }
 
-/* ---------- Reduced motion: identity even if a stale --exit/--px is still on the stage ---------- */
+/* ---------- Reduced motion: identity even if a stale --px is still on the stage ---------- */
 /* Explicit selector lists, not :is(): a complex :is() as the rightmost compound makes a change of the <html>
    attribute invalidate the whole document instead of just these elements. */
-html[data-motion="reduced"] .instrument-body,
-html[data-motion="reduced"] .instrument-rotor { transform: none; }
 html[data-motion="reduced"] [data-layer="graduation"],
 html[data-motion="reduced"] [data-layer="phases"],
 html[data-motion="reduced"] [data-layer="pillars"] { translate: none; }
-html[data-motion="reduced"] .instrument-dots,
-html[data-motion="reduced"] [data-layer="graduation"],
-html[data-motion="reduced"] [data-layer="pillars"],
-html[data-motion="reduced"] .instrument-phase-labels,
-html[data-motion="reduced"] .instrument-pillars { opacity: 1; }
-html[data-motion="reduced"] .instrument-handoff { display: none; }
 
 /* ---------- Intro (one-shot) ----------
  * Every intro animation is always declared; its duration and delay are scaled by --intro-on.
- * --intro-on = 0 (no JS, reduced motion, mobile before the stage enters) ⇒ zero-length ⇒ final state.
- * Desktop/tablet: --intro-on = 1 at first paint (policy attributes come from the inline bootstrap).
- * Mobile: InstrumentStage sets data-intro="pending" (CSS holds these animations paused at their first frame),
- * then "play" on entry. If that JS never runs, nothing is ever hidden.
+ * --intro-on = 0 (no JS, static tier: reduced motion or <768) ⇒ zero-length ⇒ final state.
+ * Animated tiers (mid, story): --intro-on = 1 at first paint (the tier comes from the inline bootstrap).
  */
-html[data-js][data-motion="full"] [data-stage] {
-  &[data-intro] { --intro-on: 1; }
-  @media (min-width: 768px) {
-    & { --intro-on: 1; }
-  }
-}
+html[data-tier]:not([data-tier="static"]) [data-stage] { --intro-on: 1; }
 
 @keyframes instrument-fade { from { opacity: 0; } }
 @keyframes instrument-draw { from { stroke-dashoffset: 1; } }
 @keyframes instrument-settle { from { opacity: 0; scale: 0.6; } }
 @keyframes instrument-photo-in { from { scale: 0.98; } }
-@keyframes instrument-playhead-once { from { rotate: 0deg; } to { rotate: 315deg; } }
 
 .instrument-dots {
   animation: instrument-fade var(--ease-out) both;
@@ -335,31 +284,8 @@ html[data-js][data-motion="full"] [data-stage] {
   animation: instrument-photo-in var(--ease-out) both;
   animation-duration: calc(var(--intro-on) * 400ms);
 }
-@media (max-width: 767px) {
-  /* Mobile: the playhead travels the cycle once and parks on "evolução". It is intro, not ambient,
-     so neither the ambient play-state rules nor ambient OFF may stop it. */
-  [data-layer="playhead"] {
-    animation: instrument-playhead-once linear both;
-    animation-duration: calc(var(--intro-on) * 4.5s);
-    animation-delay: calc(var(--intro-on) * 1.3s);
-    animation-play-state: running !important;
-  }
-}
 
-@media (max-width: 767px) {
-  /* Mobile intro exists only while InstrumentStage holds it (data-intro): created paused at its first frame
-     while the stage is below the fold ("pending"), resumed on entry ("play"). Without that attribute (no JS,
-     reduced motion, stage already on screen at load) there is no intro animation at all: final state. */
-  [data-stage]:not([data-intro]) :is(.instrument-dots, [data-layer="graduation"] line, [data-layer="phases"] line[data-major], [data-phase], .instrument-phase-labels li, [data-node] [data-dot], .instrument-pillars li, [data-closure], .instrument-photo img, [data-layer="playhead"]) {
-    animation-name: none;
-  }
-  [data-stage][data-intro="pending"] :is(.instrument-dots, [data-layer="graduation"] line, [data-layer="phases"] line[data-major], [data-phase], .instrument-phase-labels li, [data-node] [data-dot], .instrument-pillars li, [data-closure], .instrument-photo img) {
-    animation-play-state: paused;
-  }
-  [data-stage][data-intro="pending"] [data-layer="playhead"] { animation-play-state: paused !important; }
-}
-
-/* ---------- Ambient (gated by policy + toggle + visibility) ---------- */
+/* ---------- Ambient (animated tiers only; gated by policy + toggle + visibility) ---------- */
 @keyframes instrument-orbit { to { rotate: 360deg; } }
 @keyframes instrument-playhead { from { rotate: 0deg; } to { rotate: 360deg; } }
 @keyframes instrument-phase-active { 0%, 24% { opacity: 1; } 27%, 100% { opacity: 0; } }
@@ -370,37 +296,34 @@ html[data-js][data-motion="full"] [data-stage] {
    "evolução" (≈312°, the parked state) with that phase lit, and it reaches "ideia" exactly when the intro ends
    (1.6s). No delay window ⇒ no frame where two phases are lit or the playhead disagrees with the glow. */
 .instrument-stage { --cycle-shift: -10.4s; }
-html[data-ambient] [data-layer="graduation"] { animation: instrument-orbit 120s linear infinite; }
-@media (min-width: 768px) {
-  html[data-ambient] [data-layer="playhead"] {
-    animation: instrument-playhead 12s linear infinite;
-    animation-delay: var(--cycle-shift);
-  }
-  html[data-ambient] [data-phase-glow] {
-    animation: instrument-phase-active 12s linear infinite;
-    animation-delay: calc(var(--cycle-shift) + var(--phase-index) * 3s);
-  }
-  html[data-ambient] [data-phase-label] > span {
-    animation: instrument-label-active 12s linear infinite;
-    animation-delay: calc(var(--cycle-shift) + var(--phase-index) * 3s);
-  }
-  html[data-ambient] [data-node] [data-halo] {
-    animation: instrument-halo 16s linear infinite;
-    animation-delay: calc(1.6s + var(--pillar-index) * 4s);
-  }
+html[data-ambient]:where([data-tier="mid"], [data-tier="story"]) [data-layer="graduation"] { animation: instrument-orbit 120s linear infinite; }
+html[data-ambient]:where([data-tier="mid"], [data-tier="story"]) [data-layer="playhead"] {
+  animation: instrument-playhead 12s linear infinite;
+  animation-delay: var(--cycle-shift);
+}
+html[data-ambient]:where([data-tier="mid"], [data-tier="story"]) [data-phase-glow] {
+  animation: instrument-phase-active 12s linear infinite;
+  animation-delay: calc(var(--cycle-shift) + var(--phase-index) * 3s);
+}
+html[data-ambient]:where([data-tier="mid"], [data-tier="story"]) [data-phase-label] > span {
+  animation: instrument-label-active 12s linear infinite;
+  animation-delay: calc(var(--cycle-shift) + var(--phase-index) * 3s);
+}
+html[data-ambient]:where([data-tier="mid"], [data-tier="story"]) [data-node] [data-halo] {
+  animation: instrument-halo 16s linear infinite;
+  animation-delay: calc(1.6s + var(--pillar-index) * 4s);
 }
 
-/* Play state comes last: paused unless the policy says "on" and the stage is visible. Paused = frozen frame.
-   Specificity must beat every ambient `animation` shorthand above (which resets the play state). */
+/* Play state comes last: paused unless the policy says "on" and the stage is visible and awake (the story stage
+   marks it dormant once the Hero has decomposed). Paused = frozen frame.
+   Specificity must beat every ambient `animation` shorthand above (which resets the play state): that is why the
+   tier test there sits in :where() (zero specificity). */
 html[data-ambient] [data-stage] [data-ambient-loop] { animation-play-state: paused; }
-html[data-ambient="on"] [data-stage]:not([data-offscreen]) [data-ambient-loop] { animation-play-state: running; }
+html[data-ambient="on"] [data-stage]:not([data-offscreen]):not([data-dormant]) [data-ambient-loop] { animation-play-state: running; }
 /* Loaded with ambient OFF (saved preference, or reduced motion without opt-in): the parked static state.
    Turned OFF during the session (the toggle marks the stage as touched): frozen on the current frame. */
-html[data-ambient="off"] [data-stage]:not([data-ambient-touched]) [data-ambient-loop]:not([data-layer="playhead"]) {
+html[data-ambient="off"] [data-stage]:not([data-ambient-touched]) [data-ambient-loop] {
   animation: none;
-}
-@media (min-width: 768px) {
-  html[data-ambient="off"] [data-stage]:not([data-ambient-touched]) [data-layer="playhead"] { animation: none; }
 }
 /* While a pillar is pinned, the automatic pillar cycle steps aside and only the pinned halo lights. */
 [data-stage]:has(.instrument-pillars a:is(:hover, :focus-visible)) [data-node] [data-halo] {
@@ -441,8 +364,9 @@ html[data-ambient="on"] .motion-toggle__dot { background: var(--accent); border-
 .motion-toggle__state[data-state="off"],
 html[data-ambient="off"] .motion-toggle__state[data-state="on"] { display: none; }
 html[data-ambient="off"] .motion-toggle__state[data-state="off"] { display: inline; }
-/* No JS ⇒ no ambient ⇒ nothing to pause. */
-html:not([data-ambient]) .motion-toggle { display: none; }
+/* No JS or static tier ⇒ no ambient ⇒ nothing to pause. */
+html:not([data-tier]) .motion-toggle,
+html[data-tier="static"] .motion-toggle { display: none; }
 
 /* ---------- Print: final static state, never mid-intro or mid-exit ---------- */
 @media print {
@@ -451,10 +375,8 @@ html:not([data-ambient]) .motion-toggle { display: none; }
     animation: none !important;
     transition: none !important;
   }
-  [data-stage] :is(.instrument-body, .instrument-rotor) { transform: none; }
   [data-stage] :is(.instrument-dots, [data-layer], .instrument-phase-labels, .instrument-pillars) { opacity: 1; translate: none; }
-  .motion-toggle,
-  .instrument-handoff { display: none; }
+  .motion-toggle { display: none; }
 }
 
 /* ---------- Forced colors (last: wins over the state rules above) ---------- */
