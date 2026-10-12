@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { startStoryDriver, type StoryThreshold } from "@/components/story/story-driver";
 import type { StoryCopy } from "@/components/story/story-layers";
@@ -46,6 +46,13 @@ export function StoryStage({ copy, children }: { copy: StoryCopy; children: Reac
   const rigRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const { tier } = useMotionPolicy();
+  // The layers mount in a transition: React renders them in slices instead of one long task right after hydration
+  // (measured on load, CPU 4×). A reload or deep link in the middle of the track mounts them at once: the stage must
+  // not show a frame without them. Out of the story tier they unmount at once (render condition below).
+  const [layers, setLayers] = useState(() => typeof window !== "undefined" && (window.scrollY > 0 || window.location.hash !== ""));
+  useEffect(() => {
+    if (tier === "story") startTransition(() => setLayers(true));
+  }, [tier]);
 
   useEffect(() => {
     const rig = rigRef.current;
@@ -85,7 +92,7 @@ export function StoryStage({ copy, children }: { copy: StoryCopy; children: Reac
         <div className="story-frame">
           <div className="story-canvas">
             {children}
-            {tier === "story" ? <StoryLayers copy={copy} /> : null}
+            {tier === "story" && layers ? <StoryLayers copy={copy} /> : null}
           </div>
         </div>
       </div>
