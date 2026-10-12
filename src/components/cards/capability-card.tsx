@@ -18,6 +18,8 @@ type CapabilityCardProps = {
   evidenceLabel: string;
   deepeningLabel?: string;
   id?: string;
+  /** Story segment: its progress lights the capability's row on the stage matrix. */
+  seg?: string;
 };
 
 export function CapabilityCard({
@@ -27,12 +29,14 @@ export function CapabilityCard({
   evidenceLabel,
   deepeningLabel,
   id,
+  seg,
 }: CapabilityCardProps) {
   return (
     <Card
       id={id}
+      data-seg={seg}
       className={cn(
-        "surface-card h-full rounded-[1.9rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
+        "story-plain surface-card h-full rounded-[1.9rem] py-0 transition-[transform,border-color,box-shadow,background-color] duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none hover:-translate-y-0.5 hover:border-border/90 hover:shadow-[var(--shadow-soft)]",
         deepeningLabel && "border-dashed border-accent/40 bg-background/40",
       )}
     >
@@ -66,7 +70,8 @@ export function CapabilityCard({
           className="transition-[border-color,background-color,color,box-shadow] duration-300 ease-out motion-reduce:transition-none group-hover/card:[&_[data-slot=badge]]:border-border/85 group-hover/card:[&_[data-slot=badge]]:bg-background/82 group-hover/card:[&_[data-slot=badge]]:text-foreground/78"
         />
 
-        {/* Below md the matrix is display:none and these tags carry the same relations; from md up they are hidden. */}
+        {/* Below md the matrix is display:none and these tags carry the same relations; from md up they are hidden, except in
+            the story tier, where the table leaves and these links are the one representation (story.css). */}
         <div className="capability-evidence mt-auto border-t border-border/70 pt-4">
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
             {evidenceLabel}

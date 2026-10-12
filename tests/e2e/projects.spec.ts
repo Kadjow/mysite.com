@@ -4,7 +4,8 @@ import { LOCALES, setLocale } from "./fixtures";
 const setP = (page: Page, selector: string, p: number) =>
   page.locator(`${selector} .diagram-canvas`).evaluate((el, value) => (el as HTMLElement).style.setProperty("--p", String(value)), p);
 
-const H = '.clawdex-diagram [data-orientation="horizontal"]';
+// The inline figures (#projetos); the story stage draws its own copies (story.spec.ts).
+const H = '#projetos .clawdex-diagram [data-orientation="horizontal"]';
 
 /** How far the gate bars have moved apart (px in user space); 0 = closed. */
 const gateOpen = (page: Page) =>
@@ -59,36 +60,38 @@ test.describe("desktop", () => {
   test("ClawDex: o portão só abre depois que a confirmação humana chega (--p fixado)", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/");
-    await page.locator(".clawdex-diagram").scrollIntoViewIfNeeded();
-    // Desktop + full motion: ScrollProgress holds --p on the wrapper; an inline --p on the canvas overrides it,
-    // so each assertion reads a settled state, independent of timing.
+    await page.locator("#projetos .clawdex-diagram").scrollIntoViewIfNeeded();
+    // The inline figure (drawn in mid/static; the stage draws its own copy in the story tier): an inline --p on the
+    // canvas pins the state, so each assertion reads a settled value, independent of timing.
     for (const p of [0.3, 0.45, 0.55, 0.64]) {
-      await setP(page, ".clawdex-diagram", p);
+      await setP(page, "#projetos .clawdex-diagram", p);
       expect(await gateOpen(page), `portão em --p=${p}`).toBe(0);
     }
     // Scan the whole range: whenever the gate has started to open, the human line has already arrived.
     for (let p = 0.5; p <= 0.8001; p += 0.01) {
-      await setP(page, ".clawdex-diagram", p);
+      await setP(page, "#projetos .clawdex-diagram", p);
       if ((await gateOpen(page)) > 0) expect(await humanLine(page), `linha humana em --p=${p.toFixed(2)}`).toBeGreaterThan(0.999);
     }
-    await setP(page, ".clawdex-diagram", 0.65);
+    await setP(page, "#projetos .clawdex-diagram", 0.65);
     expect(await humanLine(page)).toBeGreaterThan(0.999);
-    await setP(page, ".clawdex-diagram", 0.72);
+    await setP(page, "#projetos .clawdex-diagram", 0.72);
     expect(await gateOpen(page)).toBeGreaterThan(10);
   });
 
   test("DevBox: comandos reais e fronteira de produção, sem cruzamento", async ({ page, context }) => {
+    // The inline figure is drawn in every tier but story (where the stage draws it): measure it in the static tier.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const locale of LOCALES) {
       await setLocale(context, locale);
       await page.goto("/");
-      const frame = page.locator('.devbox-diagram [data-orientation="horizontal"]');
+      const frame = page.locator('#projetos .devbox-diagram [data-orientation="horizontal"]');
       await expect(frame.locator(".diagram-labels li").evaluateAll((els) => els.map((el) => el.textContent))).resolves.toEqual([
         "inspect", "plan", "init", "up", "doctor", "fidelity", "down", "reset", locale === "pt-BR" ? "produção" : "production",
       ]);
     }
     for (const orientation of ["horizontal", "vertical"] as const) {
       await page.setViewportSize({ width: orientation === "horizontal" ? 1440 : 390, height: 900 });
-      const cross = await page.locator(`.devbox-diagram [data-orientation="${orientation}"]`).evaluate((frame, o) => {
+      const cross = await page.locator(`#projetos .devbox-diagram [data-orientation="${orientation}"]`).evaluate((frame, o) => {
         const rail = (frame.querySelector(".devbox-diagram__rail") as SVGPathElement).getBBox();
         const boundary = (frame.querySelector("[data-boundary]") as SVGPathElement).getBBox();
         return o === "horizontal" ? boundary.x - (rail.x + rail.width) : boundary.y - (rail.y + rail.height);

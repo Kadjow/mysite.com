@@ -298,6 +298,8 @@ test.describe("story (1440×900)", () => {
   });
 
   test("Tab percorre o track com todo foco visível, opaco e fora do header", async ({ page }) => {
+    // Every stop settles a smooth scroll; S3 adds the capability links ("Onde aparece") to the track.
+    test.setTimeout(120_000);
     await page.goto("/");
     const trackEnd = await page.evaluate(() => document.querySelector(".story-track")!.getBoundingClientRect().bottom + window.scrollY);
     for (let i = 0; i < 80; i++) {
@@ -454,8 +456,11 @@ test.describe("S2 · camadas do palco", () => {
         ["hero", 0.3, { ".story-layers": false }],
         ["hero", 0.6, { ".story-node__dot": true, ".story-node-labels li": true, ".story-bar": false, ".story-atlas": false }],
         ["career-head", 1, { ".story-bar": true, ".story-years li": true, ".story-node-labels li": false, ".story-atlas": false }],
-        ["atlas-case", 0.5, { ".story-atlas": true, ".story-bar": true, ".story-years li": false, ".story-bar-labels li": false }],
-        ["capabilities", 0.5, { ".story-layers": false }],
+        ["atlas-case", 0.5, { ".story-atlas": true, ".story-bar": true, ".story-years li": false, ".story-bar-labels li": false, ".story-matrix__dot": false }],
+        ["cap-web", 0.5, { ".story-matrix__dot": true, ".story-atlas": false, ".story-bar": false, ".story-devbox": false }],
+        ["devbox-status", 0.5, { ".story-devbox": true, ".story-matrix__dot": false, '.story-node[data-node="web"]': false, '.story-matrix-cols li[data-col="devbox"]': true }],
+        ["clawdex-built", 0.5, { ".story-clawdex": true, ".story-devbox": false, ".story-matrix-cols li": false }],
+        ["labs", 0.5, { ".story-layers": false }],
       ];
       for (const order of [stops, [...stops].reverse()]) {
         for (const [seg, p, scene] of order) {
@@ -465,11 +470,12 @@ test.describe("S2 · camadas do palco", () => {
       }
     });
 
-    test("continuidade: do Hero ao fim do Atlas o palco nunca esvazia", async ({ page }) => {
-      test.setTimeout(120_000);
-      const end = await page.evaluate(() => {
-        const el = document.querySelector<HTMLElement>('[data-seg="atlas-case"]')!;
-        return el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight / 2;
+    test("continuidade: do Hero ao fim do ClawDex o palco nunca esvazia (no respiro fica o ponto)", async ({ page }) => {
+      test.setTimeout(180_000);
+      const [end, respiro] = await page.evaluate(() => {
+        const box = (seg: string) => document.querySelector<HTMLElement>(`[data-seg="${seg}"]`)!.getBoundingClientRect();
+        const mid = window.scrollY - window.innerHeight / 2;
+        return [box("clawdex-execute").bottom + mid, [box("interlude").top + mid, box("clawdex-problem").top + mid]] as const;
       });
       for (let y = 0; y <= end; y += 150) {
         await page.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y);
@@ -482,10 +488,14 @@ test.describe("S2 · camadas do palco", () => {
             for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
             return opacity > 0.15;
           };
-          const selector = ".story-canvas [data-dot], .story-canvas [data-phase], .story-canvas .instrument-photo, .story-node__dot, .story-bar, .story-atlas [data-node]";
+          const selector = [
+            ".story-canvas [data-dot], .story-canvas [data-phase], .story-canvas .instrument-photo, .story-node__dot, .story-bar",
+            ".story-atlas [data-node], .story-matrix__dot, .story-devbox :is([data-node], [data-edge]), .story-clawdex :is([data-node], [data-edge])",
+          ].join(", ");
           return [...document.querySelectorAll(selector)].filter(visible).length;
         });
-        expect(ink, `scrollY ${y}`).toBeGreaterThanOrEqual(3);
+        const quiet = y > respiro[0] && y < respiro[1];
+        expect(ink, `scrollY ${y}`).toBeGreaterThanOrEqual(quiet ? 1 : 3);
       }
     });
   });
@@ -514,6 +524,154 @@ test.describe("S2 · camadas do palco", () => {
           return out;
         });
         expect(problems).toEqual([]);
+      });
+    }
+  }
+});
+
+const H_STAGE = ".story-clawdex [data-orientation]";
+
+/** How far the stage gate bars have moved apart (px in user space); 0 = closed. */
+const stageGateOpen = (page: Page) =>
+  page.locator(`${H_STAGE} [data-gate-bar="a"]`).evaluate((el) => {
+    const t = getComputedStyle(el).translate;
+    const numbers = (t.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) ?? []).map(Number);
+    return t === "none" ? 0 : numbers.reduce((sum, n) => sum + Math.abs(n), 0);
+  });
+
+/** Fraction of the stage human confirmation line that is drawn (1 = it has arrived at the gate). */
+const stageHumanLine = (page: Page) =>
+  page.locator(`${H_STAGE} [data-human-line]`).evaluate((el) => {
+    const match = /-?\d*\.?\d+(?:e-?\d+)?/i.exec(getComputedStyle(el).strokeDashoffset);
+    return 1 - Math.min(1, Math.max(0, match ? parseFloat(match[0]) : 0));
+  });
+
+test.describe("S3 · capacidades → DevBox → respiro → ClawDex", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize(STORY);
+    await page.goto("/");
+    await expect(page.locator(".story-layers")).toHaveCount(1);
+  });
+
+  test("T4: os nós de prova pousam nas células da própria fonte (linha × coluna da matriz)", async ({ page }) => {
+    await scrollToSeg(page, "cap-web", 0.5);
+    const dot = (row: string, col: string) => center(page, `.story-matrix__dot[data-row="${row}"][data-col="${col}"]`);
+    const node = (pillar: string) => center(page, `.story-node[data-node="${pillar}"] .story-node__dot`);
+    // Same column as another dot of that source, same row as another dot of that capability.
+    const cases: Array<[string, [string, string], [string, string]]> = [
+      ["mobile", ["architecture", "atlas"], ["mobile", "spark"]],
+      ["product", ["architecture", "atlas"], ["product", "slingui"]],
+      ["web", ["product", "uniguacu"], ["web", "slingui"]],
+      ["ai", ["architecture", "devbox"], ["ai", "clawdex"]],
+    ];
+    for (const [pillar, column, row] of cases) {
+      const n = await node(pillar);
+      expect(Math.abs(n.x - (await dot(...column)).x), `${pillar}: coluna`).toBeLessThan(1.5);
+      expect(Math.abs(n.y - (await dot(...row)).y), `${pillar}: linha`).toBeLessThan(1.5);
+    }
+  });
+
+  test("T4: a capacidade lida acende a própria linha, e só ela", async ({ page }) => {
+    const rows = ["web", "mobile", "product", "architecture", "ai"];
+    for (const row of rows) {
+      await scrollToSeg(page, `cap-${row}`, 0.5);
+      for (const other of rows) {
+        const hl = await page.locator(`.story-matrix-rows li[data-row="${other}"]`).evaluate((el) => Number(getComputedStyle(el).getPropertyValue("--row-hl")));
+        if (other === row) expect(hl, row).toBeGreaterThan(0.95);
+        else expect(hl, `${row} → ${other}`).toBeLessThan(0.05);
+      }
+    }
+  });
+
+  test("T5: o nó DevBox percorre o trilho e para em up; o trilho termina antes da produção", async ({ page }) => {
+    await scrollToSeg(page, "devbox-status", 1);
+    const frame = page.locator(".story-devbox [data-orientation]");
+    const { rail, boundary, up } = await frame.evaluate((el) => {
+      const r = (q: string) => el.querySelector(q)!.getBoundingClientRect();
+      const nodes = [...el.querySelectorAll("[data-node]")];
+      return { rail: r(".devbox-diagram__rail"), boundary: r("[data-boundary]"), up: nodes[3].getBoundingClientRect() };
+    });
+    expect(boundary.top - rail.bottom, "o trilho termina antes da fronteira").toBeGreaterThan(20);
+    const node = await center(page, '.story-node[data-node="ai"] .story-node__dot');
+    expect(Math.hypot(node.x - (up.left + up.width / 2), node.y - (up.top + up.height / 2))).toBeLessThan(2);
+    await expect(frame.locator(".diagram-labels li")).toHaveText(["inspect", "plan", "init", "up", "doctor", "fidelity", "down", "reset", /produção|production/]);
+  });
+
+  test("ClawDex no palco: mesmas arestas da figura; nenhuma aresta agente → portão; humano fora da pista", async ({ page }) => {
+    const edges = (sel: string) => page.locator(`${sel} [data-edge]`).evaluateAll((els) => els.map((el) => `${el.getAttribute("data-from")}>${el.getAttribute("data-to")}`).sort());
+    const stage = await edges(H_STAGE);
+    expect(stage).toEqual(await edges('#projetos .clawdex-diagram [data-orientation="vertical"]'));
+    expect(stage.filter((e) => e.endsWith(">gate")).sort()).toEqual(["human>gate", "preview>gate"]);
+    expect(stage.filter((e) => e.includes("human"))).toEqual(["human>gate"]);
+    const { human, gate } = await page.locator(H_STAGE).evaluate((frame) => ({
+      human: Number(frame.querySelector("[data-human] circle")!.getAttribute("cx")),
+      gate: Number(frame.querySelector('[data-gate-bar="a"]')!.getAttribute("x")),
+    }));
+    expect(Math.abs(human - gate)).toBeGreaterThan(20);
+  });
+
+  test("HOLD: durante todo o passo, o scroll segue e o palco segura WAITING FOR HUMAN com o portão fechado", async ({ page }) => {
+    let last = -1;
+    for (let p = 0.3; p <= 1.0001; p += 0.1) {
+      await scrollToSeg(page, "clawdex-hold", p);
+      const y = await page.evaluate(() => window.scrollY);
+      expect(y, "o scroll continua").toBeGreaterThan(last);
+      last = y;
+      expect(await stageGateOpen(page), `portão em ${p.toFixed(1)}`).toBe(0);
+      expect(await numberStyle(page, `${H_STAGE} [data-human]`, "opacity"), `humano em ${p.toFixed(1)}`).toBeLessThan(0.01);
+      expect(await numberStyle(page, `${H_STAGE} [data-state="waiting"]`, "opacity")).toBeGreaterThan(0.99);
+      expect(await numberStyle(page, ".story-clawdex", "--hold"), `destaque em ${p.toFixed(1)}`).toBeGreaterThan(0.99);
+    }
+  });
+
+  test("humano → portão: o portão só abre depois que a confirmação humana chega", async ({ page }) => {
+    let opened = false;
+    for (let p = 0; p <= 1.0001; p += 0.05) {
+      await scrollToSeg(page, "clawdex-human", p);
+      if ((await stageGateOpen(page)) > 0) {
+        opened = true;
+        expect(await stageHumanLine(page), `linha humana em ${p.toFixed(2)}`).toBeGreaterThan(0.999);
+      }
+    }
+    expect(opened).toBe(true);
+    await scrollToSeg(page, "clawdex-execute", 1);
+    expect(await numberStyle(page, `${H_STAGE} [data-state="execute"]`, "opacity")).toBeGreaterThan(0.99);
+  });
+
+  for (const locale of ["pt-BR", "en-US"] as const) {
+    for (const size of [{ width: 1200, height: 800 }, { width: 1920, height: 1080 }]) {
+      test(`S3 no palco: rótulos sem sobreposição e dentro da tela @ ${size.width} (${locale})`, async ({ page, context }) => {
+        await context.addCookies([{ name: "portfolio-locale", value: locale, url: "http://localhost:3100" }]);
+        await page.setViewportSize(size);
+        await page.goto("/");
+        await expect(page.locator(".story-layers")).toHaveCount(1);
+        const scenes: Array<[string, number, string]> = [
+          ["cap-ai", 0.5, ".story-matrix-rows li, .story-matrix-cols li"],
+          ["devbox-status", 1, ".story-devbox .diagram-labels li, .story-matrix-cols li[data-col='devbox']"],
+          ["clawdex-execute", 1, ".story-clawdex .diagram-labels li"],
+        ];
+        for (const [seg, p, selector] of scenes) {
+          await scrollToSeg(page, seg, p);
+          const problems = await page.evaluate((sel) => {
+            const text = document.querySelector(".story-text")!.getBoundingClientRect();
+            const labels = [...document.querySelectorAll<HTMLElement>(sel)].map((el) => ({ el, r: el.getBoundingClientRect() }));
+            const out: string[] = [];
+            const GAP = 2;
+            for (let i = 0; i < labels.length; i++) {
+              const a = labels[i].r;
+              if (a.right > window.innerWidth || a.bottom > window.innerHeight || a.top < 0) out.push(`${labels[i].el.textContent} sai da tela`);
+              if (a.left < text.right) out.push(`${labels[i].el.textContent} invade a coluna de texto`);
+              for (let j = i + 1; j < labels.length; j++) {
+                const b = labels[j].r;
+                if (a.left < b.right + GAP && b.left < a.right + GAP && a.top < b.bottom + GAP && b.top < a.bottom + GAP) {
+                  out.push(`"${labels[i].el.textContent}" × "${labels[j].el.textContent}"`);
+                }
+              }
+            }
+            return out;
+          }, selector);
+          expect(problems, seg).toEqual([]);
+        }
       });
     }
   }

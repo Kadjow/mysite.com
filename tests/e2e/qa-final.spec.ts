@@ -40,6 +40,7 @@ test("teclado: do início ao fim alcança todos os controles reais, na ordem do 
 
 for (const locale of LOCALES) {
   test(`console sem erro nem aviso (inclui hidratação) ${locale}, desktop e mobile, com motion completo`, async ({ page, context }) => {
+    test.setTimeout(90_000); // two full scrolls of the page (desktop story + mobile)
     await setLocale(context, locale);
     const messages: string[] = [];
     page.on("console", (m) => {
@@ -101,7 +102,9 @@ test("localStorage bloqueado: a página inteira continua íntegra", async ({ pag
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await scrollThrough(page);
-  await expect(page.getByRole("table")).toBeVisible();
+  // Story tier: the capability relations live in the "Onde aparece" links (the stage draws the matrix).
+  await expect(page.locator(".capability-evidence").first()).toBeVisible();
+  await expect(page.locator(".capability-evidence li")).toHaveCount(18);
   expect(errors.filter((e) => !/theme|storage/i.test(e))).toEqual([]);
 });
 

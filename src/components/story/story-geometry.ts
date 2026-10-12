@@ -1,15 +1,18 @@
 import { HORIZONTAL as ATLAS } from "../diagrams/atlas-layout.ts";
+import type { ClawdexLayout } from "../diagrams/clawdex-layout.ts";
+import type { DevboxLayout } from "../diagrams/devbox-layout.ts";
 import { GEOMETRY, PILLARS, polar, type PillarId } from "../hero/instrument-geometry.ts";
 import { CAREER, monthIndex, type CareerId, type YearMonth } from "../../data/career.ts";
-import type { SourceId } from "../../data/evidence.ts";
+import { CAPABILITIES, EVIDENCE, SOURCES, SOURCE_ORDER, type CapabilityId, type SourceId } from "../../data/evidence.ts";
 import { packLanes } from "../../lib/pack-lanes.ts";
 
 /**
  * Story stage geometry (blueprint §4–§5). Every layer draws in the instrument's coordinate system (viewBox 440), so a
  * pillar node and the node that replaces it sit on the same pixel: the swap is invisible and the node seems to travel.
  *
- * A node's path is [Hero, T1 proofs column, T2 timeline, T3 Atlas]; CSS composes the position as
- * P0 + (P1 − P0)·k1 + (P2 − P1)·k2 + (P3 − P2)·k3, with kᵢ the eased progress of each transition (story.css).
+ * A node's path is [Hero, T1 proofs column, T2 timeline, T3 Atlas, T4 matrix cell, T5 DevBox inspect, DevBox up,
+ * respiro point, T6 ClawDex agent]; CSS composes the position as P0 + Σ (Pᵢ − Pᵢ₋₁)·kᵢ, with kᵢ the progress of each
+ * transition (story.css). Only the DevBox node travels past T4: the others stay on their cells and leave with T5.
  * Relative .ts imports with no runtime alias: node --test loads this module directly.
  */
 
@@ -103,10 +106,17 @@ export function proofNodes(now: YearMonth) {
     ai: { x: TIMELINE.right, y: STRIP.axisY },
   };
 
-  return PROOF_ORIGINS.map((origin, i) => ({
-    ...origin,
-    path: [hero(origin.pillar), { x: COLUMN.x, y: COLUMN.y[i] }, timeline[origin.pillar], atlasScene[origin.pillar]] as const,
-  }));
+  return PROOF_ORIGINS.map((origin, i) => {
+    const cell = matrixCell(origin.pillar, origin.source);
+    const after: Point[] =
+      origin.pillar === "ai"
+        ? [DEVBOX_STAGE.main[0], DEVBOX_STAGE.main[3], RESPIRO, CLAWDEX_STAGE.agent]
+        : [cell, cell, cell, cell];
+    return {
+      ...origin,
+      path: [hero(origin.pillar), { x: COLUMN.x, y: COLUMN.y[i] }, timeline[origin.pillar], atlasScene[origin.pillar], cell, ...after] as const,
+    };
+  });
 }
 
 /** The spine (T1 column) → time axis (T2) → strip axis (T3), as center, length and angle of one segment. */
@@ -115,3 +125,101 @@ export const SPINE = [
   { x: (TIMELINE.left + TIMELINE.right) / 2, y: TIMELINE.axisY, length: TIMELINE.right - TIMELINE.left, angle: -90 },
   { x: (TIMELINE.left + TIMELINE.right) / 2, y: STRIP.axisY, length: TIMELINE.right - TIMELINE.left, angle: -90 },
 ] as const;
+
+/**
+ * T4: the evidence matrix. Rows = capabilities, columns = SOURCE_ORDER grouped by kind (experience · project · lab ·
+ * education). A dot = a relation declared in evidence.ts, nothing else. Row names hang right-aligned at `labelX`;
+ * column names stand vertically on `headerY`.
+ */
+export const MATRIX = {
+  rowY: { web: 186, mobile: 216, product: 246, architecture: 276, ai: 306 },
+  labelX: 136,
+  headerY: 170,
+  x0: 150,
+  step: 22,
+  groupGap: 10,
+  lineX: [140, 410],
+} as const satisfies { rowY: Record<CapabilityId, number>; [key: string]: unknown };
+
+export const MATRIX_COLUMNS: Record<SourceId, number> = (() => {
+  const out = {} as Record<SourceId, number>;
+  let x = MATRIX.x0 - MATRIX.step;
+  SOURCE_ORDER.forEach((source, i) => {
+    const groupChange = i > 0 && SOURCES[source].kind !== SOURCES[SOURCE_ORDER[i - 1]].kind;
+    x += MATRIX.step + (groupChange ? MATRIX.groupGap : 0);
+    out[source] = x;
+  });
+  return out;
+})();
+
+export const matrixCell = (capability: CapabilityId, source: SourceId): Point => ({ x: MATRIX_COLUMNS[source], y: MATRIX.rowY[capability] });
+
+export const MATRIX_ROWS = Object.keys(CAPABILITIES) as CapabilityId[];
+
+/**
+ * Every evidence dot of the matrix, straight from EVIDENCE (row order, then display order). T4: the Atlas clusters
+ * collapse onto the Atlas column — the two proof nodes already standing on the diagram land on their cells
+ * (`node`: drawn by the node itself), architecture × Atlas rises from the diagram's delivery rail (`from`). Every other
+ * dot appears on its own cell.
+ */
+export const matrixDots = () =>
+  MATRIX_ROWS.flatMap((capability) =>
+    (EVIDENCE[capability] as readonly SourceId[]).map((source) => {
+      const at = matrixCell(capability, source);
+      const node = PROOF_ORIGINS.some((origin) => origin.pillar === capability && origin.source === source);
+      const from = capability === "architecture" && source === "atlas" ? atlasPoint(ATLAS.rail[1]) : at;
+      return { capability, source, ...at, from, node };
+    }),
+  );
+
+/**
+ * T5: the DevBox column becomes the rail. Main flow on the column itself, under its header (which stays), auxiliary
+ * commands in a muted column to the right, the production boundary below: the rail ends before it (same invariant as
+ * the inline figure).
+ */
+export const DEVBOX_STAGE: DevboxLayout = {
+  w: CANVAS,
+  h: CANVAS,
+  main: [200, 250, 300, 350].map((y) => ({ x: MATRIX_COLUMNS.devbox, y })),
+  aux: [200, 250, 300, 350].map((y) => ({ x: 330, y })),
+  boundary: [{ x: 150, y: 400 }, { x: 410, y: 400 }],
+  boundaryLabel: { x: 150, y: 416 },
+  vertical: true,
+};
+
+/** Respiro: the DevBox shrinks into the point that remains (its node), the stage goes quiet. */
+export const RESPIRO: Point = { x: MATRIX_COLUMNS.devbox, y: 275 };
+
+/**
+ * T6: the remaining point becomes the agent. Same lanes as the vertical figure, drawn at the scale of the canvas:
+ * Discord · agent · Linear on top, reads flow to the right, the mutation lane goes down through PREVIEW → gate →
+ * CONFIRMED → EXECUTE, the human stays outside the agent's lane (right of the gate).
+ */
+export const CLAWDEX_STAGE: ClawdexLayout = {
+  w: CANVAS,
+  h: CANVAS,
+  vertical: true,
+  discord: { x: 60, y: 70 },
+  agent: { x: 220, y: 70 },
+  linear: { x: 380, y: 70 },
+  split: { x: 220, y: 150 },
+  readCorner: { x: 220, y: 150 },
+  readEnd: { x: 400, y: 150 },
+  preview: { x: 120, y: 220 },
+  gate: { x: 120, y: 290 },
+  confirmed: { x: 120, y: 350 },
+  execute: { x: 120, y: 410 },
+  human: { x: 340, y: 290 },
+  discordLabel: { x: 60, y: 46 },
+  agentLabel: { x: 220, y: 46 },
+  linearLabel: { x: 380, y: 40 },
+  memoryLabel: { x: 236, y: 102 },
+  readLabel: { x: 236, y: 134 },
+  freeLabel: { x: 400, y: 168 },
+  mutationLabel: { x: 60, y: 186 },
+  humanLabel: { x: 340, y: 266 },
+  previewLabel: { x: 138, y: 220 },
+  waitingLabel: { x: 138, y: 312 },
+  confirmedLabel: { x: 138, y: 350 },
+  executeLabel: { x: 138, y: 410 },
+};

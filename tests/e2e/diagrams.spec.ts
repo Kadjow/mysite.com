@@ -82,43 +82,58 @@ test("print: diagrama no estado final", async ({ page }) => {
   expect(await pOf(page, ".atlas-case .atlas-diagram")).toBe(1);
 });
 
-test("desktop: --p acompanha o scroll (e é reversível)", async ({ page }) => {
+/** Puts a story segment's progress at `p` (instant scroll). */
+const toSeg = (page: Page, seg: string, p: number) =>
+  page.evaluate(([seg, p]) => {
+    const el = document.querySelector<HTMLElement>(`[data-seg="${seg}"]`)!;
+    let top = 0;
+    for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+    const header = document.querySelector("header")!.offsetHeight;
+    window.scrollTo({ top: top + Number(p) * el.offsetHeight - (header + (window.innerHeight - header) * 0.5), behavior: "instant" });
+  }, [seg, p] as const);
+
+// Story tier: the stage draws the figures; their --p follows the scroll (reversible, a function of the position).
+test("story: --p do DevBox no palco acompanha o scroll (e é reversível)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await placeCanvas(page, ".devbox-diagram", 0.8);
-  await expect(page.locator(".devbox-diagram .diagram-scrub")).toHaveAttribute("data-scrub", "");
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBeLessThan(0.3);
-  const early = await pOf(page, ".devbox-diagram");
-  await placeCanvas(page, ".devbox-diagram", 0.35);
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBeGreaterThan(early + 0.4);
-  await placeCanvas(page, ".devbox-diagram", 0.8);
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBeLessThan(0.3);
+  await expect(page.locator(".story-devbox")).toHaveCount(1);
+  await expect(page.locator("#projetos .devbox-diagram .diagram-canvas")).toBeHidden();
+  await toSeg(page, "devbox-built", 0);
+  await expect.poll(() => pOf(page, ".story-devbox")).toBeLessThan(0.3);
+  const early = await pOf(page, ".story-devbox");
+  await toSeg(page, "devbox-built", 1);
+  await expect.poll(() => pOf(page, ".story-devbox")).toBeGreaterThan(early + 0.4);
+  await toSeg(page, "devbox-built", 0);
+  await expect.poll(() => pOf(page, ".story-devbox")).toBe(early);
 });
 
-test("desktop: rolar rápido para além do diagrama o deixa no estado final", async ({ page }) => {
+test("story: rolar rápido para além das figuras as deixa no estado final; voltar ao topo, no inicial", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await placeCanvas(page, ".devbox-diagram", 0.8);
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBeLessThan(0.3);
+  await expect(page.locator(".story-devbox")).toHaveCount(1);
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBe(1);
+  await expect.poll(() => pOf(page, ".story-devbox")).toBe(1);
+  await expect.poll(() => pOf(page, ".story-clawdex")).toBe(1);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(() => pOf(page, ".story-devbox")).toBe(0);
+  await expect.poll(() => pOf(page, ".story-clawdex")).toBe(0);
 });
 
 test("mobile: one-shot por in-view, termina no estado final", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.locator(".atlas-case .atlas-diagram .diagram-scrub")).not.toHaveAttribute("data-scrub", "");
   await placeCanvas(page, ".atlas-case .atlas-diagram", 0.4);
   await expect.poll(() => pOf(page, ".atlas-case .atlas-diagram"), { timeout: 8000 }).toBe(1);
 });
 
-test("resize desktop→mobile: diagrama cai no estado final", async ({ page }) => {
+test("resize desktop→mobile: a figura inline volta, no estado final", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await placeCanvas(page, ".devbox-diagram", 0.8);
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBeLessThan(0.3);
+  await expect(page.locator(".story-devbox")).toHaveCount(1);
+  await expect(page.locator("#projetos .devbox-diagram .diagram-canvas")).toBeHidden();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(() => pOf(page, ".devbox-diagram")).toBe(1);
+  await expect(page.locator("#projetos .devbox-diagram .diagram-canvas")).toBeVisible();
+  await expect.poll(() => pOf(page, "#projetos .devbox-diagram")).toBe(1);
 });
 
 test("estado final completo: em --p = 1 todo nó, aresta e rótulo está inteiro", async ({ page }) => {

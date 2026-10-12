@@ -1,4 +1,4 @@
-import type { SourceId } from "@/data/evidence";
+import type { CapabilityId, SourceId } from "@/data/evidence";
 
 type SectionCopy = {
   eyebrow: string;
@@ -193,6 +193,8 @@ export type SiteContent = {
       matrixCaption: string;
       hasEvidence: string;
       noEvidence: string;
+      /** Row names of the story-stage matrix (decorative; the text carries the full titles). */
+      rows: Record<CapabilityId, string>;
     };
     items: {
       web: Capability;

@@ -2,8 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { LOCALES, setLocale } from "./fixtures";
 
-test("desktop: tabela semântica, tags ocultas (uma representação na árvore)", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+// Mid tier (768–1199): the table. The story tier (≥ 1200) draws the matrix on the stage and keeps the links (below).
+const MID = { width: 1024, height: 768 };
+
+test("mid: tabela semântica, tags ocultas (uma representação na árvore)", async ({ page }) => {
+  await page.setViewportSize(MID);
   await page.goto("/");
   const table = page.getByRole("table");
   await expect(table).toBeVisible();
@@ -16,7 +19,7 @@ test("desktop: tabela semântica, tags ocultas (uma representação na árvore)"
 
 test("matriz: cada célula tem texto acessível (estado), dentro de linha e coluna nomeadas", async ({ page, context }) => {
   await setLocale(context, "en-US");
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize(MID);
   await page.goto("/");
   await expect(page.locator('tr[data-row="web"] td[data-col="uniguacu"]')).toHaveText("evidence");
   await expect(page.locator('tr[data-row="web"] td[data-col="atlas"]')).toHaveText("no evidence");
@@ -35,7 +38,7 @@ for (const locale of LOCALES) {
 }
 
 test("cabeçalhos de coluna com âncora são links; os demais, texto", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize(MID);
   await page.goto("/");
   const linked = await page.locator(".evidence-matrix thead th a").evaluateAll((els) => els.map((el) => el.getAttribute("href")));
   expect(linked).toEqual(["#uniguacu", "#atlas", "#slingui", "#marcondes", "#devbox", "#clawdex", "#spark", "#pdfTranscribe"]);
@@ -79,7 +82,7 @@ for (const viewport of [{ width: 1024, height: 500 }, { width: 844, height: 390 
 }
 
 test("IA: linha tracejada com rótulo de aprofundamento", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize(MID);
   await page.goto("/");
   const row = page.locator('tr[data-row="ai"]');
   await expect(row).toHaveCSS("border-top-style", "dashed");
@@ -92,6 +95,33 @@ test("matriz sem violações axe (light e dark)", async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     await page.goto("/");
     const { violations } = await new AxeBuilder({ page }).include(".evidence-matrix-wrap").analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.length}`), scheme).toEqual([]);
+  }
+});
+
+test("story: a tabela sai; os links \"Onde aparece\" carregam as 18 relações, uma vez; o palco é decorativo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator(".story-layers")).toHaveCount(1);
+  await expect(page.getByRole("table")).toHaveCount(0);
+  const evidence = page.locator(".capability-evidence li");
+  await expect(evidence).toHaveCount(18);
+  await expect(page.locator(".capability-evidence").first()).toBeVisible();
+  // The stage draws the same relations (14 dots + the 4 proof nodes standing on their cells), out of the a11y tree.
+  await expect(page.locator(".story-matrix__dot")).toHaveCount(14);
+  await expect(page.locator(".story-node")).toHaveCount(4);
+  await expect(page.locator(".story-layers")).toHaveAttribute("aria-hidden", "true");
+  // IA stays "em aprofundamento" in the text.
+  await expect(page.locator('[data-seg="cap-ai"]')).toContainText(/aprofundamento|deepening/i);
+});
+
+test("story: matriz sem violações axe (light e dark)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/");
+    await page.locator("#capacidades").scrollIntoViewIfNeeded();
+    const { violations } = await new AxeBuilder({ page }).include("#capacidades").analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.length}`), scheme).toEqual([]);
   }
 });

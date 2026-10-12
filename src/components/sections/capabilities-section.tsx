@@ -37,15 +37,19 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
     }));
 
   return (
-    <SectionWrapper id="capacidades" seg="capabilities">
-      <div className="space-y-10">
-        <Reveal>
-          <SectionHeading {...content.sections.capabilities} />
-        </Reveal>
+    <SectionWrapper id="capacidades">
+      {/* Story tier (blueprint §5 T4): the stage draws the matrix; the table leaves and each capability is a step whose
+          "Onde aparece" links carry the relations once. Mid/static keep the table (md+) or the tags (base). */}
+      <div className="story-text space-y-10">
+        <div data-seg="capabilities-head">
+          <Reveal>
+            <SectionHeading {...content.sections.capabilities} />
+          </Reveal>
+        </div>
 
         <EvidenceMatrix content={content} />
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="capability-steps grid gap-6 md:grid-cols-2">
           {keys.map((key, index) => (
             <Reveal key={key} index={index} className="h-full">
               <CapabilityCard
@@ -53,6 +57,7 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
                 evidence={evidenceOf(key)}
                 icon={iconMap[key]}
                 id={key === "product" ? "capacidades-product" : undefined}
+                seg={`cap-${key}`}
                 evidenceLabel={capabilities.labels.evidence}
               />
             </Reveal>
@@ -62,6 +67,7 @@ export function CapabilitiesSection({ content }: CapabilitiesSectionProps) {
               capability={capabilities.deepening}
               evidence={evidenceOf("ai")}
               icon={Sparkles}
+              seg="cap-ai"
               evidenceLabel={capabilities.labels.evidence}
               deepeningLabel={capabilities.labels.deepening}
             />

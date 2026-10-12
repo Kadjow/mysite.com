@@ -246,6 +246,7 @@ export const ptBR = {
       matrixCaption: "Matriz de evidências: onde cada capacidade aparece",
       hasEvidence: "há evidência",
       noEvidence: "sem evidência",
+      rows: { web: "Web", mobile: "Mobile", product: "Produto", architecture: "Arquitetura", ai: "IA" },
     },
     items: {
       web: {

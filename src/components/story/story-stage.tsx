@@ -29,7 +29,13 @@ const SCENES = [
   { attr: "data-scene-t2", seg: "career-head", at: 0.7 }, // k2 done: the pillar names are gone
   { attr: "data-scene-atlas", seg: "atlas-case", at: 1e-4 }, // k3 starts (first value written above 0)
   { attr: "data-scene-t3", seg: "atlas-case", at: 0.16 }, // k3 done: years and bar names are gone
-  { attr: "data-scene-end", seg: "capabilities", at: 0.12 }, // kx done: every layer is gone
+  { attr: "data-scene-matrix", seg: "capabilities-head", at: 1e-4 }, // k4 starts
+  { attr: "data-scene-t4", seg: "capabilities-head", at: 0.8 }, // k4 done: Atlas, strip and spine are gone
+  { attr: "data-scene-devbox", seg: "devbox-head", at: 1e-4 }, // k5 starts
+  { attr: "data-scene-t5", seg: "devbox-head", at: 0.8 }, // k5 done: the matrix is gone but for the DevBox column
+  { attr: "data-scene-t6", seg: "interlude", at: 0.3 }, // k6 done: the DevBox is a point
+  { attr: "data-scene-clawdex", seg: "clawdex-problem", at: 1e-4 }, // the ClawDex figure starts drawing
+  { attr: "data-scene-end", seg: "labs", at: 0.12 }, // kx done: every layer is gone
 ] as const;
 
 /**

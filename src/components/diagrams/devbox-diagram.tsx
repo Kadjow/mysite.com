@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 
 import { DiagramFigure } from "@/components/diagrams/diagram-figure";
-import { at, line, stage, type Point } from "@/components/diagrams/diagram-utils";
+import { MAIN, HORIZONTAL, VERTICAL, type DevboxLayout } from "@/components/diagrams/devbox-layout";
+import { at, line, stage } from "@/components/diagrams/diagram-utils";
 import type { SiteContent } from "@/i18n";
 
 type Copy = SiteContent["projects"]["diagrams"]["devbox"];
@@ -17,39 +18,8 @@ type Copy = SiteContent["projects"]["diagrams"]["devbox"];
  *   boundary  0.62–0.80   dashed production line
  *   aux       0.78–1.00   secondary commands
  */
-type Layout = {
-  w: number;
-  h: number;
-  main: Point[]; // positions of the main nodes (first N of MAIN)
-  aux: Point[];
-  boundary: [Point, Point];
-  boundaryLabel: Point;
-  vertical: boolean;
-};
-
-const MAIN = ["inspect", "plan", "init", "up"];
-
-const HORIZONTAL: Layout = {
-  w: 640,
-  h: 200,
-  main: [{ x: 60, y: 70 }, { x: 190, y: 70 }, { x: 320, y: 70 }, { x: 450, y: 70 }],
-  aux: [{ x: 60, y: 150 }, { x: 190, y: 150 }, { x: 320, y: 150 }, { x: 450, y: 150 }],
-  boundary: [{ x: 540, y: 16 }, { x: 540, y: 184 }],
-  boundaryLabel: { x: 552, y: 24 },
-  vertical: false,
-};
-
-const VERTICAL: Layout = {
-  w: 250,
-  h: 340,
-  main: [{ x: 40, y: 30 }, { x: 40, y: 100 }, { x: 40, y: 170 }, { x: 40, y: 240 }],
-  aux: [{ x: 160, y: 30 }, { x: 160, y: 100 }, { x: 160, y: 170 }, { x: 160, y: 240 }],
-  boundary: [{ x: 10, y: 296 }, { x: 240, y: 296 }],
-  boundaryLabel: { x: 10, y: 316 },
-  vertical: true,
-};
-
-function Frame({ commands, copy, layout: L }: { commands: string[]; copy: Copy; layout: Layout }) {
+/** One orientation of the diagram; the story stage (T5) draws its own layout of it (story-geometry.ts). */
+export function Frame({ commands, copy, layout: L }: { commands: readonly string[]; copy: Copy; layout: DevboxLayout }) {
   const main = MAIN.filter((command) => commands.includes(command));
   const aux = commands.filter((command) => !MAIN.includes(command));
   const first = L.main[0];
@@ -105,7 +75,7 @@ function Frame({ commands, copy, layout: L }: { commands: string[]; copy: Copy; 
   );
 }
 
-export function DevboxDiagram({ commands, copy }: { commands: string[]; copy: Copy }) {
+export function DevboxDiagram({ commands, copy }: { commands: readonly string[]; copy: Copy }) {
   return (
     <DiagramFigure caption={copy.caption} className="devbox-diagram">
       <Frame commands={commands} copy={copy} layout={HORIZONTAL} />

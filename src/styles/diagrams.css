@@ -1,6 +1,6 @@
 /* =========================================================
  * Diagrams (E4+): one definition, engines for --p (0 → 1) per tier (blueprint §3).
- *   story  : ScrollProgress writes --p on .diagram-scrub (scroll-synced, reversible)
+ *   story  : the stage draws each figure from its story segments (story.css); the inline canvas is not rendered
  *   mid    : --p transitions 0 → 1 once, when the canvas enters (data-reveal="in")
  *   static / no JS / print: --p stays 1 (final state)
  * ========================================================= */
@@ -31,11 +31,6 @@ html[data-tier="mid"] .diagram-canvas[data-reveal="in"] {
     --p var(--diagram-duration, 1800ms) linear,
     opacity var(--motion-reveal) var(--ease-out),
     translate var(--motion-reveal) var(--ease-out);
-}
-/* Engine 1 (story tier): the wrapper holds 0 until ScrollProgress writes the real value; no lag. */
-html[data-tier="story"] .diagram-scrub[data-scrub] { --p: 0; }
-html[data-tier="story"] .diagram-scrub[data-scrub] .diagram-canvas[data-reveal="in"] {
-  transition: opacity var(--motion-reveal) var(--ease-out), translate var(--motion-reveal) var(--ease-out);
 }
 /* Engine 3 (static tier: reduced, <768; print): final. */
 html[data-motion="reduced"] .diagram-canvas { --p: 1 !important; }

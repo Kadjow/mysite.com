@@ -246,6 +246,7 @@ export const enUS = {
       matrixCaption: "Evidence matrix: where each capability shows",
       hasEvidence: "evidence",
       noEvidence: "no evidence",
+      rows: { web: "Web", mobile: "Mobile", product: "Product", architecture: "Architecture", ai: "AI" },
     },
     items: {
       web: {

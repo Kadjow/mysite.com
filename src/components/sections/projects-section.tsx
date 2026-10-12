@@ -28,22 +28,23 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
 
         {/* Rhythm: intensity (DevBox) → calm (interlude) → intensity (ClawDex) → Labs. */}
         <div className="projects-flow">
-          <Reveal className="projects-flow__feature">
+          <Reveal className="projects-flow__feature story-text">
             <SelectedProjectCard project={byKey.devbox} labels={labels} diagrams={diagrams} />
           </Reveal>
-          <div className="projects-flow__interlude">
+          {/* Respiro (blueprint §5): full width, the stage goes quiet. */}
+          <div data-seg="interlude" className="projects-flow__interlude">
             {interlude.map((project, index) => (
               <Reveal key={project.key} index={index} className="h-full">
                 <SelectedProjectCard project={project} labels={labels} diagrams={diagrams} />
               </Reveal>
             ))}
           </div>
-          <Reveal className="projects-flow__feature">
+          <Reveal className="projects-flow__feature story-text">
             <SelectedProjectCard project={byKey.clawdex} labels={labels} diagrams={diagrams} />
           </Reveal>
         </div>
 
-        <div className="space-y-5">
+        <div data-seg="labs" className="space-y-5">
           <Reveal>
             <div className="space-y-1">
               <h3 className="text-xl font-semibold tracking-tight text-foreground">{labels.labsTitle}</h3>

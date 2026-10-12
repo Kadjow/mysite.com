@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { cn } from "@/lib/utils";
 
 type DiagramFigureProps = {
@@ -10,17 +9,16 @@ type DiagramFigureProps = {
 };
 
 /**
- * Shared shell only: figure + caption + progress driver. Each diagram owns its geometry and its stages.
+ * Shared shell only: figure + caption. Each diagram owns its geometry and its stages (--p). Mid tier: one-shot on
+ * entry (data-reveal); static: final state; story: the stage draws the figure and this canvas is not rendered.
  * The SVG and the overlay labels inside are decorative (aria-hidden): the caption is the text equivalent.
  */
 export function DiagramFigure({ caption, className, children }: DiagramFigureProps) {
   return (
     <figure className={cn("diagram", className)}>
-      <ScrollProgress>
-        <div className="diagram-canvas" data-reveal="">
-          {children}
-        </div>
-      </ScrollProgress>
+      <div className="diagram-canvas" data-reveal="">
+        {children}
+      </div>
       <figcaption className="sr-only">{caption}</figcaption>
     </figure>
   );

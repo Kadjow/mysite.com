@@ -29,7 +29,19 @@ export default async function Home() {
           <HeroSection
             content={content}
             stage={
-              <StoryStage copy={{ map: content.experience.map, atlas: content.experience.atlas.diagram, pillars: content.hero.instrument.pillars }}>
+              <StoryStage
+                copy={{
+                  map: content.experience.map,
+                  atlas: content.experience.atlas.diagram,
+                  pillars: content.hero.instrument.pillars,
+                  rows: content.capabilities.labels.rows,
+                  deepening: content.capabilities.labels.deepening,
+                  sources: content.evidenceSources,
+                  devbox: content.projects.diagrams.devbox,
+                  commands: content.projects.selected.devbox.commands ?? [],
+                  clawdex: content.projects.diagrams.clawdex,
+                }}
+              >
                 <HeroInstrument content={content} />
               </StoryStage>
             }
