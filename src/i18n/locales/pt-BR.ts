@@ -107,7 +107,6 @@ export const ptBR = {
       context: "Contexto",
       challenges: "Desafios",
       actions: "O que fiz",
-      results: "Resultado",
       stack: "Stack",
       takeaway: "O que levo",
       visitSite: "uniscale.tec.br",
@@ -162,11 +161,6 @@ export const ptBR = {
         "Implementei notificações push (FCM), permissões e WebView.",
         "Colaborei com UX/UI no refinamento de telas, fluxos e componentes.",
         "Também atuei em telas Angular/TypeScript e em rotinas de QA, criando um padrão de UI que resolveu um problema recorrente de z-index.",
-      ],
-      results: [
-        "4 aplicativos publicados na Play Store e na App Store.",
-        "3 clientes operando sobre a mesma base white label.",
-        "Build, testes e distribuição automatizados.",
       ],
       stack: [
         "Flutter",

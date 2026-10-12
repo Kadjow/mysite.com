@@ -25,18 +25,26 @@ async function settle(page: Page) {
 
 const tier = (page: Page) => page.evaluate(() => document.documentElement.getAttribute("data-tier"));
 
-/** Progress the driver wrote vs. progress recomputed from the live layout: they must agree at any position. */
+/**
+ * Progress the driver wrote vs. progress recomputed from the live layout: they must agree at any position.
+ * Layout position (offset chain), not the painted one: a reveal translate in flight is not a layout change.
+ */
 async function progressDrift(page: Page) {
   return page.evaluate(() => {
     const stage = document.querySelector<HTMLElement>(".story-stage")!;
-    const header = document.querySelector("header")!.getBoundingClientRect().height;
+    const header = document.querySelector("header")!.offsetHeight;
     const vh = window.innerHeight;
+    const layoutTop = (el: HTMLElement) => {
+      let top = 0;
+      for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+      return top;
+    };
     return [...document.querySelectorAll<HTMLElement>("[data-seg]")].map((el) => {
-      const r = el.getBoundingClientRect();
+      const height = Math.max(1, el.offsetHeight);
       const line = header + (vh - header) * Number(el.dataset.segLine ?? 0.5);
-      const expected = Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height)));
+      const expected = Math.min(1, Math.max(0, (window.scrollY + line - layoutTop(el)) / height));
       const written = Number(stage.style.getPropertyValue(`--sp-${el.dataset.seg}`));
-      return { seg: el.dataset.seg, expected, written, drift: Math.abs(expected - written) };
+      return { seg: el.dataset.seg, expected, written, driftPx: Math.abs(expected - written) * height };
     });
   });
 }
@@ -44,7 +52,7 @@ async function progressDrift(page: Page) {
 async function expectInSync(page: Page) {
   const rows = await progressDrift(page);
   expect(rows.length).toBeGreaterThanOrEqual(5);
-  for (const row of rows) expect(row.drift, JSON.stringify(row)).toBeLessThan(0.003);
+  for (const row of rows) expect(row.driftPx, JSON.stringify(row)).toBeLessThan(1);
 }
 
 async function stageTop(page: Page) {
@@ -335,4 +343,178 @@ test.describe("story (1440×900)", () => {
     await settle(page);
     expect(errors).toEqual([]);
   });
+});
+
+// ---------- S2 · Hero → Provas → Carreira → Atlas ----------
+
+/** Scrolls so that segment `seg` sits at progress `p` (same arithmetic as the driver). */
+async function scrollToSeg(page: Page, seg: string, p: number) {
+  await page.evaluate(
+    ([seg, p]) => {
+      const el = document.querySelector<HTMLElement>(`[data-seg="${seg}"]`)!;
+      let top = 0;
+      for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) top += n.offsetTop;
+      const header = document.querySelector("header")!.offsetHeight;
+      const line = header + (window.innerHeight - header) * Number(el.dataset.segLine ?? 0.5);
+      window.scrollTo({ top: top + Number(p) * el.offsetHeight - line, behavior: "instant" });
+    },
+    [seg, p] as const,
+  );
+  await settle(page);
+}
+
+const center = (page: Page, selector: string) =>
+  page.locator(selector).first().evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+
+const numberStyle = (page: Page, selector: string, property: string) =>
+  page.locator(selector).first().evaluate((el, prop) => Number(getComputedStyle(el).getPropertyValue(prop)), property);
+
+test.describe("S2 · camadas do palco", () => {
+  for (const size of [{ width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+    test(`${size.width}px não carrega as camadas do palco`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator(".story-layers")).toHaveCount(0);
+      await expect(page.locator(".career-map")).toBeVisible();
+    });
+  }
+
+  test.describe("story 1440×900", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.setViewportSize(STORY);
+      await page.goto("/");
+      await expect(page.locator(".story-layers")).toHaveCount(1);
+    });
+
+    test("texto: mapa e figura do Atlas saem da tela, a legenda factual continua na árvore", async ({ page }) => {
+      await expect(page.locator(".career-map")).toBeHidden();
+      await expect(page.locator(".atlas-case .diagram-canvas")).toBeHidden();
+      await expect(page.locator(".atlas-case figcaption")).toHaveText(/3 clientes|3 clients/);
+      await expect(page.locator(".story-layers")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    test("T1: cada nó nasce exatamente sobre o nó do pilar do Hero", async ({ page }) => {
+      await scrollToSeg(page, "hero", 0.452);
+      for (const pillar of ["web", "mobile", "product", "ai"]) {
+        const story = await center(page, `.story-node[data-node="${pillar}"] .story-node__dot`);
+        const hero = await center(page, `.instrument-body [data-node="${pillar}"] [data-dot]`);
+        expect(Math.hypot(story.x - hero.x, story.y - hero.y), pillar).toBeLessThan(1.5);
+      }
+    });
+
+    test("provas: a prova lida acende o nó de origem, e só ele", async ({ page }) => {
+      const origin = ["mobile", "product", "web", "ai"];
+      for (let i = 0; i < 4; i++) {
+        await scrollToSeg(page, `proof-${i}`, 0.5);
+        for (const [j, pillar] of origin.entries()) {
+          const lit = await numberStyle(page, `.story-node[data-node="${pillar}"] .story-node__halo`, "opacity");
+          if (i === j) expect(lit, pillar).toBeGreaterThan(0.95);
+          else expect(lit, pillar).toBeLessThan(0.05);
+        }
+      }
+    });
+
+    test("T2: as provas pousam nas barras da própria fonte", async ({ page }) => {
+      await scrollToSeg(page, "career-head", 1);
+      const bar = (id: string) =>
+        page.locator(`.story-bar[data-bar="${id}"]`).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, y: r.top + r.height / 2 };
+        });
+      const atlas = await bar("atlas");
+      const uniguacu = await bar("uniguacu");
+      const near = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+      expect(near(await center(page, '.story-node[data-node="mobile"] .story-node__dot'), { x: atlas.left, y: atlas.y })).toBeLessThan(2);
+      expect(near(await center(page, '.story-node[data-node="product"] .story-node__dot'), { x: atlas.right, y: atlas.y })).toBeLessThan(2);
+      expect(near(await center(page, '.story-node[data-node="web"] .story-node__dot'), { x: uniguacu.left, y: uniguacu.y })).toBeLessThan(2);
+    });
+
+    test("carreira: o passo lido destaca a própria barra", async ({ page }) => {
+      const ids = ["gocoffee", "marcondes", "atlas", "slingui", "uniguacu"];
+      for (const id of ids) {
+        await scrollToSeg(page, id, 0.5);
+        // fill-opacity = 0.55 + 0.45 · highlight (story.css)
+        expect(await numberStyle(page, `.story-bar[data-bar="${id}"]`, "fill-opacity"), id).toBeGreaterThan(0.97);
+        for (const other of ids.filter((o) => o !== id)) {
+          expect(await numberStyle(page, `.story-bar[data-bar="${other}"]`, "fill-opacity"), `${id} → ${other}`).toBeLessThan(0.58);
+        }
+      }
+    });
+
+    test("cenas: camada fora da própria janela sai da renderização (ida e volta)", async ({ page }) => {
+      const rendered = (selector: string) => page.locator(selector).first().evaluate((el) => el.getClientRects().length > 0);
+      const expectScene = async (where: string, scene: Record<string, boolean>) => {
+        for (const [selector, on] of Object.entries(scene)) expect(await rendered(selector), `${where} · ${selector}`).toBe(on);
+      };
+      const stops: Array<[string, number, Record<string, boolean>]> = [
+        ["hero", 0.3, { ".story-layers": false }],
+        ["hero", 0.6, { ".story-node__dot": true, ".story-node-labels li": true, ".story-bar": false, ".story-atlas": false }],
+        ["career-head", 1, { ".story-bar": true, ".story-years li": true, ".story-node-labels li": false, ".story-atlas": false }],
+        ["atlas-case", 0.5, { ".story-atlas": true, ".story-bar": true, ".story-years li": false, ".story-bar-labels li": false }],
+        ["capabilities", 0.5, { ".story-layers": false }],
+      ];
+      for (const order of [stops, [...stops].reverse()]) {
+        for (const [seg, p, scene] of order) {
+          await scrollToSeg(page, seg, p);
+          await expectScene(`${seg} ${p}`, scene);
+        }
+      }
+    });
+
+    test("continuidade: do Hero ao fim do Atlas o palco nunca esvazia", async ({ page }) => {
+      test.setTimeout(120_000);
+      const end = await page.evaluate(() => {
+        const el = document.querySelector<HTMLElement>('[data-seg="atlas-case"]')!;
+        return el.getBoundingClientRect().bottom + window.scrollY - window.innerHeight / 2;
+      });
+      for (let y = 0; y <= end; y += 150) {
+        await page.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y);
+        await frames(page, 2);
+        const ink = await page.evaluate(() => {
+          const visible = (el: Element) => {
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) return false;
+            let opacity = 1;
+            for (let n: Element | null = el; n && n !== document.body; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+            return opacity > 0.15;
+          };
+          const selector = ".story-canvas [data-dot], .story-canvas [data-phase], .story-canvas .instrument-photo, .story-node__dot, .story-bar, .story-atlas [data-node]";
+          return [...document.querySelectorAll(selector)].filter(visible).length;
+        });
+        expect(ink, `scrollY ${y}`).toBeGreaterThanOrEqual(3);
+      }
+    });
+  });
+
+  for (const locale of ["pt-BR", "en-US"] as const) {
+    for (const size of [{ width: 1200, height: 800 }, { width: 1920, height: 1080 }]) {
+      test(`Atlas no palco: rótulos sem sobreposição @ ${size.width} (${locale})`, async ({ page, context }) => {
+        await context.addCookies([{ name: "portfolio-locale", value: locale, url: "http://localhost:3100" }]);
+        await page.setViewportSize(size);
+        await page.goto("/");
+        await expect(page.locator(".story-layers")).toHaveCount(1);
+        await scrollToSeg(page, "atlas-case", 1);
+        const problems = await page.evaluate(() => {
+          const labels = [...document.querySelectorAll<HTMLElement>(".story-atlas .diagram-labels li")].map((el) => ({ el, r: el.getBoundingClientRect() }));
+          const out: string[] = [];
+          const GAP = 3;
+          for (let i = 0; i < labels.length; i++) {
+            if (labels[i].r.right > window.innerWidth) out.push(`${labels[i].el.textContent} sai da tela`);
+            for (let j = i + 1; j < labels.length; j++) {
+              const [a, b] = [labels[i].r, labels[j].r];
+              if (a.left < b.right + GAP && b.left < a.right + GAP && a.top < b.bottom + GAP && b.top < a.bottom + GAP) {
+                out.push(`"${labels[i].el.textContent}" × "${labels[j].el.textContent}"`);
+              }
+            }
+          }
+          return out;
+        });
+        expect(problems).toEqual([]);
+      });
+    }
+  }
 });

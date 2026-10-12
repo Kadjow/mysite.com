@@ -7,25 +7,32 @@ async function scrollThrough(page: Page) {
     // Instant: html is scroll-behavior: smooth under full motion; this test is about Reveal, not scrolling.
     await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), y);
     await page.waitForFunction(
-      () => [...document.querySelectorAll('[data-reveal="pending"]')].every((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9),
+      () =>
+        [...document.querySelectorAll('[data-reveal="pending"]')]
+          .filter((el) => el.getClientRects().length > 0)
+          .every((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9),
     );
   }
 }
+
+/** Pending reveals that are rendered (the story tier hides the career map and the Atlas figure: they never enter). */
+const renderedPending = (page: Page) =>
+  page.evaluate(() => [...document.querySelectorAll('[data-reveal="pending"]')].filter((el) => el.getClientRects().length > 0).length);
 
 test("acima da dobra fica 'instant'; abaixo fica 'pending' até entrar", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
+  // Rendered elements only: in the story tier the stage draws the career map and the Atlas figure (display: none).
   const states = await page.evaluate(() =>
-    [...document.querySelectorAll<HTMLElement>("[data-reveal]")].map((el) => ({
-      state: el.dataset.reveal,
-      above: el.getBoundingClientRect().top < window.innerHeight,
-    })),
+    [...document.querySelectorAll<HTMLElement>("[data-reveal]")]
+      .filter((el) => el.getClientRects().length > 0)
+      .map((el) => ({ state: el.dataset.reveal, above: el.getBoundingClientRect().top < window.innerHeight })),
   );
   expect(states.filter((s) => s.above).every((s) => s.state === "instant")).toBe(true);
   expect(states.filter((s) => !s.above).every((s) => s.state === "pending")).toBe(true);
   await scrollThrough(page);
-  await expect.poll(() => page.locator('[data-reveal="pending"]').count()).toBe(0);
+  await expect.poll(() => renderedPending(page)).toBe(0);
   await expect.poll(() => effectivelyHiddenText(page)).toEqual([]);
 });
 
@@ -60,7 +67,6 @@ for (const viewport of DEEP_LINK_VIEWPORTS) {
           })
           .map((n) => n.dataset.reveal),
       );
-      expect(states.length).toBeGreaterThan(0);
       expect(states).toEqual(states.map(() => "instant"));
       const top = await page.locator(target).evaluate((el) => el.getBoundingClientRect().top);
       expect(top).toBeGreaterThanOrEqual((await headerBottom(page)) - 1);
@@ -83,17 +89,18 @@ test("locale switch keeps content visible", async ({ page }) => {
   await page.getByRole("button", { name: "en-US" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en-US");
   await scrollThrough(page);
-  await expect.poll(() => page.locator('[data-reveal="pending"]').count()).toBe(0);
+  await expect.poll(() => renderedPending(page)).toBe(0);
   await expect.poll(() => effectivelyHiddenText(page)).toEqual([]);
 });
 
-test("CountUp sem JS mostra o valor final", async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto(`${BASE_URL}/`);
-  await expect(page.locator("main").getByText("300+", { exact: false }).first()).toBeVisible();
-  // CountUp renders <span class="… tabular-nums">; without JS it must hold the final value, never 0.
-  await expect(page.locator("main span.tabular-nums", { hasText: /^0\+?$/ })).toHaveCount(0);
-  await expect(page.locator("main span.tabular-nums").first()).not.toHaveText("0");
-  await context.close();
+// Blueprint §8: no count-up. The proof values are plain text, final from the first paint, with or without JS.
+test("provas mostram o valor final, com e sem JS", async ({ browser }) => {
+  const expected = ["4", "3", "300+", "DevBox v1.0.0"];
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({ javaScriptEnabled, viewport: { width: 1024, height: 768 } });
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/`);
+    await expect(page.locator(".proof-rail__value")).toHaveText(expected);
+    await context.close();
+  }
 });

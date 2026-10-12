@@ -27,10 +27,13 @@ export async function effectivelyHiddenText(page: Page) {
     if (!main) return ["<main> not found"];
     for (const el of main.querySelectorAll<HTMLElement>("h1, h2, h3, p, li, a, dd, dt, td, th")) {
       if (!el.textContent?.trim()) continue;
+      // Decorative layers (the story stage) carry no content: their text is aria-hidden by design.
+      if (el.closest('[aria-hidden="true"]')) continue;
       // Story tier: once the Hero has decomposed (dormant, controls inert) its fade is deliberate and reversible.
       if (el.closest("[data-stage]")?.hasAttribute("data-dormant")) continue;
       const style = getComputedStyle(el);
-      if (style.display === "none" || style.visibility === "hidden") continue;
+      // Not rendered at all (display: none here or on an ancestor): nothing to see, nothing hidden by a fade.
+      if (el.getClientRects().length === 0 || style.visibility === "hidden") continue;
       let opacity = 1;
       for (let node: HTMLElement | null = el; node; node = node.parentElement) {
         opacity *= Number(getComputedStyle(node).opacity);

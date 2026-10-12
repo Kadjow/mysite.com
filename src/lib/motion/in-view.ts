@@ -1,4 +1,4 @@
-// One shared IntersectionObserver for every "enter once" consumer (Reveal, CountUp, diagrams, Hero intro).
+// One shared IntersectionObserver for every "enter once" consumer (Reveal, diagrams).
 const callbacks = new Map<Element, () => void>();
 let observer: IntersectionObserver | null = null;
 

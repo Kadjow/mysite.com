@@ -138,7 +138,6 @@ export type SiteContent = {
       context: string;
       challenges: string;
       actions: string;
-      results: string;
       stack: string;
       takeaway: string;
       visitSite: string;
@@ -159,7 +158,6 @@ export type SiteContent = {
       context: string;
       challenges: string[];
       actions: string[];
-      results: string[];
       stack: string[];
       diagram: {
         caption: string;

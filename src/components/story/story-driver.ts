@@ -29,14 +29,19 @@ export function startStoryDriver(options: { track: HTMLElement; stage: HTMLEleme
   const written = new Map<string, string>();
   const crossed = new Map<StoryThreshold, boolean>();
 
+  // Layout position, not the painted one: a segment measured mid-reveal (translate) must not keep that offset forever.
+  const layoutTop = (el: HTMLElement) => {
+    let top = 0;
+    for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+    return top;
+  };
+
   const measure = () => {
-    const scrollY = window.scrollY;
     viewport = window.innerHeight;
-    headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
     segments = [...track.querySelectorAll<HTMLElement>("[data-seg]")].map((el) => {
-      const rect = el.getBoundingClientRect();
       const line = Number(el.dataset.segLine ?? 0.5);
-      return { name: el.dataset.seg ?? "", line: Number.isFinite(line) ? line : 0.5, top: rect.top + scrollY, height: Math.max(1, rect.height) };
+      return { name: el.dataset.seg ?? "", line: Number.isFinite(line) ? line : 0.5, top: layoutTop(el), height: Math.max(1, el.offsetHeight) };
     });
   };
 

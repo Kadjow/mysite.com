@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 import { DiagramFigure } from "@/components/diagrams/diagram-figure";
+import { HORIZONTAL, VERTICAL } from "@/components/diagrams/atlas-layout";
 import { at, curve, line, stage, type Point } from "@/components/diagrams/diagram-utils";
 import type { SiteContent } from "@/i18n";
 
@@ -22,58 +23,8 @@ type Copy = SiteContent["experience"]["atlas"]["diagram"];
  *   pipeline  0.78–1.00   build → tests → distribution rail, then the tools
  *   Every stage ends at or before 1 (e2e: at --p = 1 every node, edge and label is fully drawn).
  */
-type Layout = {
-  w: number;
-  h: number;
-  base: Point;
-  baseLabel: Point;
-  fork: Point;
-  clients: Point[];
-  clientsLabel: Point;
-  apps: Point;
-  appsLabel: Point;
-  stores: [Point, Point];
-  storeLabels: [Point, Point];
-  rail: [Point, Point, Point];
-  railLabels: [Point, Point, Point];
-  tools: Point;
-};
-
-const HORIZONTAL: Layout = {
-  w: 640,
-  h: 262,
-  base: { x: 40, y: 48 },
-  baseLabel: { x: 28, y: 74 },
-  fork: { x: 150, y: 48 },
-  clients: [{ x: 300, y: 22 }, { x: 300, y: 48 }, { x: 300, y: 74 }],
-  clientsLabel: { x: 322, y: 48 },
-  apps: { x: 40, y: 150 },
-  appsLabel: { x: 28, y: 122 },
-  stores: [{ x: 300, y: 124 }, { x: 300, y: 176 }],
-  storeLabels: [{ x: 322, y: 124 }, { x: 322, y: 176 }],
-  rail: [{ x: 40, y: 230 }, { x: 320, y: 230 }, { x: 600, y: 230 }],
-  railLabels: [{ x: 28, y: 208 }, { x: 320, y: 208 }, { x: 612, y: 208 }],
-  tools: { x: 320, y: 252 },
-};
-
-const VERTICAL: Layout = {
-  w: 250,
-  h: 640,
-  base: { x: 125, y: 28 },
-  baseLabel: { x: 143, y: 28 },
-  fork: { x: 125, y: 96 },
-  clients: [{ x: 50, y: 176 }, { x: 125, y: 176 }, { x: 200, y: 176 }],
-  clientsLabel: { x: 125, y: 204 },
-  apps: { x: 125, y: 288 },
-  appsLabel: { x: 125, y: 260 },
-  stores: [{ x: 60, y: 372 }, { x: 190, y: 372 }],
-  storeLabels: [{ x: 60, y: 396 }, { x: 190, y: 396 }],
-  rail: [{ x: 40, y: 470 }, { x: 40, y: 530 }, { x: 40, y: 590 }],
-  railLabels: [{ x: 58, y: 470 }, { x: 58, y: 530 }, { x: 58, y: 590 }],
-  tools: { x: 58, y: 622 },
-};
-
-function Frame({ copy, vertical }: { copy: Copy; vertical: boolean }) {
+/** One orientation of the diagram; the story stage (T3) draws the horizontal one on its own canvas. */
+export function Frame({ copy, vertical }: { copy: Copy; vertical: boolean }) {
   const L = vertical ? VERTICAL : HORIZONTAL;
   const edge = (from: string, to: string, d: string, s: CSSProperties, accent = false) => (
     <path key={`${from}>${to}`} d={d} pathLength={1} data-edge="" data-from={from} data-to={to} data-accent={accent ? "" : undefined} style={s} />

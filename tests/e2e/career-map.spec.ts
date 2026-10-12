@@ -9,6 +9,8 @@ const lanesOf = (page: Page) =>
 for (const locale of LOCALES) {
   test(`mapa ${locale}: 5 barras-link com nome e período`, async ({ page, context }) => {
     await setLocale(context, locale);
+    // The map is the timeline of the mid/static tiers (the story stage draws its own).
+    await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto("/");
     const links = page.locator(".career-map__bars a");
     await expect(links).toHaveCount(5);

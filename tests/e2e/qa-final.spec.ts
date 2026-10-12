@@ -80,7 +80,10 @@ test("resize entre breakpoints: sem overflow e uma única orientação de diagra
     expect(result.scrollOverflow, `${width}px`).toBe(false);
     expect(result.elements, `${width}px`).toEqual([]);
     const visible = await page.evaluate(() =>
-      [...document.querySelectorAll(".diagram")].map((fig) => [...fig.querySelectorAll("[data-orientation]")].filter((el) => getComputedStyle(el).display !== "none").length),
+      // The story stage's own drawing is decorative (aria-hidden): only the inline figures count.
+      [...document.querySelectorAll(".diagram")]
+        .filter((fig) => !fig.closest('[aria-hidden="true"]'))
+        .map((fig) => [...fig.querySelectorAll("[data-orientation]")].filter((el) => getComputedStyle(el).display !== "none").length),
     );
     expect(visible, `${width}px`).toEqual([1, 1, 1]);
   }

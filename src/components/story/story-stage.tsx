@@ -1,19 +1,42 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { startStoryDriver, type StoryThreshold } from "@/components/story/story-driver";
+import type { StoryCopy } from "@/components/story/story-layers";
 import { ATTR_STORY_PENDING } from "@/lib/motion/policy";
 import { useMotionPolicy } from "@/lib/motion/use-motion-policy";
 
-/** Segment and progress at which the Hero counts as decomposed: its controls leave the tab order, ambient sleeps. */
-export const HERO_DORMANT = { seg: "proofs", at: 0.5 } as const;
+// Story-only chunk: mid/static never download the stage layers.
+const StoryLayers = dynamic(() => import("@/components/story/story-layers"), { ssr: false });
+
+/**
+ * Segment and progress at which the Hero counts as decomposed (T1 starts, story.css): its controls leave the tab order
+ * before they fade, ambient sleeps.
+ */
+export const HERO_DORMANT = { seg: "hero", at: 0.45 } as const;
+export const HERO_GONE = { seg: "hero", at: 0.92 } as const;
+
+/**
+ * Scene windows of the stage layers (story.css: their opacity is exactly 0 outside). A layer out of its window leaves
+ * rendering: a subtree out of rendering is not restyled by the per-frame progress writes (measured: style recalc of
+ * invisible layers, not paint or raster, was most of the stage's per-frame cost). Attribute on the stage = "past `at`".
+ */
+const SCENES = [
+  { attr: "data-scene-layers", seg: "hero", at: 0.45 }, // k1 starts: nodes and spine appear
+  { attr: "data-scene-bars", seg: "career-head", at: 0.5 }, // k2b starts: the first bars grow
+  { attr: "data-scene-t2", seg: "career-head", at: 0.7 }, // k2 done: the pillar names are gone
+  { attr: "data-scene-atlas", seg: "atlas-case", at: 1e-4 }, // k3 starts (first value written above 0)
+  { attr: "data-scene-t3", seg: "atlas-case", at: 0.16 }, // k3 done: years and bar names are gone
+  { attr: "data-scene-end", seg: "capabilities", at: 0.12 }, // kx done: every layer is gone
+] as const;
 
 /**
  * The story rig (blueprint §4). Story tier: absolute over the whole track, holding the sticky stage. Other tiers: an
  * ordinary block in the Hero row (the instrument sits where it always did). The driver runs only in the story tier.
  */
-export function StoryStage({ children }: { children: ReactNode }) {
+export function StoryStage({ copy, children }: { copy: StoryCopy; children: ReactNode }) {
   const rigRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const { tier } = useMotionPolicy();
@@ -36,6 +59,16 @@ export function StoryStage({ children }: { children: ReactNode }) {
           controls.forEach((el) => (el.inert = past));
         },
       },
+      {
+        // T1 done: the instrument is fully decomposed. Out of rendering, it stops restyling on every progress write
+        // (measured: most of the per-frame cost). Its intro never replays when it comes back.
+        ...HERO_GONE,
+        apply: (past) => {
+          hero?.toggleAttribute("data-gone", past);
+          if (past) hero?.setAttribute("data-intro-done", "");
+        },
+      },
+      ...SCENES.map(({ attr, seg, at }) => ({ seg, at, apply: (past: boolean) => stage.toggleAttribute(attr, past) })),
     ];
     return startStoryDriver({ track, stage, thresholds });
   }, [tier]);
@@ -44,7 +77,10 @@ export function StoryStage({ children }: { children: ReactNode }) {
     <div ref={rigRef} className="story-rig">
       <div ref={stageRef} className="story-stage" data-story-stage="">
         <div className="story-frame">
-          <div className="story-canvas">{children}</div>
+          <div className="story-canvas">
+            {children}
+            {tier === "story" ? <StoryLayers copy={copy} /> : null}
+          </div>
         </div>
       </div>
     </div>

@@ -29,7 +29,7 @@ export default async function Home() {
           <HeroSection
             content={content}
             stage={
-              <StoryStage>
+              <StoryStage copy={{ map: content.experience.map, atlas: content.experience.atlas.diagram, pillars: content.hero.instrument.pillars }}>
                 <HeroInstrument content={content} />
               </StoryStage>
             }

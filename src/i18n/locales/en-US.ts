@@ -107,7 +107,6 @@ export const enUS = {
       context: "Context",
       challenges: "Challenges",
       actions: "What I did",
-      results: "Outcome",
       stack: "Stack",
       takeaway: "What I carry",
       visitSite: "uniscale.tec.br",
@@ -162,11 +161,6 @@ export const enUS = {
         "Implemented push notifications (FCM), permissions, and WebView.",
         "Worked with UX/UI to refine screens, flows, and components.",
         "Also contributed Angular/TypeScript screens and QA routines, creating a UI pattern that fixed a recurring z-index problem.",
-      ],
-      results: [
-        "4 apps published on the Play Store and App Store.",
-        "3 clients running on the same white-label codebase.",
-        "Automated build, testing, and distribution.",
       ],
       stack: [
         "Flutter",

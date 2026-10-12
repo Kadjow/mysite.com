@@ -1,10 +1,4 @@
-import { BriefcaseBusiness, Building2, Smartphone } from "lucide-react";
-
-import {
-  AtlasCaseCard,
-  EarlierExperienceCard,
-  ExperienceCard,
-} from "@/components/cards/experience-card";
+import { AtlasCase, AtlasStep, EarlierStep, ExperienceStep } from "@/components/cards/career-step";
 import { CAREER, currentYearMonth, type CareerId } from "@/data/career";
 import { formatPeriod } from "@/lib/format-period";
 import { CareerMap } from "@/components/diagrams/career-map";
@@ -17,6 +11,10 @@ type ExperienceSectionProps = {
   content: SiteContent;
 };
 
+/**
+ * Chronological steps (blueprint §5 T2), then the Atlas case (T3). Same DOM in every tier: the career map is the
+ * timeline of mid/static; in the story tier the stage draws it next to the text column.
+ */
 export function ExperienceSection({ content }: ExperienceSectionProps) {
   const { experience } = content;
   const periodOf = (id: CareerId) => {
@@ -25,58 +23,35 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
   };
 
   return (
-    <SectionWrapper id="experiencia" className="py-14 sm:py-24" seg="career">
-      <div className="space-y-8 sm:space-y-10">
+    <SectionWrapper id="experiencia" className="py-14 sm:py-24">
+      <div className="story-text space-y-8 sm:space-y-10">
         <Reveal>
-          <SectionHeading {...content.sections.experience} />
+          <div data-seg="career-head">
+            <SectionHeading {...content.sections.experience} />
+          </div>
         </Reveal>
 
         <CareerMap content={content} now={currentYearMonth(new Date())} />
 
-        <div className="grid gap-4 sm:gap-6">
-          <Reveal>
-            <ExperienceCard
-              id="uniguacu"
-              icon={Building2}
-              experience={experience.current}
-              period={periodOf("uniguacu")}
-              badge={experience.labels.current}
-              wide
-            />
-          </Reveal>
-
-          <Reveal>
-            <AtlasCaseCard
-              icon={Smartphone}
-              atlas={experience.atlas}
-              period={periodOf("atlas")}
-              labels={experience.labels}
-            />
-          </Reveal>
-
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-            <Reveal className="h-full">
-              <ExperienceCard
-                id="slingui"
-                icon={BriefcaseBusiness}
-                experience={experience.slingui}
-                period={periodOf("slingui")}
-                testimonial={experience.slingui.testimonial}
-              />
-            </Reveal>
-            <Reveal index={1} className="lg:self-start">
-              <EarlierExperienceCard
-                title={experience.earlier.title}
-                description={experience.earlier.description}
-                items={[
-                  { ...experience.earlier.items.marcondes, id: "marcondes", period: periodOf("marcondes") },
-                  { ...experience.earlier.items.gocoffee, id: "gocoffee", period: periodOf("gocoffee") },
-                ]}
-                takeawayLabel={experience.labels.takeaway}
-              />
-            </Reveal>
+        <div className="max-w-3xl space-y-6 pt-2">
+          <div className="space-y-1">
+            <p className="text-base font-semibold text-foreground sm:text-lg">{experience.earlier.title}</p>
+            <p className="text-sm leading-6 text-muted-foreground">{experience.earlier.description}</p>
           </div>
+          <ol className="space-y-6">
+            {(["gocoffee", "marcondes"] as const).map((id) => (
+              <EarlierStep key={id} id={id} item={experience.earlier.items[id]} period={periodOf(id)} takeawayLabel={experience.labels.takeaway} />
+            ))}
+          </ol>
         </div>
+
+        <ol className="max-w-3xl space-y-6">
+          <AtlasStep atlas={experience.atlas} period={periodOf("atlas")} />
+          <ExperienceStep id="slingui" experience={experience.slingui} period={periodOf("slingui")} testimonial={experience.slingui.testimonial} />
+          <ExperienceStep id="uniguacu" experience={experience.current} period={periodOf("uniguacu")} badge={experience.labels.current} />
+        </ol>
+
+        <AtlasCase atlas={experience.atlas} labels={experience.labels} />
       </div>
     </SectionWrapper>
   );

@@ -20,7 +20,7 @@ export function ProjectsSection({ content }: ProjectsSectionProps) {
   const interlude = [byKey.spark, byKey.pdfTranscribe];
 
   return (
-    <SectionWrapper id="projetos" seg="projects">
+    <SectionWrapper id="projetos">
       <div className="space-y-10">
         <Reveal>
           <SectionHeading {...content.sections.projects} />
