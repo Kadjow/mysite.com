@@ -45,24 +45,26 @@
   --pillar-ai: oklch(0.56 0.16 295);
 }
 
+/* Dark = "navy ink": near-black with a blue cast (hue 258). Surfaces step up in lightness AND chroma,
+   so cards read as deeper blue, not grey. Text stays cool white (hue 250), never pure #fff. */
 .dark {
-  --background: oklch(0.17 0.006 60);
-  --foreground: oklch(0.955 0.008 95);
-  --card: oklch(0.21 0.007 60);
-  --card-foreground: oklch(0.955 0.008 95);
-  --popover: oklch(0.21 0.007 60);
-  --popover-foreground: oklch(0.955 0.008 95);
-  --primary: oklch(0.945 0.01 95);
-  --primary-foreground: oklch(0.19 0.006 60);
-  --secondary: oklch(0.25 0.007 60);
-  --secondary-foreground: oklch(0.94 0.008 95);
-  --muted: oklch(0.25 0.007 60);
-  --muted-foreground: oklch(0.75 0.01 70);
+  --background: oklch(0.145 0.024 258);
+  --foreground: oklch(0.955 0.01 250);
+  --card: oklch(0.185 0.032 258);
+  --card-foreground: oklch(0.955 0.01 250);
+  --popover: oklch(0.185 0.032 258);
+  --popover-foreground: oklch(0.955 0.01 250);
+  --primary: oklch(0.945 0.012 250);
+  --primary-foreground: oklch(0.17 0.028 258);
+  --secondary: oklch(0.23 0.038 258);
+  --secondary-foreground: oklch(0.94 0.01 250);
+  --muted: oklch(0.23 0.038 258);
+  --muted-foreground: oklch(0.76 0.03 252);
   --accent: oklch(0.79 0.122 190);
-  --accent-foreground: oklch(0.2 0.018 250);
+  --accent-foreground: oklch(0.17 0.028 258);
   --destructive: oklch(0.72 0.17 22);
-  --border: oklch(1 0 0 / 0.09);
-  --input: oklch(1 0 0 / 0.12);
+  --border: oklch(0.82 0.05 255 / 0.12);
+  --input: oklch(0.82 0.05 255 / 0.16);
   --ring: oklch(0.79 0.122 190);
   --success: oklch(0.77 0.12 160);
   --warning: oklch(0.84 0.13 82);
@@ -71,19 +73,19 @@
   --chart-3: oklch(0.77 0.13 250);
   --chart-4: oklch(0.84 0.13 82);
   --chart-5: oklch(0.75 0.15 28);
-  --sidebar: oklch(0.19 0.006 60);
-  --sidebar-foreground: oklch(0.955 0.008 95);
+  --sidebar: oklch(0.165 0.028 258);
+  --sidebar-foreground: oklch(0.955 0.01 250);
   --sidebar-primary: oklch(0.79 0.122 190);
-  --sidebar-primary-foreground: oklch(0.19 0.006 60);
-  --sidebar-accent: oklch(0.25 0.007 60);
-  --sidebar-accent-foreground: oklch(0.955 0.008 95);
-  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-primary-foreground: oklch(0.17 0.028 258);
+  --sidebar-accent: oklch(0.23 0.038 258);
+  --sidebar-accent-foreground: oklch(0.955 0.01 250);
+  --sidebar-border: oklch(0.82 0.05 255 / 0.12);
   --sidebar-ring: oklch(0.79 0.122 190);
   --surface-glow: oklch(0.79 0.122 190 / 0.1);
-  /* Hue 215, not 190: low-alpha 190 over the warm charcoal composites to teal/olive. */
-  --top-glow: oklch(0.79 0.1 215 / 0.07);
-  --shadow-card: 0 28px 90px -42px oklch(0 0 0 / 0.75);
-  --shadow-soft: 0 32px 120px -56px oklch(0 0 0 / 0.82);
+  /* Blue (hue 255) atmosphere at the top; teal stays reserved for the accent itself. */
+  --top-glow: oklch(0.62 0.15 255 / 0.16);
+  --shadow-card: 0 28px 90px -42px oklch(0.06 0.03 262 / 0.85);
+  --shadow-soft: 0 32px 120px -56px oklch(0.06 0.03 262 / 0.9);
   --pillar-web: var(--accent);
   --pillar-mobile: oklch(0.76 0.13 160);
   --pillar-product: oklch(0.82 0.13 78);
