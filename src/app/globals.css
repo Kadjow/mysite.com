@@ -197,26 +197,23 @@ html.no-splash .hero-in {
     var(--surf);
 }
 
-/* Frase do contato que troca (ver RotatingPhrase). */
-.rotating-phrase {
-  opacity: 0;
-  transform: translateY(0.45em);
-  filter: blur(4px);
-  transition:
-    opacity 0.5s ease,
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.5s ease;
+/* Cursor do título do contato (ver RotatingPhrase). */
+.typing-caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--ac);
+  animation: caret-blink 1s steps(1) infinite;
 }
-.rotating-phrase.is-active {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-.rotating-phrase.is-leaving {
-  transform: translateY(-0.45em);
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rotating-phrase {
-    transition: none;
+  .typing-caret {
+    animation: none;
   }
 }

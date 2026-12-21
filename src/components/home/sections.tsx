@@ -289,7 +289,7 @@ export function Contact({ content, locale }: { content: SiteContent; locale: str
           <RotatingPhrase
             lead={contact.lead}
             phrases={contact.phrases}
-            className="mx-auto mb-5 max-w-[920px] font-display text-[clamp(34px,5.2vw,68px)] font-semibold leading-[1.05] tracking-[-0.035em]"
+            className="mx-auto mb-5 flex min-h-[4.2em] min-[360px]:min-h-[3.15em] max-w-[920px] items-center justify-center font-display text-[clamp(32px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em] md:min-h-[2.1em]"
           />
           <p className="mx-auto mb-10 max-w-[520px] text-[18px] text-fg2">{contact.support}</p>
           <ContactInline contact={contact} />
