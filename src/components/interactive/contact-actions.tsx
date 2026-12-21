@@ -47,6 +47,7 @@ export function ContactActions({ contact }: { contact: SiteContent["contact"] })
           href={links.whatsapp}
           target="_blank"
           rel="noopener"
+          data-tracked="manual"
           onClick={() => track("contact_click", { channel: "whatsapp" })}
           className="group inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-ac px-[22px] text-[15px] font-medium text-onac transition-opacity hover:opacity-90"
         >
@@ -55,6 +56,7 @@ export function ContactActions({ contact }: { contact: SiteContent["contact"] })
         </a>
         <a
           href={links.email}
+          data-tracked="manual"
           onClick={() => track("contact_click", { channel: "email" })}
           className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-line px-[22px] text-[15px] font-medium text-fg transition-colors hover:border-fg3"
         >

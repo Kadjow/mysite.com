@@ -7,6 +7,9 @@ import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-mono/400.css";
 
+import { ClickTracker } from "@/components/analytics/click-tracker";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
+import { GoogleTagManager } from "@/components/analytics/gtm";
 import { Splash, splashScript } from "@/components/brand/splash";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { getCurrentContent } from "@/i18n";
@@ -51,9 +54,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script id="dag-splash" strategy="beforeInteractive">
           {splashScript}
         </Script>
+        <GoogleTagManager />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <Splash name={content.splash.name} />
           {children}
+          <ConsentBanner consent={content.ui.consent} />
+          <ClickTracker />
         </ThemeProvider>
       </body>
     </html>

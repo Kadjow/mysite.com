@@ -177,5 +177,6 @@ export type SiteContent = {
       footer: string;
     };
     progress: string;
+    consent: { text: string; accept: string; decline: string; manage: string; label: string };
   };
 };
