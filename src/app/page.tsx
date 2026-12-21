@@ -15,7 +15,7 @@ export default async function Home() {
         <HowIWork content={content} />
         <Experience content={content} />
         <StackAndBeyond content={content} />
-        <Contact content={content} />
+        <Contact content={content} locale={locale} />
       </main>
       <SiteFooter content={content} />
     </>
