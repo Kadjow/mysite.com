@@ -54,6 +54,8 @@ export function Hero({ content }: { content: SiteContent }) {
           <div className="mb-10 flex flex-wrap gap-3">
             <a
               href="#projetos"
+              data-track="cta_click"
+              data-track-label="hero_projects"
               className="group inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-ac px-[22px] text-[15px] font-medium text-onac transition-opacity hover:opacity-90"
             >
               {hero.primary}
@@ -64,6 +66,8 @@ export function Hero({ content }: { content: SiteContent }) {
             </a>
             <a
               href="#contato"
+              data-track="cta_click"
+              data-track-label="hero_contact"
               className="inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-line bg-bg/60 px-[22px] text-[15px] font-medium text-fg backdrop-blur transition-colors hover:border-fg3"
             >
               <Mail className="size-[18px]" aria-hidden="true" />

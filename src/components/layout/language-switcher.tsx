@@ -4,6 +4,7 @@ import { useFormStatus } from "react-dom";
 
 import type { Locale } from "@/i18n/config";
 import { setLocaleCookie } from "@/i18n/set-locale";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const labels: Record<Locale, string> = { "pt-BR": "PT", "en-US": "EN" };
@@ -17,6 +18,9 @@ function Option({ current, locale }: { current: Locale; locale: Locale }) {
       aria-pressed={active}
       lang={locale}
       disabled={pending}
+      onClick={() => {
+        if (!active) track("language_change", { language: locale });
+      }}
       className={cn(
         "min-h-11 min-w-9 px-1 font-mono text-[13px] transition-colors",
         active ? "text-fg" : "text-fg3 hover:text-fg",
