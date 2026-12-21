@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 
 import "@fontsource/sora/600.css";
 import "@fontsource/sora/700.css";
@@ -46,10 +47,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
-      </head>
       <body>
+        <Script id="dag-splash" strategy="beforeInteractive">
+          {splashScript}
+        </Script>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <Splash name={content.splash.name} />
           {children}

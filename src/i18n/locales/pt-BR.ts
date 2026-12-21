@@ -55,6 +55,7 @@ export const ptBR: SiteContent = {
     items: [
       {
         slug: "uniscale",
+        categories: ["web"],
         icon: "building",
         tag: "Plataforma institucional · 2026, atual",
         title: "UniScale · UNIGUAÇU",
@@ -64,6 +65,7 @@ export const ptBR: SiteContent = {
       },
       {
         slug: "atlas",
+        categories: ["mobile"],
         icon: "smartphone",
         tag: "Apps mobile · Edtech · 2024–2026",
         title: "Atlas",
@@ -73,6 +75,7 @@ export const ptBR: SiteContent = {
       },
       {
         slug: "slingui",
+        categories: ["web"],
         icon: "layers",
         tag: "SaaS · Web · 2025–2026",
         title: "Slingui",
@@ -82,6 +85,7 @@ export const ptBR: SiteContent = {
       },
       {
         slug: "project-flow",
+        categories: ["web", "product"],
         icon: "workflow",
         tag: "Produto web · Projeto autoral",
         title: "Project Flow",
@@ -93,6 +97,7 @@ export const ptBR: SiteContent = {
       },
       {
         slug: "clawdex",
+        categories: ["ai"],
         icon: "bot",
         tag: "IA aplicada · Projeto autoral",
         title: "ClawDex · PO Agent",
@@ -102,6 +107,7 @@ export const ptBR: SiteContent = {
       },
       {
         slug: "spark",
+        categories: ["mobile", "product"],
         icon: "chart",
         tag: "Produto completo · Em equipe",
         title: "Spark CRM",
@@ -289,5 +295,43 @@ export const ptBR: SiteContent = {
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
     },
+  },
+  ui: {
+    panel: {
+      title: "entrega",
+      live: "Em produção",
+      running: "rodando",
+      replay: "Ver de novo",
+      stages: [
+        { title: "Entender o problema", detail: "Quem usa, onde roda, o que não pode falhar.", cmd: "discovery --com-quem-usa" },
+        { title: "Decidir a arquitetura", detail: "Simples o bastante, pronta para crescer.", cmd: "arquitetura --decidir" },
+        { title: "Construir e revisar", detail: "Código revisado, com IA no fluxo.", cmd: "git push && revisao" },
+        { title: "Testar o mundo real", detail: "Rede ruim, erro, muita gente ao mesmo tempo.", cmd: "test --rede-lenta --carga" },
+        { title: "Em produção", detail: "Monitorado e funcionando.", cmd: "deploy --producao" },
+      ],
+    },
+    filters: { label: "Filtrar projetos", all: "Todos", web: "Web", mobile: "Mobile", ai: "IA", product: "Produto completo" },
+    demo: {
+      open: "Abrir demo aqui",
+      close: "Fechar demo",
+      full: "Abrir em tela cheia",
+      hint: "O app roda inteiro no seu navegador. Nada sai daqui.",
+    },
+    palette: {
+      trigger: "Buscar e atalhos",
+      title: "Paleta de comandos",
+      placeholder: "Digite um comando ou procure uma seção…",
+      empty: "Nada encontrado.",
+      groups: { navigate: "Navegar", projects: "Projetos", actions: "Ações", links: "Links" },
+      copyEmail: "Copiar e-mail",
+      copied: "E-mail copiado",
+      toggleTheme: "Alternar tema claro e escuro",
+      switchLanguage: "Switch to English",
+      downloadResume: "Baixar currículo",
+      openDemo: "Abrir a demo do Project Flow",
+      top: "Início",
+      footer: "↑↓ para navegar · Enter para abrir · Esc para fechar",
+    },
+    progress: "Progresso da leitura",
   },
 };

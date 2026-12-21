@@ -126,3 +126,57 @@ html.no-splash .hero-in {
     scroll-behavior: auto;
   }
 }
+
+/* Fundo do hero: grade + luz que segue o ponteiro (ver SpotlightGrid). */
+.spotlight-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 65% 35%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 65% 35%, #000 10%, transparent 75%);
+  opacity: 0.55;
+}
+.spotlight-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(520px circle at var(--x, 72%) var(--y, 32%), var(--acsoft), transparent 62%);
+  opacity: calc(0.55 + var(--o, 0) * 0.45);
+  transition: opacity 0.4s ease;
+}
+
+/* Cards com brilho no ponteiro (ver SpotlightCard). */
+.spotlight-card {
+  position: relative;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--acsoft), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.spotlight-card:hover {
+  border-color: color-mix(in srgb, var(--ac) 45%, var(--line));
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight-card:hover {
+    transform: translateY(-3px);
+  }
+}
