@@ -18,8 +18,11 @@ export type IconName =
   | "lock"
   | "history";
 
+export type ProjectCategory = "web" | "mobile" | "ai" | "product";
+
 export type ProjectCard = {
   slug: string;
+  categories: ProjectCategory[];
   icon: IconName;
   tag: string;
   title: string;
@@ -138,4 +141,31 @@ export type SiteContent = {
     mine: string;
   };
   cases: Record<string, CaseStudy>;
+  ui: {
+    panel: {
+      title: string;
+      live: string;
+      running: string;
+      replay: string;
+      stages: { title: string; detail: string; cmd: string }[];
+    };
+    filters: { label: string; all: string } & Record<ProjectCategory, string>;
+    demo: { open: string; close: string; full: string; hint: string };
+    palette: {
+      trigger: string;
+      title: string;
+      placeholder: string;
+      empty: string;
+      groups: { navigate: string; projects: string; actions: string; links: string };
+      copyEmail: string;
+      copied: string;
+      toggleTheme: string;
+      switchLanguage: string;
+      downloadResume: string;
+      openDemo: string;
+      top: string;
+      footer: string;
+    };
+    progress: string;
+  };
 };
