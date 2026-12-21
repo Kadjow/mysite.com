@@ -3,6 +3,6 @@
  * Vazio = nenhum script de rastreamento é carregado e o aviso de cookies não aparece.
  */
 export const analytics = {
-  gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "",
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-WZHKDG8H",
   consentKey: "dag-consent",
 } as const;
