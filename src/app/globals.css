@@ -193,6 +193,30 @@ html.no-splash .hero-in {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(600px circle at 85% 0%, var(--acsoft), transparent 60%),
+    radial-gradient(700px circle at 50% 0%, var(--acsoft), transparent 60%),
     var(--surf);
+}
+
+/* Frase do contato que troca (ver RotatingPhrase). */
+.rotating-phrase {
+  opacity: 0;
+  transform: translateY(0.45em);
+  filter: blur(4px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
+}
+.rotating-phrase.is-active {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.rotating-phrase.is-leaving {
+  transform: translateY(-0.45em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotating-phrase {
+    transition: none;
+  }
 }

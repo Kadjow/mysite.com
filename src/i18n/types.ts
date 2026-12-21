@@ -119,20 +119,14 @@ export type SiteContent = {
   stack: { title: string; groups: { icon: IconName; label: string; items: string[] }[] };
   beyond: { title: string; items: { icon: IconName; title: string; text: string }[] };
   contact: {
-    titleStart: string;
-    titleAccent: string;
-    text: string;
-    resume: string;
-    emailLabel: string;
-    email: string;
+    location: string;
+    lead: string;
+    phrases: string[];
+    support: string;
     whatsapp: string;
     copy: string;
     copied: string;
-    or: string;
-    clock: string;
-    zone: string;
-    openTo: string;
-    openToItems: string[];
+    resume: string;
   };
   footer: { location: string };
   splash: { name: string };
