@@ -1,50 +1,24 @@
-import { getSocialLinks } from "@/data/social-links";
+import { GithubIcon, LinkedinIcon } from "@/components/brand/icon";
+import { Logo } from "@/components/brand/logo";
+import { links } from "@/data/social-links";
 import type { SiteContent } from "@/i18n";
 
-type SiteFooterProps = {
-  content: SiteContent;
-};
-
-export function SiteFooter({ content }: SiteFooterProps) {
-  const year = new Date().getFullYear();
-  const socialLinks = getSocialLinks(content);
-
+export function SiteFooter({ content }: { content: SiteContent }) {
   return (
-    <footer className="border-t border-border/60">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
-        <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-          <p className="pr-2 text-sm leading-6 font-medium text-foreground">
-            &copy; {year} {content.site.brand.fullName}.
-          </p>
-
-          <nav aria-label={content.footer.socialLinksAriaLabel}>
-            <ul className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5 sm:gap-x-2 sm:gap-y-1">
-              {socialLinks.map((link, index) => {
-                const isExternal = link.href.startsWith("http");
-
-                return (
-                  <li key={link.label} className="flex items-center gap-x-2">
-                    {index > 0 ? (
-                      <span aria-hidden="true" className="hidden sm:inline">
-                        &middot;
-                      </span>
-                    ) : null}
-                    <a
-                      href={link.href}
-                      {...(isExternal
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className="inline-flex min-h-11 items-center rounded-full px-3.5 py-1.5 leading-none touch-manipulation transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:min-h-0 sm:px-0 sm:py-0 sm:leading-normal"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-      </div>
+    <footer className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line px-6 py-8 md:px-8">
+      <span className="flex items-baseline gap-3">
+        <Logo className="text-[22px]" />
+        <span className="text-[15px] text-fg2">Diogo Arthur Gulhak</span>
+      </span>
+      <span className="flex items-center gap-2 text-fg3">
+        <a href={links.linkedin} aria-label="LinkedIn" className="flex size-11 items-center justify-center hover:text-fg">
+          <LinkedinIcon className="size-[18px]" />
+        </a>
+        <a href={links.github} aria-label="GitHub" className="flex size-11 items-center justify-center hover:text-fg">
+          <GithubIcon className="size-[18px]" />
+        </a>
+        <span className="font-mono text-[13px]">{content.footer.location}</span>
+      </span>
     </footer>
   );
 }
