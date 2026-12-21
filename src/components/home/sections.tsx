@@ -1,15 +1,15 @@
 import {
   ArrowRight,
-  Check,
+  ArrowUpRight,
   Download,
   Mail,
   MapPin,
-  MessageCircle,
 } from "lucide-react";
 
-import { GithubIcon, Icon, LinkedinIcon } from "@/components/brand/icon";
+import { GithubIcon, Icon } from "@/components/brand/icon";
 import { HeroPanel } from "@/components/interactive/hero-panel";
-import { ContactActions } from "@/components/interactive/contact-actions";
+import { ContactInline } from "@/components/interactive/contact-inline";
+import { RotatingPhrase } from "@/components/interactive/rotating-phrase";
 import { LocalClock } from "@/components/interactive/local-clock";
 import { CountUp, Reveal } from "@/components/interactive/motion";
 import { ProjectsExplorer } from "@/components/interactive/projects-explorer";
@@ -274,70 +274,36 @@ export function StackAndBeyond({ content }: { content: SiteContent }) {
 
 export function Contact({ content, locale }: { content: SiteContent; locale: string }) {
   const { contact } = content;
-  const quick =
-    "inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-[15px] text-fg2 transition-colors hover:bg-bg/60 hover:text-fg";
+  const small = "inline-flex min-h-11 items-center gap-1.5 px-1 transition-colors hover:text-fg";
   return (
     <section id="contato" className={`${wrap} scroll-mt-20 py-24`}>
       <Reveal>
-        <div className="contact-card rounded-3xl border border-line px-6 py-12 sm:px-10 md:px-14 md:py-16">
-          <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
-            <div className="min-w-0 flex-[999_1_520px]">
-              <h2 className="mb-5 max-w-[820px] font-display text-[clamp(36px,4.8vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em]">
-                {contact.titleStart} <span className="text-ac">{contact.titleAccent}</span>
-              </h2>
-              <p className="mb-10 text-[19px] text-fg2">{contact.text}</p>
-              <ContactActions contact={contact} />
-            </div>
-            <aside className="hidden min-w-0 flex-[1_1_260px] flex-col gap-6 rounded-2xl border border-line bg-bg/50 p-6 backdrop-blur lg:flex">
-              <div>
-                <p className="mb-3 flex items-center gap-2 font-mono text-[12px] text-ac">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-ac opacity-60 motion-reduce:hidden" />
-                    <span className="relative inline-flex size-2 rounded-full bg-ac" />
-                  </span>
-                  {contact.clock}
-                </p>
-                <LocalClock locale={locale} />
-                <p className="mt-2 font-mono text-[12px] text-fg3">{contact.zone}</p>
-              </div>
-              <div className="border-t border-line pt-5">
-                <p className="mb-3 font-mono text-[12px] text-fg3">{contact.openTo}</p>
-                <ul className="flex flex-col gap-2.5 text-[15px]">
-                  {contact.openToItems.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5">
-                      <Check className="size-4 text-ac" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          </div>
-          <div className="mt-10 border-t border-line pt-6">
-            <p className="mb-2 font-mono text-[12px] text-fg3">{contact.or}</p>
-            <div className="-ml-3 flex flex-wrap gap-1">
-              <a href={links.email} className={quick}>
-                <Mail className="size-[18px]" aria-hidden="true" />
-                {links.emailLabel}
-              </a>
-              <a href={links.linkedin} className={quick}>
-                <LinkedinIcon className="size-[18px]" />
-                LinkedIn
-              </a>
-              <a href={links.github} className={quick}>
-                <GithubIcon className="size-[18px]" />
-                GitHub
-              </a>
-              <a href={links.whatsapp} className={quick}>
-                <MessageCircle className="size-[18px]" aria-hidden="true" />
-                WhatsApp
-              </a>
-              <a href={profile.resumeUrl} download className={quick}>
-                <Download className="size-[18px]" aria-hidden="true" />
-                {contact.resume}
-              </a>
-            </div>
-          </div>
+        <div className="contact-card rounded-3xl border border-line px-6 py-16 text-center md:py-24">
+          <p className="mb-6 inline-flex items-center gap-2 font-mono text-[12px] text-fg3">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ac opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-ac" />
+            </span>
+            {contact.location} · <LocalClock locale={locale} variant="inline" />
+          </p>
+          <RotatingPhrase
+            lead={contact.lead}
+            phrases={contact.phrases}
+            className="mx-auto mb-5 max-w-[920px] font-display text-[clamp(34px,5.2vw,68px)] font-semibold leading-[1.05] tracking-[-0.035em]"
+          />
+          <p className="mx-auto mb-10 max-w-[520px] text-[18px] text-fg2">{contact.support}</p>
+          <ContactInline contact={contact} />
+          <p className="mt-12 flex flex-wrap justify-center gap-x-5 font-mono text-[13px] text-fg3">
+            <a href={links.linkedin} className={small}>
+              LinkedIn <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a href={links.github} className={small}>
+              GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a href={profile.resumeUrl} download className={small}>
+              {contact.resume} <Download className="size-3.5" aria-hidden="true" />
+            </a>
+          </p>
         </div>
       </Reveal>
     </section>
