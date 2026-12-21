@@ -55,6 +55,7 @@ export const enUS: SiteContent = {
     items: [
       {
         slug: "uniscale",
+        categories: ["web"],
         icon: "building",
         tag: "Institutional platform · 2026, current",
         title: "UniScale · UNIGUAÇU",
@@ -64,6 +65,7 @@ export const enUS: SiteContent = {
       },
       {
         slug: "atlas",
+        categories: ["mobile"],
         icon: "smartphone",
         tag: "Mobile apps · Edtech · 2024–2026",
         title: "Atlas",
@@ -73,6 +75,7 @@ export const enUS: SiteContent = {
       },
       {
         slug: "slingui",
+        categories: ["web"],
         icon: "layers",
         tag: "SaaS · Web · 2025–2026",
         title: "Slingui",
@@ -82,6 +85,7 @@ export const enUS: SiteContent = {
       },
       {
         slug: "project-flow",
+        categories: ["web", "product"],
         icon: "workflow",
         tag: "Web product · Personal project",
         title: "Project Flow",
@@ -93,6 +97,7 @@ export const enUS: SiteContent = {
       },
       {
         slug: "clawdex",
+        categories: ["ai"],
         icon: "bot",
         tag: "Applied AI · Personal project",
         title: "ClawDex · PO Agent",
@@ -102,6 +107,7 @@ export const enUS: SiteContent = {
       },
       {
         slug: "spark",
+        categories: ["mobile", "product"],
         icon: "chart",
         tag: "Full product · Team project",
         title: "Spark CRM",
@@ -286,5 +292,43 @@ export const enUS: SiteContent = {
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
     },
+  },
+  ui: {
+    panel: {
+      title: "delivery",
+      live: "In production",
+      running: "running",
+      replay: "Play again",
+      stages: [
+        { title: "Understand the problem", detail: "Who uses it, where it runs, what can't fail.", cmd: "discovery --with-users" },
+        { title: "Decide the architecture", detail: "Simple enough, ready to grow.", cmd: "architecture --decide" },
+        { title: "Build and review", detail: "Reviewed code, with AI in the loop.", cmd: "git push && review" },
+        { title: "Test the real world", detail: "Bad networks, errors, many people at once.", cmd: "test --slow-network --load" },
+        { title: "In production", detail: "Monitored and working.", cmd: "deploy --production" },
+      ],
+    },
+    filters: { label: "Filter projects", all: "All", web: "Web", mobile: "Mobile", ai: "AI", product: "Full product" },
+    demo: {
+      open: "Open demo here",
+      close: "Close demo",
+      full: "Open full screen",
+      hint: "The app runs entirely in your browser. Nothing leaves it.",
+    },
+    palette: {
+      trigger: "Search and shortcuts",
+      title: "Command palette",
+      placeholder: "Type a command or look for a section…",
+      empty: "Nothing found.",
+      groups: { navigate: "Navigate", projects: "Projects", actions: "Actions", links: "Links" },
+      copyEmail: "Copy email",
+      copied: "Email copied",
+      toggleTheme: "Toggle light and dark theme",
+      switchLanguage: "Mudar para português",
+      downloadResume: "Download résumé",
+      openDemo: "Open the Project Flow demo",
+      top: "Top",
+      footer: "↑↓ to move · Enter to open · Esc to close",
+    },
+    progress: "Reading progress",
   },
 };
