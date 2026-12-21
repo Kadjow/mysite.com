@@ -24,6 +24,7 @@ import { profile } from "@/data/profile";
 import { links } from "@/data/social-links";
 import type { Locale, SiteContent } from "@/i18n";
 import { setLocaleCookie } from "@/i18n/set-locale";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export const OPEN_PALETTE_EVENT = "dag:open-palette";
@@ -182,12 +183,16 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         reset();
-        setOpen((value) => !value);
+        setOpen((value) => {
+          if (!value) track("palette_open", { via: "shortcut" });
+          return !value;
+        });
       }
     };
     const onOpen = () => {
       reset();
       setOpen(true);
+      track("palette_open", { via: "button" });
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener(OPEN_PALETTE_EVENT, onOpen);
@@ -210,7 +215,11 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
       setActive((i) => (filtered.length ? (i - 1 + filtered.length) % filtered.length : 0));
     } else if (event.key === "Enter") {
       event.preventDefault();
-      void filtered[active]?.run();
+      const item = filtered[active];
+      if (item) {
+        track("palette_command", { command: item.id });
+        void item.run();
+      }
     }
   };
 
@@ -262,7 +271,10 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
                       role="option"
                       aria-selected={index === active}
                       onMouseMove={() => setActive(index)}
-                      onClick={() => void item.run()}
+                      onClick={() => {
+                        track("palette_command", { command: item.id });
+                        void item.run();
+                      }}
                       className={cn(
                         "flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-[15px]",
                         index === active ? "bg-acsoft text-fg" : "text-fg2",

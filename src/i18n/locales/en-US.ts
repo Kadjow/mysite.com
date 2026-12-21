@@ -340,5 +340,12 @@ export const enUS: SiteContent = {
       footer: "↑↓ to move · Enter to open · Esc to close",
     },
     progress: "Reading progress",
+    consent: {
+      label: "Analytics cookies",
+      text: "I use analytics cookies to understand how the site is used and improve it. Nothing is used for advertising.",
+      accept: "Accept",
+      decline: "Decline",
+      manage: "Cookies",
+    },
   },
 };
