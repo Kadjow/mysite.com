@@ -10,6 +10,7 @@ import { Icon } from "@/components/brand/icon";
 import { Logo } from "@/components/brand/logo";
 import type { SiteContent } from "@/i18n";
 import type { ProjectCategory } from "@/i18n/types";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 import { SpotlightCard } from "./spotlight";
@@ -39,7 +40,10 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                 key={key}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setFilter(key)}
+                onClick={() => {
+                  setFilter(key);
+                  track("project_filter", { filter: key });
+                }}
                 className={cn(
                   "relative isolate inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[15px] transition-colors",
                   active ? "border-transparent text-onac" : "border-line text-fg2 hover:border-fg3 hover:text-fg",
@@ -122,7 +126,7 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
 
 function DemoDialog({ title, ui }: { title: string; ui: SiteContent["ui"] }) {
   return (
-    <Dialog.Root>
+    <Dialog.Root onOpenChange={(open) => open && track("demo_open", { project: title, where: "home" })}>
       <Dialog.Trigger className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-onac transition-opacity hover:opacity-90">
         <Play className="size-4" aria-hidden="true" />
         {ui.demo.open}

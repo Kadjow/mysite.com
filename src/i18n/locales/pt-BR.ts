@@ -343,5 +343,12 @@ export const ptBR: SiteContent = {
       footer: "↑↓ para navegar · Enter para abrir · Esc para fechar",
     },
     progress: "Progresso da leitura",
+    consent: {
+      label: "Cookies de análise",
+      text: "Uso cookies de análise para entender como o site é usado e melhorar a experiência. Nada é usado para publicidade.",
+      accept: "Aceitar",
+      decline: "Recusar",
+      manage: "Cookies",
+    },
   },
 };
