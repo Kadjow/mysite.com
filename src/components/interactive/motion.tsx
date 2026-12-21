@@ -69,3 +69,32 @@ export function CountUp({ text, delay = 0 }: { text: string; delay?: number }) {
     </span>
   );
 }
+
+/** Revela um título palavra por palavra quando ele aparece na tela. */
+export function WordsReveal({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+  const reduce = useReducedMotion();
+  const words = text.split(" ");
+  return (
+    <motion.span
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ staggerChildren: reduce ? 0 : 0.07, delayChildren: delay }}
+    >
+      {words.map((word, index) => (
+        <motion.span
+          key={`${word}-${index}`}
+          className="inline-block whitespace-pre"
+          variants={{
+            hidden: { opacity: 0, y: "0.5em", filter: "blur(6px)" },
+            show: { opacity: 1, y: 0, filter: "blur(0px)", transition: reduce ? { duration: 0 } : { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+          }}
+        >
+          {word}
+          {index < words.length - 1 ? " " : ""}
+        </motion.span>
+      ))}
+    </motion.span>
+  );
+}

@@ -180,3 +180,126 @@ html.no-splash .hero-in {
     transform: translateY(-3px);
   }
 }
+
+/* Contato: borda luminosa girando, texto com brilho e alça que chama o arraste. */
+@property --contact-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.contact-card {
+  position: relative;
+  isolation: isolate;
+}
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -2;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--contact-angle), transparent 0deg, var(--ac) 60deg, transparent 140deg, transparent 220deg, var(--ac) 290deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: contact-spin 6s linear infinite;
+}
+.contact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(600px circle at 85% 0%, var(--acsoft), transparent 60%),
+    radial-gradient(500px circle at 0% 100%, var(--acsoft), transparent 55%),
+    var(--surf);
+}
+.contact-shimmer {
+  color: transparent;
+  background: linear-gradient(90deg, var(--fg3) 0%, var(--fg3) 40%, var(--fg) 50%, var(--fg3) 60%, var(--fg3) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: contact-shimmer 2.8s linear infinite;
+}
+.contact-handle {
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ac) 55%, transparent);
+  animation: contact-pulse 2s ease-out infinite;
+}
+@keyframes contact-spin {
+  to {
+    --contact-angle: 360deg;
+  }
+}
+@keyframes contact-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+@keyframes contact-pulse {
+  70% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card::before,
+  .contact-shimmer,
+  .contact-handle {
+    animation: none;
+  }
+  .contact-shimmer {
+    color: var(--fg2);
+    background: none;
+  }
+}
+
+/* Estouro ao destravar o contato. */
+.contact-particle {
+  translate: 50% -50%;
+  animation: contact-particle 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.contact-ring {
+  translate: 50% -50%;
+  animation: contact-ring 0.9s ease-out both;
+}
+.contact-flash {
+  translate: 50% -50%;
+  animation: contact-flash 0.9s ease-out both;
+}
+@keyframes contact-particle {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--tx), var(--ty)) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes contact-ring {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+@keyframes contact-flash {
+  from {
+    transform: scale(0.3);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
