@@ -9,9 +9,9 @@ import {
 
 import { GithubIcon, Icon, LinkedinIcon } from "@/components/brand/icon";
 import { HeroPanel } from "@/components/interactive/hero-panel";
-import { ContactCta } from "@/components/interactive/contact-cta";
+import { ContactActions } from "@/components/interactive/contact-actions";
 import { LocalClock } from "@/components/interactive/local-clock";
-import { CountUp, Reveal, WordsReveal } from "@/components/interactive/motion";
+import { CountUp, Reveal } from "@/components/interactive/motion";
 import { ProjectsExplorer } from "@/components/interactive/projects-explorer";
 import { SpotlightGrid } from "@/components/interactive/spotlight";
 import { profile } from "@/data/profile";
@@ -275,15 +275,14 @@ export function Contact({ content, locale }: { content: SiteContent; locale: str
   return (
     <section id="contato" className={`${wrap} scroll-mt-20 py-24`}>
       <Reveal>
-        <div className="contact-card rounded-3xl px-6 py-12 sm:px-10 md:px-14 md:py-16">
+        <div className="contact-card rounded-3xl border border-line px-6 py-12 sm:px-10 md:px-14 md:py-16">
           <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
             <div className="min-w-0 flex-[999_1_520px]">
               <h2 className="mb-5 max-w-[820px] font-display text-[clamp(36px,4.8vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em]">
-                <WordsReveal text={contact.titleStart} />{" "}
-                <WordsReveal text={contact.titleAccent} className="text-ac" delay={0.4} />
+                {contact.titleStart} <span className="text-ac">{contact.titleAccent}</span>
               </h2>
               <p className="mb-10 text-[19px] text-fg2">{contact.text}</p>
-              <ContactCta contact={contact} />
+              <ContactActions contact={contact} />
             </div>
             <aside className="hidden min-w-0 flex-[1_1_260px] flex-col gap-6 rounded-2xl border border-line bg-bg/50 p-6 backdrop-blur lg:flex">
               <div>
