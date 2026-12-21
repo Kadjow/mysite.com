@@ -1,33 +1,23 @@
+import { Contact, Experience, Hero, HowIWork, Projects, StackAndBeyond } from "@/components/home/sections";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { AboutSection } from "@/components/sections/about-section";
-import { BeyondCodeSection } from "@/components/sections/beyond-code-section";
-import { CapabilitiesSection } from "@/components/sections/capabilities-section";
-import { ExperienceSection } from "@/components/sections/experience-section";
-import { FinalCtaSection } from "@/components/sections/final-cta-section";
-import { HeroSection } from "@/components/sections/hero-section";
-import { ProjectsSection } from "@/components/sections/projects-section";
-import { WorkMethodSection } from "@/components/sections/work-method-section";
 import { getCurrentContent } from "@/i18n";
 
 export default async function Home() {
   const { content, locale } = await getCurrentContent();
 
   return (
-    <div className="relative overflow-x-clip">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[42rem] bg-[radial-gradient(circle_at_top_left,oklch(0.86_0.11_190_/_0.22),transparent_40%),radial-gradient(circle_at_top_right,oklch(0.78_0.08_150_/_0.14),transparent_30%)]" />
+    <>
       <SiteHeader content={content} locale={locale} />
-      <main>
-        <HeroSection content={content} />
-        <AboutSection content={content} />
-        <ExperienceSection content={content} />
-        <ProjectsSection content={content} />
-        <CapabilitiesSection content={content} />
-        <WorkMethodSection content={content} />
-        <BeyondCodeSection content={content} />
-        <FinalCtaSection content={content} />
+      <main id="conteudo">
+        <Hero content={content} />
+        <Projects content={content} />
+        <HowIWork content={content} />
+        <Experience content={content} />
+        <StackAndBeyond content={content} />
+        <Contact content={content} />
       </main>
       <SiteFooter content={content} />
-    </div>
+    </>
   );
 }

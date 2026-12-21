@@ -166,3 +166,10 @@ Algumas melhorias que podem entrar em versões futuras:
 - LinkedIn: [Diogo Arthur Gulhak](https://www.linkedin.com/in/dagulhak/)
 - GitHub: [Kadjow](https://github.com/Kadjow)
 - Email: [dgulhak@gmail.com](mailto:dgulhak@gmail.com)
+
+## Identidade dag. (dezembro de 2026)
+
+- Marca: monograma **dag.** em Sora 700; títulos em Sora, texto em IBM Plex Sans, detalhes em IBM Plex Mono (fontes locais via `@fontsource`).
+- Cores: modo escuro preto + azul (`#5B8CFF`), modo claro branco + verde (`#1E7A4F`). Tokens em `src/styles/tokens.css`.
+- Conteúdo PT/EN em `src/i18n/locales`; páginas de case em `/projetos/[slug]`.
+- Demos ao vivo estáticas em `public/demos` (ver `docs/demos.md`).
