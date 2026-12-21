@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Menu, MessageCircleMore, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
+import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { Locale, SiteContent } from "@/i18n";
 
 type SiteHeaderProps = {
@@ -15,166 +15,105 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ content, locale }: SiteHeaderProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navItems = [
-    { label: content.navigation.items.home, href: "#inicio" },
-    { label: content.navigation.items.about, href: "#sobre" },
-    { label: content.navigation.items.experience, href: "#experiencia" },
-    { label: content.navigation.items.projects, href: "#projetos" },
-    { label: content.navigation.items.stack, href: "#stack" },
-    { label: content.navigation.items.contact, href: "#contato" },
+  const [open, setOpen] = useState(false);
+  const { nav } = content;
+  const items = [
+    { label: nav.projects, href: "/#projetos" },
+    { label: nav.howIWork, href: "/#como" },
+    { label: nav.experience, href: "/#experiencia" },
+    { label: nav.contact, href: "/#contato" },
   ];
-  const mobileMenuButtonLabel = locale === "pt-BR" ? "Abrir menu" : "Open menu";
-  const mobileMenuCloseLabel =
-    locale === "pt-BR" ? "Fechar menu" : "Close menu";
-  const mobileNavigationLabel =
-    locale === "pt-BR" ? "Navegacao principal" : "Primary navigation";
 
   useEffect(() => {
-    if (!isMobileMenuOpen) {
-      return undefined;
-    }
-
-    const previousOverflow = document.body.style.overflow;
-    const desktopMediaQuery = window.matchMedia("(min-width: 1024px)");
-
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMobileMenuOpen(false);
-      }
+    if (!open) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-
-    const handleDesktopChange = (event: MediaQueryListEvent) => {
-      if (event.matches) {
-        setIsMobileMenuOpen(false);
-      }
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
     };
-
-    window.addEventListener("keydown", handleKeyDown);
-    desktopMediaQuery.addEventListener("change", handleDesktopChange);
-
+    window.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onDesktop);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      desktopMediaQuery.removeEventListener("change", handleDesktopChange);
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onDesktop);
     };
-  }, [isMobileMenuOpen]);
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="relative">
-          {isMobileMenuOpen ? (
-            <button
-              type="button"
-              aria-label={mobileMenuCloseLabel}
-              className="fixed inset-0 z-10 bg-background/20 backdrop-blur-[1px] lg:hidden"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-          ) : null}
+    <header className="relative z-40">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-ac focus:px-4 focus:py-2 focus:text-onac"
+      >
+        {nav.skip}
+      </a>
+      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-5 md:px-8 md:py-6">
+        <Link href="/" className="flex min-h-11 items-center" aria-label="dag. · Diogo Arthur Gulhak">
+          <Logo className="text-[26px]" />
+        </Link>
 
-          <div className="surface-card relative z-20 flex items-center justify-between rounded-full px-4 py-3 sm:px-5">
-            <a
-              href="#inicio"
-              className="-mx-1.5 flex min-h-11 touch-manipulation items-center gap-3 rounded-full px-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:mx-0 lg:min-h-0 lg:px-0"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
-                DAG
-              </span>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground">
-                  {content.site.brand.shortName}
-                </p>
-                <p className="hidden text-xs text-muted-foreground sm:block">
-                  {content.site.brand.subtitle}
-                </p>
-              </div>
-            </a>
+        <nav aria-label={nav.mainNav} className="hidden items-center gap-7 text-[15px] font-medium md:flex">
+          {items.map((item) => (
+            <Link key={item.href} href={item.href} className="text-fg2 transition-colors hover:text-fg">
+              {item.label}
+            </Link>
+          ))}
+          <LanguageSwitcher currentLocale={locale} label={nav.language} />
+          <ThemeToggle ariaLabel={nav.toggleTheme} />
+          <Link
+            href="/#contato"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-[18px] text-fg transition-colors hover:border-fg3"
+          >
+            {nav.talk}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+        </nav>
 
-            <nav className="hidden items-center gap-6 lg:flex">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <LanguageSwitcher
-                currentLocale={locale}
-                className="min-h-12 sm:min-h-0"
-                buttonClassName="min-h-11 min-w-11 px-3 text-[0.72rem] sm:min-h-0 sm:min-w-0 sm:px-2.5 sm:text-[0.68rem]"
-              />
-              <ThemeToggle
-                ariaLabel={content.common.accessibility.toggleTheme}
-                className="size-11 sm:size-8"
-              />
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-lg"
-                className={cn(
-                  "size-11 touch-manipulation rounded-full border-border/70 bg-background/70 backdrop-blur sm:size-9 lg:hidden",
-                  isMobileMenuOpen && "bg-muted text-foreground",
-                )}
-                aria-label={
-                  isMobileMenuOpen
-                    ? mobileMenuCloseLabel
-                    : mobileMenuButtonLabel
-                }
-                aria-controls="site-header-mobile-nav"
-                aria-expanded={isMobileMenuOpen}
-                onClick={() =>
-                  setIsMobileMenuOpen((currentOpen) => !currentOpen)
-                }
-              >
-                {isMobileMenuOpen ? (
-                  <X className="h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <Menu className="h-5 w-5" aria-hidden="true" />
-                )}
-              </Button>
-              <Button
-                asChild
-                className="hidden rounded-full px-5 lg:inline-flex"
-              >
-                <a href="#contato">
-                  {content.common.actions.contact}
-                  <MessageCircleMore />
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          {isMobileMenuOpen ? (
-            <nav
-              id="site-header-mobile-nav"
-              aria-label={mobileNavigationLabel}
-              className="surface-card absolute inset-x-0 top-[calc(100%+0.75rem)] z-30 overflow-hidden rounded-[1.75rem] px-3 py-3 shadow-lg shadow-black/10 lg:hidden"
-            >
-              <ul className="space-y-1">
-                {navItems.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      className="flex min-h-11 items-center rounded-2xl px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ) : null}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle ariaLabel={nav.toggleTheme} />
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? nav.closeMenu : nav.openMenu}
+            className="flex size-11 items-center justify-center rounded-lg border border-line text-fg"
+          >
+            {open ? <X className="size-[22px]" aria-hidden="true" /> : <Menu className="size-[22px]" aria-hidden="true" />}
+          </button>
         </div>
       </div>
+
+      {open ? (
+        <nav
+          id="menu-mobile"
+          aria-label={nav.mainNav}
+          className="flex flex-col border-b border-line px-6 pb-6 text-[17px] font-medium md:hidden"
+        >
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center border-b border-line text-fg"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <div className="flex min-h-14 items-center">
+            <LanguageSwitcher currentLocale={locale} label={nav.language} />
+          </div>
+          <Link
+            href="/#contato"
+            onClick={() => setOpen(false)}
+            className="mt-2 flex min-h-12 items-center justify-center rounded-lg bg-ac text-onac"
+          >
+            {nav.talk}
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }

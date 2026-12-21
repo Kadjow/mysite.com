@@ -1,56 +1,57 @@
-import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 
+import "@fontsource/sora/600.css";
+import "@fontsource/sora/700.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-mono/400.css";
+
+import { Splash, splashScript } from "@/components/brand/splash";
 import { ThemeProvider } from "@/components/shared/theme-provider";
-import { getCurrentContent, getCurrentLocale } from "@/i18n";
+import { getCurrentContent } from "@/i18n";
 
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const siteUrl = "https://devdag.com.br";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { content } = await getCurrentContent();
+  const { content, locale } = await getCurrentContent();
 
   return {
-    title: content.site.metadata.title,
-    description: content.site.metadata.description,
-    keywords: content.site.metadata.keywords,
+    metadataBase: new URL(siteUrl),
+    title: { default: content.metadata.title, template: "%s · dag." },
+    description: content.metadata.description,
+    authors: [{ name: "Diogo Arthur Gulhak", url: siteUrl }],
+    openGraph: {
+      type: "website",
+      url: siteUrl,
+      siteName: "dag. · Diogo Arthur Gulhak",
+      title: content.metadata.title,
+      description: content.metadata.description,
+      locale: locale.replace("-", "_"),
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const locale = await getCurrentLocale();
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf7" },
+  ],
+};
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const { content, locale } = await getCurrentContent();
 
   return (
-    <html
-      lang={locale}
-      suppressHydrationWarning
-      className={`${manrope.variable} ${fraunces.variable} ${geistMono.variable}`}
-    >
-      <body className="min-h-screen bg-background text-foreground antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+      </head>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <Splash name={content.splash.name} />
           {children}
         </ThemeProvider>
       </body>
