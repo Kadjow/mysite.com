@@ -25,13 +25,14 @@ const nextConfig: NextConfig = {
       fallback: [
         { source: "/demos/flow", destination: "/demos/flow/index.html" },
         { source: "/demos/flow/:path*", destination: "/demos/flow/index.html" },
+        { source: "/demos/spark", destination: "/demos/spark/index.html" },
       ],
     };
   },
   async headers() {
     return [
       {
-        source: "/demos/flow/:path*",
+        source: "/demos/:app(flow|spark)/:path*",
         headers: [
           { key: "Content-Security-Policy", value: demoCsp },
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -40,7 +41,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/demos/flow/assets/:path*",
+        source: "/demos/:app(flow|spark)/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {

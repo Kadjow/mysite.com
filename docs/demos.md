@@ -17,3 +17,17 @@ cp -r dist ../mysite.com/public/demos/flow
 ```
 
 As rotas internas do app caem no `index.html` pela regra `fallback` em `next.config.ts`.
+
+## Spark (`/demos/spark/`)
+
+- Origem: `Kadjow/Sistema_Vendas`, pasta `Web/` (commit `e03b822`). É uma versão web recriada do app Flutter, com dados de exemplo e sem backend.
+- Os dados ficam no `localStorage` de quem usa; o Perfil tem "Restaurar dados de exemplo".
+- Para atualizar:
+
+```bash
+cd Sistema_Vendas/Web
+npm ci
+npx vite build --base=/demos/spark/
+rm -rf ../../mysite.com/public/demos/spark
+cp -r dist ../../mysite.com/public/demos/spark
+```
