@@ -10,7 +10,7 @@ type DemoFrameProps = {
 export function DemoFrame({ src, title, device }: DemoFrameProps) {
   if (device === "phone") {
     return (
-      <div className="mx-auto h-[620px] w-[300px] shrink-0 overflow-hidden rounded-[44px] border-[10px] border-bg bg-bg outline outline-1 outline-line">
+      <div className="mx-auto h-[680px] w-[340px] max-w-full shrink-0 overflow-hidden rounded-[44px] border-[10px] border-bg bg-bg outline outline-1 outline-line">
         <iframe src={src} title={title} loading="lazy" className="size-full border-0" />
       </div>
     );
