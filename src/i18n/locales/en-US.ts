@@ -93,7 +93,7 @@ export const enUS: SiteContent = {
         decision: "An app that runs entirely in the browser, with no account and no server.",
         delivery: "Editor for mind maps, flows and architecture, with references and history.",
         hasCase: true,
-        hasDemo: true,
+        demo: { src: "/demos/flow", device: "browser" },
       },
       {
         slug: "clawdex",
@@ -115,6 +115,7 @@ export const enUS: SiteContent = {
         decision: "An app for sellers, a desktop system for managers and an API in between.",
         delivery: "An end-to-end CRM, now being rebuilt to work offline.",
         hasCase: true,
+        demo: { src: "/demos/spark", device: "phone" },
       },
     ],
   },
@@ -282,6 +283,18 @@ export const enUS: SiteContent = {
       decision:
         "Split by who uses it: an app for the field, a desktop system for management and an API as the only door to the database.",
       delivery: "Customer records, sales that work offline and a dashboard for sales, stock and team.",
+      demo: {
+        src: "/demos/spark",
+        device: "phone",
+        title: "Make a sale",
+        intro: "A web version of the sales app, rebuilt from the Flutter code, with sample data.",
+        steps: [
+          "Sign in (the fields are prefilled) and tap Nova venda.",
+          "Add products, pick a customer and finish: stock goes down right away.",
+          "In Perfil, turn the internet off and sell again: the sale stays on the device until you reconnect.",
+        ],
+        note: "It's a demo: it doesn't talk to the real database. Everything stays in this browser, and you can restore the sample data in Perfil.",
+      },
       parts: {
         title: "How the parts fit",
         intro: "No app talks to the sales database directly. Everything goes through the API, which validates the data.",
@@ -294,7 +307,7 @@ export const enUS: SiteContent = {
       },
       next: {
         title: "What I'm rebuilding",
-        intro: "I came back to Spark with more experience. The mobile app is being rebuilt from scratch, and a live demo is on the way.",
+        intro: "I came back to Spark with more experience. The demo above shows the app as it is today. Now I am rebuilding the mobile version from scratch.",
         items: [
           { icon: "wifi", text: "Real offline support, with safe syncing." },
           { icon: "bell", text: "Notifications for sellers." },
