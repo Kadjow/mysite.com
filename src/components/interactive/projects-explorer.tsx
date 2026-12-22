@@ -82,7 +82,7 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                     <Icon name={project.icon} className="size-[22px]" />
                   </span>
                   <p className="font-mono text-[13px] text-ac">{project.tag}</p>
-                  {project.hasDemo ? (
+                  {project.demo ? (
                     <span className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full border border-ac/40 px-2.5 py-0.5 font-mono text-[12px] text-ac sm:inline-flex">
                       <span className="relative flex size-1.5">
                         <span className="absolute inline-flex size-full animate-ping rounded-full bg-ac opacity-70 motion-reduce:hidden" />
@@ -101,9 +101,9 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                     </div>
                   ))}
                 </dl>
-                {project.hasCase || project.hasDemo ? (
+                {project.hasCase || project.demo ? (
                   <div className="relative mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-                    {project.hasDemo ? <DemoDialog title={project.title} ui={ui} /> : null}
+                    {project.demo ? <DemoDialog title={project.title} demo={project.demo} ui={ui} /> : null}
                     {project.hasCase ? (
                       <Link
                         href={`/projetos/${project.slug}`}
@@ -124,7 +124,15 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
   );
 }
 
-function DemoDialog({ title, ui }: { title: string; ui: SiteContent["ui"] }) {
+function DemoDialog({
+  title,
+  demo,
+  ui,
+}: {
+  title: string;
+  demo: { src: string; device: "browser" | "phone" };
+  ui: SiteContent["ui"];
+}) {
   return (
     <Dialog.Root onOpenChange={(open) => open && track("demo_open", { project: title, where: "home" })}>
       <Dialog.Trigger className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-ac px-4 font-medium text-onac transition-opacity hover:opacity-90">
@@ -143,7 +151,7 @@ function DemoDialog({ title, ui }: { title: string; ui: SiteContent["ui"] }) {
             </div>
             <div className="flex items-center gap-2">
               <a
-                href="/demos/flow"
+                href={demo.src}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line px-3.5 text-sm font-medium text-fg hover:border-fg3"
@@ -159,7 +167,15 @@ function DemoDialog({ title, ui }: { title: string; ui: SiteContent["ui"] }) {
               </Dialog.Close>
             </div>
           </div>
-          <iframe src="/demos/flow" title={`${title} · demo`} className="min-h-0 w-full flex-1 border-0 bg-bg" />
+          {demo.device === "phone" ? (
+            <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-bg p-4">
+              <div className="h-full max-h-[720px] w-full max-w-[380px] overflow-hidden rounded-[36px] border-[8px] border-surf outline outline-1 outline-line">
+                <iframe src={demo.src} title={`${title} · demo`} className="size-full border-0" />
+              </div>
+            </div>
+          ) : (
+            <iframe src={demo.src} title={`${title} · demo`} className="min-h-0 w-full flex-1 border-0 bg-bg" />
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

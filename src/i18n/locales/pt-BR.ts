@@ -93,7 +93,7 @@ export const ptBR: SiteContent = {
         decision: "Um app que roda inteiro no navegador, sem conta nem servidor.",
         delivery: "Editor de mapas mentais, fluxos e arquitetura, com referências e histórico.",
         hasCase: true,
-        hasDemo: true,
+        demo: { src: "/demos/flow", device: "browser" },
       },
       {
         slug: "clawdex",
@@ -115,6 +115,7 @@ export const ptBR: SiteContent = {
         decision: "App para quem vende, sistema desktop para quem gere e uma API no meio.",
         delivery: "CRM de ponta a ponta, agora sendo refeito para funcionar sem internet.",
         hasCase: true,
+        demo: { src: "/demos/spark", device: "phone" },
       },
     ],
   },
@@ -285,6 +286,18 @@ export const ptBR: SiteContent = {
         "Separar por quem usa: app para a rua, desktop para a gestão e uma API como única porta para o banco.",
       delivery:
         "Cadastro de clientes, vendas que funcionam sem internet e um painel de vendas, estoque e equipe.",
+      demo: {
+        src: "/demos/spark",
+        device: "phone",
+        title: "Faça uma venda",
+        intro: "Uma versão web do app de vendas, recriada a partir do código em Flutter, com dados de exemplo.",
+        steps: [
+          "Entre (os dados já vêm preenchidos) e toque em Nova venda.",
+          "Adicione produtos, escolha o cliente e finalize: o estoque baixa na hora.",
+          "Em Perfil, desligue a internet e venda de novo: a venda fica no aparelho até a conexão voltar.",
+        ],
+        note: "É uma demonstração: não fala com o banco real. Tudo fica só neste navegador, e dá para restaurar os dados de exemplo no Perfil.",
+      },
       parts: {
         title: "Como as partes conversam",
         intro: "Nenhum app fala direto com o banco de vendas. Tudo passa pela API, que valida e trata os dados.",
@@ -297,7 +310,7 @@ export const ptBR: SiteContent = {
       },
       next: {
         title: "O que estou refazendo",
-        intro: "Voltei ao Spark com mais experiência. O app mobile está sendo reconstruído do zero, e uma demo ao vivo está em preparação.",
+        intro: "Voltei ao Spark com mais experiência. A demo acima mostra o app como ele é hoje. Agora estou reconstruindo a versão mobile do zero.",
         items: [
           { icon: "wifi", text: "Funcionar sem internet de verdade, com sincronização segura." },
           { icon: "bell", text: "Notificações para o vendedor." },

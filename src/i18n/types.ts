@@ -32,7 +32,7 @@ export type ProjectCard = {
   /** Página de case disponível em /projetos/[slug]. */
   hasCase?: boolean;
   /** Demonstração ao vivo disponível. */
-  hasDemo?: boolean;
+  demo?: { src: string; device: "browser" | "phone" };
 };
 
 export type CaseStudy = {
