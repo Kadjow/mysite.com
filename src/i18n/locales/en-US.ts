@@ -96,6 +96,18 @@ export const enUS: SiteContent = {
         demo: { src: "/demos/flow", device: "browser" },
       },
       {
+        slug: "fidelidade",
+        categories: ["web", "product"],
+        icon: "layers",
+        tag: "SaaS product · White label",
+        title: "Digital loyalty · GoCoffee",
+        problem: "Paper cards that get lost and don't show who came back and who left.",
+        decision: "A phone card with a 60-second QR, on a platform that serves many brands.",
+        delivery: "Stamps, rewards, a counter scanner and a customer dashboard, in pilot at GoCoffee.",
+        hasCase: true,
+        demo: { src: "/demos/fidelidade", device: "browser" },
+      },
+      {
         slug: "clawdex",
         categories: ["ai"],
         icon: "bot",
@@ -366,6 +378,58 @@ export const enUS: SiteContent = {
           { icon: "repeat", text: "Moved from Jira to Linear without changing the flows: only the service layer changed." },
           { icon: "history", text: "Every action goes to a local JSONL log, with a command to validate it." },
           { icon: "shield", text: "No webhook at this stage: the bot only acts in allowed channels and servers." },
+        ],
+      },
+      nextCase: { slug: "fidelidade", title: "Digital loyalty · GoCoffee" },
+    },
+    fidelidade: {
+      slug: "fidelidade",
+      icon: "layers",
+      tag: "SaaS product · White label · In pilot",
+      title: "Digital loyalty · GoCoffee",
+      summary:
+        "A loyalty card on the phone, built for GoCoffee Cascavel and ready for other brands: each store with its own color, rules and isolated customers.",
+      meta: [
+        { label: "My role", value: "Product, architecture and development" },
+        { label: "Stack", value: "Next.js, TypeScript, PostgreSQL with RLS, Firebase Auth, PWA" },
+        { label: "Status", value: "Pilot at GoCoffee Cascavel" },
+      ],
+      status: "Live demo",
+      demo: {
+        src: "/demos/fidelidade",
+        device: "browser",
+        title: "Make a purchase and a redemption",
+        intro: "Customer, staff and dashboard side by side. Switch the brand at the top to see the white label. The demo is in Portuguese.",
+        steps: [
+          "On the customer phone, tap Mostrar QR. On the staff phone, scan and confirm the stamp.",
+          "Fill the card, buy once more and watch it wait for the next card.",
+          "Switch to the bakery or the açaí shop: same platform, another brand and other rules.",
+        ],
+        note: "Demo with sample data. The real system has sign-in, a database and per-store security rules.",
+      },
+      problem:
+        "Paper stamp cards get lost, can be copied and don't tell the store who is coming back and who has stopped.",
+      decision:
+        "A card on the phone with a QR valid for 60 seconds: staff scan, check and confirm. Every purchase becomes an entry in the history, and each brand runs isolated on the same platform.",
+      delivery:
+        "Stamps and rewards, secure QR, a scanner on the staff phone, history, notifications and a dashboard of active, at-risk and inactive customers.",
+      parts: {
+        title: "How it works at the counter",
+        intro: "Scanning only shows a preview. Nothing changes until staff confirm, and mistakes are fixed with a cancellation and a reason, never by deleting.",
+        items: [
+          { owner: "Customer", name: "Card on the phone", detail: "installable app · 60 s QR", mine: true },
+          { owner: "Staff", name: "QR scanner", detail: "checks and confirms the purchase", mine: true },
+          { owner: "Store", name: "Dashboard", detail: "who came back and who is drifting", mine: true },
+        ],
+        base: { name: "White label platform", detail: "PostgreSQL with per-store isolation" },
+      },
+      next: {
+        title: "For other brands",
+        intro: "The same platform fits any business that lives on returning customers: cafés, bakeries, açaí shops, barbers.",
+        items: [
+          { icon: "layers", text: "Each store with its own name, color, stamp goal, minimum purchase and reward." },
+          { icon: "shield", text: "Data isolated per store in the database itself: one brand never sees another's customers." },
+          { icon: "bell", text: "Stamp and reward alerts, and a nudge for customers who are drifting, with consent." },
         ],
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
