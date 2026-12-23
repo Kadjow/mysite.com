@@ -136,6 +136,7 @@ export type SiteContent = {
   splash: { name: string };
   caseLabels: {
     back: string;
+    code: string;
     role: string;
     status: string;
     problem: string;

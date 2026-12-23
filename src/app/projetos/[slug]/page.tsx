@@ -38,6 +38,7 @@ export default async function CasePage({ params }: Props) {
   const study = content.cases[slug];
   if (!study) notFound();
   const l = content.caseLabels;
+  const repo = content.projects.items.find((item) => item.slug === study.slug)?.repo;
 
   return (
     <>
@@ -58,6 +59,16 @@ export default async function CasePage({ params }: Props) {
             {study.title}
           </h1>
           <p className="mb-12 max-w-[720px] text-xl text-fg2">{study.summary}</p>
+          {repo ? (
+            <a
+              href={repo}
+              target="_blank"
+              rel="noopener"
+              className="-mt-6 mb-10 inline-flex min-h-11 items-center gap-2 font-medium text-fg transition-colors hover:text-ac"
+            >
+              {l.code} <ArrowUpRight className="size-[18px]" aria-hidden="true" />
+            </a>
+          ) : null}
           <dl className="flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-7">
             {study.meta.map((item) => (
               <div key={item.label} className="min-w-0 flex-[1_1_220px]">
