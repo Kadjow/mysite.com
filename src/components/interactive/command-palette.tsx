@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import {
   ArrowRight,
   Briefcase,
+  CalendarDays,
   Cookie,
   Check,
   Copy,
@@ -157,6 +158,18 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
         run: () => {
           setOpen(false);
           window.open(profile.resumeUrl, "_blank", "noopener");
+        },
+      },
+      {
+        id: "schedule",
+        group: "actions",
+        label: p.schedule,
+        keywords: "agenda agendar reunião meet call conversa horário",
+        icon: <CalendarDays className={iconClass} aria-hidden="true" />,
+        run: () => {
+          setOpen(false);
+          track("contact_click", { channel: "schedule" });
+          window.open(links.schedule, "_blank", "noopener");
         },
       },
       ...(analytics.gtmId

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, Copy } from "lucide-react";
 
 import { links } from "@/data/social-links";
 import type { SiteContent } from "@/i18n";
@@ -34,6 +34,17 @@ export function ContactInline({ contact }: { contact: SiteContent["contact"] }) 
       >
         {contact.whatsapp}
         <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </a>
+      <a
+        href={links.schedule}
+        target="_blank"
+        rel="noopener"
+        data-tracked="manual"
+        onClick={() => track("contact_click", { channel: "schedule" })}
+        className="inline-flex min-h-12 items-center gap-2.5 rounded-lg border border-line px-5 text-[15px] font-medium text-fg transition-colors hover:border-ac hover:text-ac"
+      >
+        <CalendarDays className="size-[18px]" aria-hidden="true" />
+        {contact.schedule}
       </a>
       <button
         type="button"
