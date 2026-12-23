@@ -13,7 +13,7 @@ export type Brand = {
 };
 
 export const brands: Brand[] = [
-  { id: "gocoffee", name: "GoCoffee Cascavel", segment: "Cafeteria", color: "#006b54", goal: 10, minimum: "R$ 10", reward: "1 bebida do cardápio, exceto Frappé Secreto", item: "café" },
+  { id: "cafe", name: "Café do Bairro", segment: "Cafeteria (exemplo)", color: "#006b54", goal: 10, minimum: "R$ 10", reward: "1 bebida do cardápio", item: "café" },
   { id: "padaria", name: "Padaria Pão de Ouro", segment: "Padaria (exemplo)", color: "#b45309", goal: 8, minimum: "R$ 15", reward: "1 café da manhã completo", item: "compra" },
   { id: "acai", name: "Açaí da Praça", segment: "Açaiteria (exemplo)", color: "#7c3aed", goal: 6, minimum: "R$ 20", reward: "1 açaí de 500 ml", item: "açaí" },
 ];

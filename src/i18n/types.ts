@@ -18,7 +18,7 @@ export type IconName =
   | "lock"
   | "history";
 
-export type ProjectCategory = "web" | "mobile" | "ai" | "product";
+export type ProjectCategory = "web" | "mobile" | "ai" | "product" | "tools";
 
 export type ProjectCard = {
   slug: string;
@@ -33,6 +33,8 @@ export type ProjectCard = {
   hasCase?: boolean;
   /** Demonstração ao vivo disponível. */
   demo?: { src: string; device: "browser" | "phone" };
+  /** Repositório público, quando houver. */
+  repo?: string;
 };
 
 export type CaseStudy = {
@@ -105,6 +107,8 @@ export type SiteContent = {
     viewCase: string;
     viewDemo: string;
     liveDemo: string;
+    more: string;
+    viewCode: string;
     github: { title: string; text: string };
     items: ProjectCard[];
   };

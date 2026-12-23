@@ -16,11 +16,14 @@ import { cn } from "@/lib/utils";
 import { SpotlightCard } from "./spotlight";
 
 type Filter = "all" | ProjectCategory;
-const FILTERS: Filter[] = ["all", "web", "mobile", "ai", "product"];
+const FILTERS: Filter[] = ["all", "web", "mobile", "ai", "product", "tools"];
 
 export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["projects"]; ui: SiteContent["ui"] }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const items = projects.items.filter((p) => filter === "all" || p.categories.includes(filter));
+  const filtered = projects.items.filter((p) => filter === "all" || p.categories.includes(filter));
+  // Destaques (com case e demo) em cards grandes; os demais em cards compactos, sem manutenção de case.
+  const items = filtered.filter((p) => p.hasCase);
+  const others = filtered.filter((p) => !p.hasCase);
   const labels = [
     ["problem", projects.labels.problem],
     ["decision", projects.labels.decision],
@@ -120,6 +123,53 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {others.length ? (
+        <>
+          <h3 className="mb-5 mt-14 font-display text-xl font-semibold tracking-[-0.02em]">
+            {projects.more} <span className="font-mono text-[13px] font-normal text-fg3">{others.length}</span>
+          </h3>
+          <motion.div layout className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {others.map((project) => (
+                <motion.article
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex min-w-0"
+                >
+                  <SpotlightCard className="flex w-full flex-col gap-3 overflow-hidden rounded-xl border border-line bg-surf p-5">
+                    <div className="relative flex items-center gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-acsoft text-ac">
+                        <Icon name={project.icon} className="size-[18px]" />
+                      </span>
+                      <div className="min-w-0">
+                        <h4 className="font-display text-[17px] font-semibold leading-tight tracking-[-0.01em]">{project.title}</h4>
+                        <p className="truncate font-mono text-[12px] text-ac">{project.tag}</p>
+                      </div>
+                    </div>
+                    <p className="relative text-[15px] leading-relaxed text-fg2">{project.problem}</p>
+                    <p className="relative text-[15px] leading-relaxed text-fg">{project.delivery}</p>
+                    {project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener"
+                        className="relative mt-auto inline-flex min-h-10 items-center gap-1.5 self-start text-[14px] font-medium text-fg hover:text-ac"
+                      >
+                        {projects.viewCode} <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </SpotlightCard>
+                </motion.article>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </>
+      ) : null}
     </MotionConfig>
   );
 }
