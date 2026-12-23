@@ -116,6 +116,16 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                         <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
                     ) : null}
+                    {project.repo ? (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-fg2 transition-colors hover:text-ac"
+                      >
+                        {projects.viewCode} <ArrowUpRight className="size-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
                   </div>
                 ) : null}
               </SpotlightCard>
