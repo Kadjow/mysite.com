@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import {
   ArrowRight,
   Briefcase,
+  Cookie,
   Check,
   Copy,
   CornerDownLeft,
@@ -19,7 +20,9 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 
+import { OPEN_CONSENT_EVENT } from "@/components/analytics/consent-banner";
 import { GithubIcon, LinkedinIcon } from "@/components/brand/icon";
+import { analytics } from "@/data/analytics";
 import { profile } from "@/data/profile";
 import { links } from "@/data/social-links";
 import type { Locale, SiteContent } from "@/i18n";
@@ -156,6 +159,21 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
           window.open(profile.resumeUrl, "_blank", "noopener");
         },
       },
+      ...(analytics.gtmId
+        ? [
+            {
+              id: "cookies",
+              group: "actions" as const,
+              label: p.cookies,
+              keywords: "cookies privacidade privacy lgpd consentimento",
+              icon: <Cookie className={iconClass} aria-hidden="true" />,
+              run: () => {
+                setOpen(false);
+                window.dispatchEvent(new Event(OPEN_CONSENT_EVENT));
+              },
+            },
+          ]
+        : []),
     ];
 
     const external: Item[] = [

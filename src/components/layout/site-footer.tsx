@@ -1,4 +1,3 @@
-import { ConsentManageButton } from "@/components/analytics/consent-banner";
 import { GithubIcon, LinkedinIcon } from "@/components/brand/icon";
 import { Logo } from "@/components/brand/logo";
 import { links } from "@/data/social-links";
@@ -19,7 +18,6 @@ export function SiteFooter({ content }: { content: SiteContent }) {
           <GithubIcon className="size-[18px]" />
         </a>
         <span className="font-mono text-[13px]">{content.footer.location}</span>
-        <ConsentManageButton label={content.ui.consent.manage} />
       </span>
     </footer>
   );
