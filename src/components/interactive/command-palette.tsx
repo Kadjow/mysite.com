@@ -74,27 +74,36 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
       { id: "contato", label: content.nav.contact, keywords: "email contact" },
     ].map((n) => ({ ...n, group: "navigate", icon: <Hash className={iconClass} aria-hidden="true" />, run: () => goTo(n.id) }));
 
-    const cases: Item[] = Object.values(content.cases).map((study) => ({
-      id: `case-${study.slug}`,
-      group: "projects",
-      label: study.title,
-      keywords: `${study.tag} case`,
-      icon: <Briefcase className={iconClass} aria-hidden="true" />,
-      run: () => {
-        setOpen(false);
-        router.push(`/projetos/${study.slug}`);
-      },
-    }));
-    cases.push({
-      id: "demo-flow",
-      group: "projects",
-      label: p.openDemo,
-      keywords: "demo live ao vivo project flow",
-      icon: <Play className={iconClass} aria-hidden="true" />,
-      run: () => {
-        setOpen(false);
-        router.push("/projetos/project-flow#demo");
-      },
+    // Mesma ordem dos projetos na home; cada case com demo ganha também o atalho da demo.
+    const order = content.projects.items.map((item) => item.slug);
+    const studies = Object.values(content.cases).sort((x, y) => order.indexOf(x.slug) - order.indexOf(y.slug));
+    const cases: Item[] = studies.flatMap((study) => {
+      const open: Item = {
+        id: `case-${study.slug}`,
+        group: "projects",
+        label: study.title,
+        keywords: `${study.tag} case`,
+        icon: <Briefcase className={iconClass} aria-hidden="true" />,
+        run: () => {
+          setOpen(false);
+          router.push(`/projetos/${study.slug}`);
+        },
+      };
+      if (!study.demo) return [open];
+      return [
+        open,
+        {
+          id: `demo-${study.slug}`,
+          group: "projects",
+          label: `${p.openDemo}: ${study.title}`,
+          keywords: `demo live ao vivo ${study.title}`,
+          icon: <Play className={iconClass} aria-hidden="true" />,
+          run: () => {
+            setOpen(false);
+            router.push(`/projetos/${study.slug}#demo`);
+          },
+        },
+      ];
     });
 
     const actions: Item[] = [
