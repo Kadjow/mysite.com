@@ -128,6 +128,7 @@ export type SiteContent = {
     phrases: string[];
     support: string;
     whatsapp: string;
+    schedule: string;
     copy: string;
     copied: string;
     resume: string;
@@ -172,6 +173,7 @@ export type SiteContent = {
       switchLanguage: string;
       downloadResume: string;
       cookies: string;
+      schedule: string;
       openDemo: string;
       top: string;
       footer: string;
