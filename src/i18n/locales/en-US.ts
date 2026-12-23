@@ -100,6 +100,7 @@ export const enUS: SiteContent = {
         problem: "Salespeople and managers working in disconnected tools.",
         decision: "An app for sellers, a desktop system for managers and an API in between.",
         delivery: "An end-to-end CRM, now being rebuilt to work offline.",
+        repo: "https://github.com/Kadjow/Sistema_Vendas",
         hasCase: true,
         demo: { src: "/demos/spark", device: "phone" },
       },
@@ -270,6 +271,7 @@ export const enUS: SiteContent = {
   splash: { name: "Diogo Arthur Gulhak" },
   caseLabels: {
     back: "All projects",
+    code: "View code on GitHub",
     role: "My role",
     status: "Status",
     problem: "Problem",

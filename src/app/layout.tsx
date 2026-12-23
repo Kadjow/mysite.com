@@ -18,6 +18,20 @@ import "./globals.css";
 
 const siteUrl = "https://devdag.com.br";
 
+// Dados estruturados: dizem aos buscadores quem é a pessoa por trás do site.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Diogo Arthur Gulhak",
+  alternateName: "Dev DAG",
+  jobTitle: "Engenheiro de software",
+  url: siteUrl,
+  email: "mailto:dgulhak@gmail.com",
+  address: { "@type": "PostalAddress", addressLocality: "Cascavel", addressRegion: "PR", addressCountry: "BR" },
+  sameAs: ["https://www.linkedin.com/in/dagulhak/", "https://github.com/Kadjow"],
+  knowsAbout: ["Engenharia de software", "Next.js", "TypeScript", "Flutter", "IA aplicada", "Produto digital"],
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const { content, locale } = await getCurrentContent();
 
@@ -54,6 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Script id="dag-splash" strategy="beforeInteractive">
           {splashScript}
         </Script>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <GoogleTagManager />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <Splash name={content.splash.name} />
