@@ -166,6 +166,7 @@ export type SiteContent = {
       toggleTheme: string;
       switchLanguage: string;
       downloadResume: string;
+      cookies: string;
       openDemo: string;
       top: string;
       footer: string;

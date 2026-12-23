@@ -26,7 +26,8 @@ const mono = "font-mono text-[13px]";
 export function Hero({ content }: { content: SiteContent }) {
   const { hero } = content;
   return (
-    <SpotlightGrid>
+    // Sobe por baixo do cabeçalho (84/92 px) para o fundo e a luz começarem no topo da página.
+    <SpotlightGrid className="-mt-[84px] pt-[84px] md:-mt-[92px] md:pt-[92px]">
       <section
         id="inicio"
         className={`${wrap} flex flex-wrap items-center gap-x-16 gap-y-12 pb-20 pt-10 md:pb-28 md:pt-20`}
