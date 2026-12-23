@@ -46,3 +46,16 @@ npx vite build --base=/demos/clawdex/
 rm -rf ../../public/demos/clawdex
 cp -r dist ../../public/demos/clawdex
 ```
+
+## Fidelidade GoCoffee (`/demos/fidelidade/`)
+
+- Demo recriada para o portfólio a partir das regras do `Kadjow/card-gocoffee` (privado): cartão do cliente, leitor do atendente e painel, com seletor de marca para mostrar o white label.
+- Código em `demos-src/fidelidade/`. Não usa banco, login nem código do sistema real; os dados são de exemplo.
+
+```bash
+cd demos-src/fidelidade
+npm ci
+npx vite build --base=/demos/fidelidade/
+rm -rf ../../public/demos/fidelidade
+cp -r dist ../../public/demos/fidelidade
+```

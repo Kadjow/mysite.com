@@ -96,6 +96,18 @@ export const ptBR: SiteContent = {
         demo: { src: "/demos/flow", device: "browser" },
       },
       {
+        slug: "fidelidade",
+        categories: ["web", "product"],
+        icon: "layers",
+        tag: "Produto SaaS · White label",
+        title: "Fidelidade digital · GoCoffee",
+        problem: "Cartão de papel que se perde e não mostra quem voltou e quem sumiu.",
+        decision: "Cartão no celular com QR de 60 segundos e uma plataforma que atende várias marcas.",
+        delivery: "Carimbos, recompensas, leitor no balcão e painel de clientes, em piloto na GoCoffee.",
+        hasCase: true,
+        demo: { src: "/demos/fidelidade", device: "browser" },
+      },
+      {
         slug: "clawdex",
         categories: ["ai"],
         icon: "bot",
@@ -369,6 +381,58 @@ export const ptBR: SiteContent = {
           { icon: "repeat", text: "Migrado do Jira para o Linear sem mudar os fluxos: só a camada de serviço trocou." },
           { icon: "history", text: "Cada ação fica num histórico local em JSONL, com um comando para validar." },
           { icon: "shield", text: "Sem webhook nesta etapa: o bot só age em canais e servidores liberados." },
+        ],
+      },
+      nextCase: { slug: "fidelidade", title: "Fidelidade digital · GoCoffee" },
+    },
+    fidelidade: {
+      slug: "fidelidade",
+      icon: "layers",
+      tag: "Produto SaaS · White label · Em piloto",
+      title: "Fidelidade digital · GoCoffee",
+      summary:
+        "Cartão fidelidade no celular, feito para a GoCoffee Cascavel e pronto para outras marcas: cada loja com sua cor, suas regras e seus clientes isolados.",
+      meta: [
+        { label: "Meu papel", value: "Produto, arquitetura e desenvolvimento" },
+        { label: "Stack", value: "Next.js, TypeScript, PostgreSQL com RLS, Firebase Auth, PWA" },
+        { label: "Status", value: "Piloto na GoCoffee Cascavel" },
+      ],
+      status: "Demo ao vivo",
+      demo: {
+        src: "/demos/fidelidade",
+        device: "browser",
+        title: "Faça uma compra e um resgate",
+        intro: "Cliente, atendente e painel lado a lado. Troque a marca no topo para ver o white label.",
+        steps: [
+          "No celular do cliente, toque em Mostrar QR. No do atendente, leia e confirme o carimbo.",
+          "Complete o cartão, faça mais uma compra e veja ela ficar guardada para o próximo.",
+          "Troque para a padaria ou o açaí: mesma plataforma, outra marca e outras regras.",
+        ],
+        note: "Demonstração com dados de exemplo. O sistema real tem login, banco de dados e regras de segurança por loja.",
+      },
+      problem:
+        "Cartão de carimbo de papel se perde, pode ser copiado e não mostra para a loja quem está voltando e quem sumiu.",
+      decision:
+        "Um cartão no celular com QR que vale 60 segundos: o atendente lê, confere e confirma. Cada compra vira um lançamento no histórico, e cada marca roda isolada na mesma plataforma.",
+      delivery:
+        "Carimbos e recompensa, QR seguro, leitor no celular do atendente, histórico, notificações e um painel com clientes ativos, em risco e inativos.",
+      parts: {
+        title: "Como funciona no balcão",
+        intro: "Ler o QR só mostra a prévia. Nada muda no cartão até o atendente confirmar, e um erro se corrige com cancelamento e motivo, nunca apagando.",
+        items: [
+          { owner: "Cliente", name: "Cartão no celular", detail: "app instalável · QR de 60 s", mine: true },
+          { owner: "Atendente", name: "Leitor de QR", detail: "confere e confirma a compra", mine: true },
+          { owner: "Loja", name: "Painel", detail: "quem voltou e quem está sumindo", mine: true },
+        ],
+        base: { name: "Plataforma white label", detail: "PostgreSQL com isolamento por loja" },
+      },
+      next: {
+        title: "Para outras marcas",
+        intro: "A mesma plataforma serve para qualquer negócio que vive de cliente que volta: cafeteria, padaria, açaí, barbearia.",
+        items: [
+          { icon: "layers", text: "Cada loja com nome, cor, meta de carimbos, valor mínimo e prêmio próprios." },
+          { icon: "shield", text: "Dados isolados por loja no próprio banco: uma marca nunca enxerga os clientes da outra." },
+          { icon: "bell", text: "Avisos de carimbo e de recompensa, e lembrete para quem está sumindo, com consentimento." },
         ],
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
