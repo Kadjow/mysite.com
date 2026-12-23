@@ -440,6 +440,7 @@ export const ptBR: SiteContent = {
       toggleTheme: "Alternar tema claro e escuro",
       switchLanguage: "Switch to English",
       downloadResume: "Baixar currículo",
+      cookies: "Preferências de cookies",
       openDemo: "Abrir demo",
       top: "Início",
       footer: "↑↓ para navegar · Enter para abrir · Esc para fechar",
