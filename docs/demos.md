@@ -31,3 +31,18 @@ npx vite build --base=/demos/spark/
 rm -rf ../../mysite.com/public/demos/spark
 cp -r dist ../../mysite.com/public/demos/spark
 ```
+
+## ClawDex (`/demos/clawdex/`)
+
+- A tela da demo (Discord + board do Linear simulados) fica em `demos-src/clawdex/` e não tem lógica do agente.
+- A lógica roda no repositório privado `Kadjow/clawdex-demo-api` (função na Vercel). O site repassa `/api/clawdex` para ela (`next.config.ts`).
+- O servidor não guarda estado: cada visitante manda o próprio board e recebe o board novo.
+- Para atualizar a tela:
+
+```bash
+cd demos-src/clawdex
+npm ci
+npx vite build --base=/demos/clawdex/
+rm -rf ../../public/demos/clawdex
+cp -r dist ../../public/demos/clawdex
+```
