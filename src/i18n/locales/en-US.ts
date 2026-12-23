@@ -437,6 +437,7 @@ export const enUS: SiteContent = {
       toggleTheme: "Toggle light and dark theme",
       switchLanguage: "Mudar para português",
       downloadResume: "Download résumé",
+      cookies: "Cookie preferences",
       openDemo: "Open demo",
       top: "Top",
       footer: "↑↓ to move · Enter to open · Esc to close",
