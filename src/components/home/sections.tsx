@@ -6,6 +6,8 @@ import {
   MapPin,
 } from "lucide-react";
 
+import Image from "next/image";
+
 import { GithubIcon, Icon } from "@/components/brand/icon";
 import { HeroPanel } from "@/components/interactive/hero-panel";
 import { ContactInline } from "@/components/interactive/contact-inline";
@@ -36,8 +38,18 @@ export function Hero({ content }: { content: SiteContent }) {
           <p
             className={`${mono} mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-fg3`}
           >
-            <span className="inline-flex items-baseline gap-2.5">
-              <span className="size-2 shrink-0 self-center rounded-full bg-ac" />
+            <span className="inline-flex items-center gap-3">
+              <span className="relative shrink-0">
+                <Image
+                  src="/diogo-gulhak.webp"
+                  alt=""
+                  width={44}
+                  height={44}
+                  priority
+                  className="size-11 rounded-full border border-line object-cover"
+                />
+                <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-bg bg-ac" />
+              </span>
               {hero.eyebrow}
             </span>
             <span className="inline-flex items-center gap-1">
@@ -280,6 +292,13 @@ export function Contact({ content, locale }: { content: SiteContent; locale: str
     <section id="contato" className={`${wrap} scroll-mt-20 py-24`}>
       <Reveal>
         <div className="contact-card rounded-3xl border border-line px-6 py-16 text-center md:py-24">
+          <Image
+            src="/diogo-gulhak.webp"
+            alt="Diogo Arthur Gulhak"
+            width={88}
+            height={88}
+            className="mx-auto mb-6 size-[88px] rounded-full border border-line object-cover"
+          />
           <p className="mb-6 inline-flex items-center gap-2 font-mono text-[12px] text-fg3">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-ac opacity-60 motion-reduce:hidden" />

@@ -25,6 +25,7 @@ const personJsonLd = {
   name: "Diogo Arthur Gulhak",
   alternateName: "Dev DAG",
   jobTitle: "Engenheiro de software",
+  image: `${siteUrl}/diogo-gulhak-retrato.jpg`,
   url: siteUrl,
   email: "mailto:dgulhak@gmail.com",
   address: { "@type": "PostalAddress", addressLocality: "Cascavel", addressRegion: "PR", addressCountry: "BR" },
