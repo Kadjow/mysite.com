@@ -100,6 +100,7 @@ export const ptBR: SiteContent = {
         problem: "Vendedores e gestores trabalhando em ferramentas soltas.",
         decision: "App para quem vende, sistema desktop para quem gere e uma API no meio.",
         delivery: "CRM de ponta a ponta, agora sendo refeito para funcionar sem internet.",
+        repo: "https://github.com/Kadjow/Sistema_Vendas",
         hasCase: true,
         demo: { src: "/demos/spark", device: "phone" },
       },
@@ -270,6 +271,7 @@ export const ptBR: SiteContent = {
   splash: { name: "Diogo Arthur Gulhak" },
   caseLabels: {
     back: "Todos os projetos",
+    code: "Ver código no GitHub",
     role: "Meu papel",
     status: "Status",
     problem: "Problema",
