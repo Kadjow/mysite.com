@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Builds estáticos das demos (ver docs/demos.md).
     "public/demos/**",
+    "demos-src/**",
   ]),
 ]);
 

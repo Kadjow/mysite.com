@@ -104,6 +104,8 @@ export const enUS: SiteContent = {
         problem: "Tasks starting without context and causing rework.",
         decision: "An AI agent that reads the backlog before the team starts building.",
         delivery: "An agent on Discord and Linear that flags what is poorly defined and suggests priorities.",
+        hasCase: true,
+        demo: { src: "/demos/clawdex", device: "browser" },
       },
       {
         slug: "spark",
@@ -312,6 +314,58 @@ export const enUS: SiteContent = {
           { icon: "wifi", text: "Real offline support, with safe syncing." },
           { icon: "bell", text: "Notifications for sellers." },
           { icon: "repeat", text: "Desktop in .NET MAUI and API in C#, on a single stack." },
+        ],
+      },
+      nextCase: { slug: "clawdex", title: "ClawDex · PO Agent" },
+    },
+    clawdex: {
+      slug: "clawdex",
+      icon: "bot",
+      tag: "Applied AI · Personal project",
+      title: "ClawDex · PO Agent",
+      summary:
+        "An agent that plays the PO role: it reads the Linear backlog together with the product context and talks to the team on Discord.",
+      meta: [
+        { label: "My role", value: "Product and development" },
+        { label: "Stack", value: "Node.js, Linear GraphQL API, discord.js, Railway" },
+        { label: "Runs on", value: "Discord bot, as a Railway worker" },
+      ],
+      status: "Live demo",
+      demo: {
+        src: "/demos/clawdex",
+        device: "browser",
+        title: "Talk to the agent",
+        intro: "The demo talks to a server running the agent's own interpreter and PO reading, on a sample board. The agent speaks Portuguese.",
+        steps: [
+          "Tap po-check: the agent crosses the board with the briefing and points out what to refine.",
+          "Send “AGE-2 implementei, mas faltam testes” and watch the issue change column.",
+          "Typos are fine too, like “AGE-4 continuanndo”.",
+        ],
+        note: "The board is a sample and only yours: nothing goes to the real Linear or Discord. The agent code is private; happy to walk through it in a technical chat.",
+      },
+      problem:
+        "Tasks started without context, and the board went stale because someone had to remember to update it.",
+      decision:
+        "An agent that understands status from the team's conversation and reads the backlog with the product briefing, instead of issue by issue.",
+      delivery:
+        "Status updates in natural language, a PO reading with next focus, refinement suggestions and a log of every action.",
+      parts: {
+        title: "How the agent works",
+        intro: "Each project has a JSON briefing with goal, current focus and risks. The agent crosses that context with the Linear issues.",
+        items: [
+          { owner: "Input", name: "Discord", detail: "the team chats as usual" },
+          { owner: "My part", name: "Agent", detail: "Node.js · interprets and decides", mine: true },
+          { owner: "Action", name: "Linear", detail: "GraphQL API · status and comments" },
+        ],
+        base: { name: "Project briefing", detail: "goal, current focus, risks and recent memory" },
+      },
+      next: {
+        title: "Engineering decisions",
+        intro: "Choices that kept the agent simple to run and easy to audit.",
+        items: [
+          { icon: "repeat", text: "Moved from Jira to Linear without changing the flows: only the service layer changed." },
+          { icon: "history", text: "Every action goes to a local JSONL log, with a command to validate it." },
+          { icon: "shield", text: "No webhook at this stage: the bot only acts in allowed channels and servers." },
         ],
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
