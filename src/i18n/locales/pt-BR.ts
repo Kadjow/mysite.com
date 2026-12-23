@@ -104,6 +104,8 @@ export const ptBR: SiteContent = {
         problem: "Tarefas começando sem contexto e gerando retrabalho.",
         decision: "Um agente de IA que lê o backlog antes do time começar a desenvolver.",
         delivery: "Agente no Discord e no Linear que aponta o que está mal definido e sugere prioridades.",
+        hasCase: true,
+        demo: { src: "/demos/clawdex", device: "browser" },
       },
       {
         slug: "spark",
@@ -315,6 +317,58 @@ export const ptBR: SiteContent = {
           { icon: "wifi", text: "Funcionar sem internet de verdade, com sincronização segura." },
           { icon: "bell", text: "Notificações para o vendedor." },
           { icon: "repeat", text: "Desktop em .NET MAUI e API em C#, numa stack só." },
+        ],
+      },
+      nextCase: { slug: "clawdex", title: "ClawDex · PO Agent" },
+    },
+    clawdex: {
+      slug: "clawdex",
+      icon: "bot",
+      tag: "IA aplicada · Projeto autoral",
+      title: "ClawDex · PO Agent",
+      summary:
+        "Um agente que faz o papel de PO: lê o backlog do Linear junto com o contexto do produto e conversa com o time no Discord.",
+      meta: [
+        { label: "Meu papel", value: "Produto e desenvolvimento" },
+        { label: "Stack", value: "Node.js, API GraphQL do Linear, discord.js, Railway" },
+        { label: "Onde roda", value: "Bot no Discord, como worker no Railway" },
+      ],
+      status: "Demo ao vivo",
+      demo: {
+        src: "/demos/clawdex",
+        device: "browser",
+        title: "Converse com o agente",
+        intro: "A demo conversa com um servidor que roda o mesmo interpretador e a mesma leitura de PO do agente, sobre um board de exemplo.",
+        steps: [
+          "Toque em po-check: o agente cruza o board com o briefing e aponta o que refinar.",
+          "Mande “AGE-2 implementei, mas faltam testes” e veja a issue mudar de coluna.",
+          "Escreva do seu jeito, até com erro de digitação, como “AGE-4 continuanndo”.",
+        ],
+        note: "O board é de exemplo e só seu: nada vai para o Linear ou para o Discord de verdade. O código do agente é privado; mostro numa conversa técnica.",
+      },
+      problem:
+        "Tarefas começavam sem contexto, e o status no board ficava desatualizado porque dependia de alguém lembrar de mexer.",
+      decision:
+        "Um agente que entende o status pela conversa do time e lê o backlog junto com o briefing do produto, em vez de olhar issue por issue.",
+      delivery:
+        "Status atualizado por linguagem natural, leitura de PO com próximo foco, sugestões de refinamento e histórico de cada ação.",
+      parts: {
+        title: "Como o agente funciona",
+        intro: "Cada projeto tem um briefing em JSON com objetivo, foco atual e riscos. O agente cruza esse contexto com as issues do Linear.",
+        items: [
+          { owner: "Entrada", name: "Discord", detail: "o time conversa como sempre" },
+          { owner: "Minha parte", name: "Agente", detail: "Node.js · interpreta e decide", mine: true },
+          { owner: "Ação", name: "Linear", detail: "API GraphQL · status e comentários" },
+        ],
+        base: { name: "Briefing do projeto", detail: "objetivo, foco atual, riscos e memória recente" },
+      },
+      next: {
+        title: "Decisões de engenharia",
+        intro: "Escolhas que deixaram o agente simples de operar e fácil de auditar.",
+        items: [
+          { icon: "repeat", text: "Migrado do Jira para o Linear sem mudar os fluxos: só a camada de serviço trocou." },
+          { icon: "history", text: "Cada ação fica num histórico local em JSONL, com um comando para validar." },
+          { icon: "shield", text: "Sem webhook nesta etapa: o bot só age em canais e servidores liberados." },
         ],
       },
       nextCase: { slug: "project-flow", title: "Project Flow" },
