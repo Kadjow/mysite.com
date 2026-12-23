@@ -30,13 +30,14 @@ const nextConfig: NextConfig = {
         { source: "/demos/flow/:path*", destination: "/demos/flow/index.html" },
         { source: "/demos/spark", destination: "/demos/spark/index.html" },
         { source: "/demos/clawdex", destination: "/demos/clawdex/index.html" },
+        { source: "/demos/fidelidade", destination: "/demos/fidelidade/index.html" },
       ],
     };
   },
   async headers() {
     return [
       {
-        source: "/demos/:app(flow|spark|clawdex)/:path*",
+        source: "/demos/:app(flow|spark|clawdex|fidelidade)/:path*",
         headers: [
           { key: "Content-Security-Policy", value: demoCsp },
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -45,7 +46,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/demos/:app(flow|spark|clawdex)/assets/:path*",
+        source: "/demos/:app(flow|spark|clawdex|fidelidade)/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
