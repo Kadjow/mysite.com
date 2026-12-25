@@ -16,7 +16,7 @@ import { LocalClock } from "@/components/interactive/local-clock";
 import { CountUp, Reveal } from "@/components/interactive/motion";
 import { ProjectsExplorer } from "@/components/interactive/projects-explorer";
 import { SpotlightGrid } from "@/components/interactive/spotlight";
-import { profile } from "@/data/profile";
+import { resumeFor } from "@/data/profile";
 import { links } from "@/data/social-links";
 import type { SiteContent } from "@/i18n";
 
@@ -320,7 +320,7 @@ export function Contact({ content, locale }: { content: SiteContent; locale: str
             <a href={links.github} className={small}>
               GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
-            <a href={profile.resumeUrl} download className={small}>
+            <a href={resumeFor(locale)} download className={small}>
               {contact.resume} <Download className="size-3.5" aria-hidden="true" />
             </a>
           </p>
