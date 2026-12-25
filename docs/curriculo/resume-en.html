@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diogo Arthur Gulhak · Resume</title>
+<style>
+@font-face{font-family:Sora;font-weight:600;src:url(../../node_modules/@fontsource/sora/files/sora-latin-600-normal.woff2)}
+@font-face{font-family:Sora;font-weight:700;src:url(../../node_modules/@fontsource/sora/files/sora-latin-700-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:PlexMono;font-weight:400;src:url(../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+@page{size:A4;margin:16mm 16mm 14mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Plex,sans-serif;font-size:10.5pt;line-height:1.45;color:#121314}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0}
+.mono{font-family:PlexMono,monospace;font-size:8.5pt;color:#5f615c}
+.ac{color:#1e7a4f}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:12px;border-bottom:1px solid #e1e0da}
+.logo{font-family:Sora;font-weight:700;font-size:15pt;letter-spacing:-.05em;margin-bottom:6px}
+h1{font-weight:600;font-size:22pt;letter-spacing:-.03em;line-height:1.1}
+.role{font-size:11pt;color:#45474a;margin-top:2px}
+.contact{text-align:right;line-height:1.6}
+.contact a{color:#121314;text-decoration:none}
+.summary{margin:12px 0 4px;font-size:10.5pt;color:#45474a}
+.proof{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0}
+section{margin-top:14px}
+h2{break-after:avoid;font-weight:600;font-size:11.5pt;letter-spacing:-.01em;padding-bottom:4px;border-bottom:1px solid #e1e0da;margin-bottom:8px}
+.job{margin-bottom:10px;break-inside:avoid}
+.job-head .mono{white-space:nowrap}
+.job-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+h3{font-weight:600;font-size:10.5pt}
+.where{color:#45474a}
+ul{margin:4px 0 0;padding-left:14px}
+li{margin:1px 0}
+li::marker{color:#1e7a4f}
+.tech{margin-top:3px}
+.grid{display:grid;grid-template-columns:96px 1fr;gap:3px 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+p{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">dag<span class="ac">.</span></div>
+    <h1>Diogo Arthur Gulhak</h1>
+    <p class="role">Software Engineer · Product and Applied AI</p>
+  </div>
+  <div class="contact mono">
+    <div>Cascavel, PR · Brazil · UTC−3</div>
+    <div><a href="mailto:dgulhak@gmail.com">dgulhak@gmail.com</a> · +55 45 99854-9198</div>
+    <div><a href="https://www.linkedin.com/in/dagulhak/">linkedin.com/in/dagulhak</a></div>
+    <div><a href="https://github.com/Kadjow">github.com/Kadjow</a> · <a class="ac" href="https://devdag.com.br">devdag.com.br</a></div>
+  </div>
+</header>
+
+<p class="summary">Software engineer who starts from the business problem and takes the solution all the way to production: web, mobile, integrations and applied AI. Shipped 4 store apps for 3 brands from a single codebase, delivered a checkout with payments, and build AI agents wired into real tools.</p>
+<div class="proof mono"><span class="ac">4 apps shipped</span><span class="ac">3 brands on 1 codebase</span><span class="ac">300+ pages live</span><span class="ac">4 live demos at devdag.com.br</span></div>
+
+<section>
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-head"><h3>Systems and Applications Developer <span class="where">· UniScale / UNIGUAÇU College</span></h3><span class="mono">May 2026 — present · on-site</span></div>
+  <ul>
+    <li>Shipped a dynamic checkout integrated with a payment gateway and UniScale's corporate website, from development to release.</li>
+    <li>Standardized an ecosystem of 300+ pages and digital assets.</li>
+    <li>Lead technical discovery with stakeholders (requirements, feasibility, risks and scope) and use generative AI and MCP to analyze specs, plan and validate deliveries.</li>
+    <li>Build microservices and integrations with APIs and messaging, including authentication, rate limiting, auditing and integration, load and stress testing.</li>
+  </ul>
+  <p class="tech mono">Python, FastAPI, TypeScript, Node.js, React, Next.js, Angular, Prisma, PHP, Docker, CI/CD</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><h3>Software Engineer (Mobile, Flutter) <span class="where">· Atlas · edtech</span></h3><span class="mono">Nov 2024 — May 2026 · remote</span></div>
+  <ul>
+    <li>Shipped 4 apps from scratch to approval on Google Play and the App Store, used daily by students.</li>
+    <li>Built the white-label / multi-tenant setup serving 3 clients, with per-brand identity and configuration on a single codebase.</li>
+    <li>Automated builds, tests and store distribution with Codemagic and GitHub Actions.</li>
+    <li>Modular architecture with REST APIs, OAuth/OIDC and Firebase Cloud Messaging push, working closely with the UX/UI team.</li>
+  </ul>
+  <p class="tech mono">Flutter, Dart, Firebase, Codemagic, GitHub Actions, OAuth/OIDC, Angular</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><h3>Web Developer (Angular) <span class="where">· Slingui · SaaS</span></h3><span class="mono">Jan 2025 — Mar 2026 · remote, part-time</span></div>
+  <ul>
+    <li>Built onboarding, authentication and navigation for a multi-tenant SaaS platform.</li>
+    <li>Implemented dynamic white-labeling (colors, logos and themes per organization) using design tokens instead of hard-coded styles.</li>
+    <li>Refactored complex screens and language switching (i18n), which now works without a page reload.</li>
+  </ul>
+  <p class="tech mono">Angular, TypeScript, design tokens, i18n</p>
+</div>
+
+<div class="job">
+  <div class="job-head"><h3>Before engineering <span class="where">· Marcondes Comunicação and GoCoffee</span></h3><span class="mono">2022 — 2024</span></div>
+  <ul>
+    <li>Paid media specialist (Google Ads, Meta Ads, A/B tests, landing pages) and coffee shop shift lead (team, training and inventory). That is where I learned to design every screen around the business outcome.</li>
+  </ul>
+</div>
+</section>
+
+<section>
+<h2>Projects</h2>
+<div class="job">
+  <div class="job-head"><h3>ClawDex · PO Agent <span class="where">· applied AI, personal</span></h3><a class="mono ac" href="https://devdag.com.br/projetos/clawdex">devdag.com.br/projetos/clawdex</a></div>
+  <p>AI agent on Discord and Linear that reads the backlog before development, flags poorly defined tasks and suggests priorities. Live demo.</p>
+</div>
+<div class="job">
+  <div class="job-head"><h3>White-label digital loyalty <span class="where">· SaaS product</span></h3><a class="mono ac" href="https://devdag.com.br/projetos/fidelidade">devdag.com.br/projetos/fidelidade</a></div>
+  <p>Phone loyalty card with a 60-second QR code, counter scanner and per-brand dashboard, on one platform for many brands. In pilot with the first client.</p>
+</div>
+<div class="job">
+  <div class="job-head"><h3>DevBox <span class="where">· open-source CLI, v1.0.0</span></h3><a class="mono ac" href="https://github.com/Kadjow/DevBox">github.com/Kadjow/DevBox</a></div>
+  <p>TypeScript CLI that reads a repository, understands its stack and builds a safe local Docker environment, refusing anything that could touch production.</p>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Project Flow <span class="where">· web product, personal</span></h3><a class="mono ac" href="https://devdag.com.br/projetos/project-flow">devdag.com.br/projetos/project-flow</a></div>
+  <p>Browser-only editor for mind maps, flows and architecture diagrams, with cross-references and history.</p>
+</div>
+<div class="job">
+  <div class="job-head"><h3>Spark CRM <span class="where">· team project</span></h3><a class="mono ac" href="https://devdag.com.br/projetos/spark">devdag.com.br/projetos/spark</a></div>
+  <p>CRM with a Flutter sales app (my part), a C# desktop app and a Python API as the single gateway to the database.</p>
+</div>
+</section>
+
+<section class="two">
+<div>
+<h2>Skills</h2>
+<div class="grid">
+  <span class="mono">Web</span><span>TypeScript, React, Next.js, Angular</span>
+  <span class="mono">Mobile</span><span>Flutter, Dart, Firebase</span>
+  <span class="mono">Back end</span><span>Node.js, Python, FastAPI, Prisma, Docker, CI/CD</span>
+  <span class="mono">Data</span><span>PostgreSQL, Supabase, MySQL, SQLite</span>
+  <span class="mono">AI</span><span>LLMs, agents, MCP</span>
+</div>
+</div>
+<div>
+<h2>Education and community</h2>
+<div class="grid">
+  <span class="mono">2023 — 2025</span><span>Associate degree in Systems Analysis and Development · Univel</span>
+  <span class="mono">Ongoing</span><span>Applied AI studies · UNIPDS</span>
+  <span class="mono">2025 — present</span><span>Organizer, DevPR developer community, Cascavel</span>
+  <span class="mono">2016 — present</span><span>Scouting, Escoteiro da Pátria award</span>
+</div>
+</div>
+</section>
+</body>
+</html>
