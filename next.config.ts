@@ -18,6 +18,15 @@ const demoCsp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // Endereços antigos ou alternativos apontam sempre para o domínio principal.
+    return ["devdag.vercel.app", "www.devdag.com.br"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://devdag.com.br/:path*",
+      permanent: true,
+    }));
+  },
   async rewrites() {
     return {
       beforeFiles: [
