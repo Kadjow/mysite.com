@@ -24,7 +24,7 @@ import { useTheme } from "next-themes";
 import { OPEN_CONSENT_EVENT } from "@/components/analytics/consent-banner";
 import { GithubIcon, LinkedinIcon } from "@/components/brand/icon";
 import { analytics } from "@/data/analytics";
-import { profile } from "@/data/profile";
+import { resumeFor } from "@/data/profile";
 import { links } from "@/data/social-links";
 import type { Locale, SiteContent } from "@/i18n";
 import { setLocaleCookie } from "@/i18n/set-locale";
@@ -157,7 +157,7 @@ export function CommandPalette({ content, locale }: { content: SiteContent; loca
         icon: <Download className={iconClass} aria-hidden="true" />,
         run: () => {
           setOpen(false);
-          window.open(profile.resumeUrl, "_blank", "noopener");
+          window.open(resumeFor(locale), "_blank", "noopener");
         },
       },
       {
