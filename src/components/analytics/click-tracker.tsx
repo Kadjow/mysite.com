@@ -26,7 +26,7 @@ export function ClickTracker() {
       const href = el.getAttribute("href") ?? "";
       if (href.startsWith("mailto:")) track("contact_click", { channel: "email" });
       else if (href.includes("wa.me")) track("contact_click", { channel: "whatsapp" });
-      else if (href.endsWith(profile.resumeUrl)) track("resume_download");
+      else if (href.endsWith(profile.resumeUrl) || href.endsWith(profile.resumeUrlEn)) track("resume_download");
       else if (href.startsWith("/projetos/")) track("case_open", { slug: href.split("/")[2]?.split("#")[0] ?? "" });
       else if (/^https?:\/\//.test(href) && !href.includes(window.location.host)) {
         track("outbound_click", { url: href, label: el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 60) ?? "" });
