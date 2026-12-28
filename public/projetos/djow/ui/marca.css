@@ -1,0 +1,20 @@
+/* A marca do devdag.com.br: escuro é preto com azul, claro é branco com verde, um destaque por tema. */
+@font-face{font-family:Sora;font-weight:600;src:url(fontes/sora-latin-600-normal.woff2)}
+@font-face{font-family:Sora;font-weight:700;src:url(fontes/sora-latin-700-normal.woff2)}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;src:url(fontes/ibm-plex-sans-latin-400-normal.woff2)}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;src:url(fontes/ibm-plex-sans-latin-500-normal.woff2)}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;src:url(fontes/ibm-plex-mono-latin-400-normal.woff2)}
+:root{
+--bg:#0b0b0c;--surf:#141416;--line:#2a2a2e;--fg:#f4f4f1;--fg2:#b4b4af;--fg3:#8e8e8a;
+--ac:#5b8cff;--acsoft:rgb(91 140 255/.12);--onac:#0b0b0c;--alerta:#f97316;
+--vidro:rgb(11 11 12/.76);--cheio:rgb(11 11 12/.96);--balao:rgb(255 255 255/.075);
+--texto:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--titulo:Sora,"Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace;
+color-scheme:dark}
+:root[data-tema=claro]{
+--bg:#fafaf7;--surf:#f1f0eb;--line:#e1e0da;--fg:#121314;--fg2:#45474a;--fg3:#5f615c;
+--ac:#1e7a4f;--acsoft:rgb(30 122 79/.1);--onac:#fff;--alerta:#c2410c;
+--vidro:rgb(250 250 247/.8);--cheio:rgb(250 250 247/.97);--balao:rgb(18 19 20/.065);
+color-scheme:light}
+::selection{background:color-mix(in srgb,var(--ac) 30%,transparent)}
+.marca{font:700 17px/1.2 var(--titulo);letter-spacing:-.05em}
+.marca i{font-style:normal;color:var(--ac)}

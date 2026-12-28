@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Djow: fale e o texto aparece onde você está</title>
+<meta name="description" content="Uma carinha que fica na tela do Windows, ouve você e cola o texto na janela em uso. Roda no seu computador, grátis e sem conta.">
+<meta property="og:title" content="Djow">
+<meta property="og:description" content="Fale e o texto aparece onde você está. Grátis, no seu Windows, sem conta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://devdag.com.br/projetos/djow">
+<link rel="canonical" href="https://devdag.com.br/projetos/djow">
+<link rel="icon" href="/projetos/djow/ui/icone.png">
+<link rel="stylesheet" href="/projetos/djow/ui/marca.css">
+<link rel="stylesheet" href="/projetos/djow/ui/rosto.css">
+<link rel="stylesheet" href="/projetos/djow/pagina.css">
+</head>
+<body>
+<header>
+<a href="#topo" class="marca">djow<i>.</i></a>
+<nav><a href="https://devdag.com.br/#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a><a class="botao" data-baixar>Baixar</a></nav>
+</header>
+
+<main id="topo">
+<section id="abertura">
+<div id="chamada">
+<h1>Fale. O texto aparece <span>onde você está.</span></h1>
+<p>O Djow é uma carinha que fica na tela do Windows. Ela ouve você, escreve e cola na janela em uso: terminal, editor, navegador ou chat.</p>
+<div class="acoes"><a class="botao forte" data-baixar>Baixar para Windows</a><button class="botao" id="repetir">Ver de novo</button></div>
+<p class="miudo">Grátis, 13 MB. Windows 11 de 64 bits.</p>
+</div>
+<div id="palco" aria-label="Demonstração: o que é falado aparece na conversa e é colado no terminal" role="img">
+<div id="janela"><div id="barra"><i></i><i></i><i></i><span>terminal</span></div><div id="linhas"><p><b>~/loja</b> <span id="colado"></span><span id="cursor"></span></p></div></div>
+<div id="balao"><div id="estado_demo">Ouvindo</div><p id="falado"></p><div id="fim_demo"><span>Colei no Terminal.</span><em>Desfazer</em></div></div>
+</div>
+<div id="djow" title="Pode me arrastar"><svg data-rosto></svg></div>
+</section>
+
+<section id="como">
+<h2>Três passos, sem tirar a mão do trabalho</h2>
+<ol>
+<li><h3>Clique nela ou use o atalho</h3><p>Um som curto avisa que já pode falar. As palavras aparecem enquanto você fala.</p></li>
+<li><h3>Pare de falar</h3><p>Um anel fecha em volta da carinha. Se você só parou para pensar, continue: ela espera.</p></li>
+<li><h3>O texto já está lá</h3><p>Ela cola na última janela que você usou. O Enter é sempre seu, e dá para desfazer.</p></li>
+</ol>
+</section>
+
+<section id="jeito">
+<div>
+<h2>Aprende o seu jeito de falar</h2>
+<p>Nomes, siglas e termos do seu trabalho saem escritos do jeito certo. Corrigiu a mesma palavra duas vezes, ela aprende.</p>
+</div>
+<table>
+<caption class="oculto">Exemplos de correção</caption>
+<thead><tr><th scope="col">Você fala</th><th scope="col">Ela escreve</th></tr></thead>
+<tbody><tr><td>pul recast</td><td>pull request</td></tr><tr><td>git hub</td><td>GitHub</td></tr><tr><td>hero panel</td><td>HeroPanel</td></tr><tr><td>né, tá, tipo</td><td class="nada">nada, ela tira</td></tr></tbody>
+</table>
+</section>
+
+<section id="comandos">
+<h2>Peça pelo nome</h2>
+<dl>
+<div><dt>“Djow, apaga isso”</dt><dd>Tira a última frase.</dd></div>
+<div><dt>“Djow, guarda isso”</dt><dd>Espera a próxima parte e cola tudo junto.</dd></div>
+<div><dt>“Djow, correção de erro”</dt><dd>Organiza a sua fala em um pedido claro, com a IA do seu computador.</dd></div>
+<div><dt>“Djow, troca cliente por fornecedor”</dt><dd>Corrige o que você já disse.</dd></div>
+<div><dt>“Djow, abre o Spotify”</dt><dd>Abre programas, pastas e sites.</dd></div>
+<div><dt>“Djow, lê isso”</dt><dd>Lê em voz alta o texto que você selecionou.</dd></div>
+<div><dt>“Djow, desfaz”</dt><dd>Tira o que acabou de colar.</dd></div>
+</dl>
+</section>
+
+<section id="audio">
+<h2>Recebeu um áudio? Solte em cima dela</h2>
+<p>Áudio do WhatsApp, gravação de reunião ou vídeo de até 2 horas viram texto, sem enviar nada para a internet.</p>
+</section>
+
+<section id="privado">
+<h2>A sua voz não sai do seu computador</h2>
+<p>O reconhecimento roda aí mesmo. Não tem conta, mensalidade nem servidor. A internet só entra para baixar o modelo de voz na primeira vez e para trazer versões novas.</p>
+</section>
+
+<section id="humor">
+<div id="retrato"><svg data-rosto></svg></div>
+<div>
+<h2>E tem personalidade</h2>
+<p>Olha para onde você trabalha, comemora quando cola e cochila se você some. Escolha as cores e, se quiser, chacoalhe.</p>
+<div class="fila" id="expressoes"><button data-e="feliz">Colou</button><button data-e="tonto">Chacoalhou</button><button data-e="dormindo">Cochilou</button><button data-e="piscadela">Aprendeu</button><button data-e="susto">Não ouviu</button></div>
+<div class="fila" id="cores" aria-label="Cores"></div>
+</div>
+</section>
+
+<section id="perguntas">
+<h2>Perguntas</h2>
+<details><summary>O Windows mostrou um alerta ao instalar. É normal?</summary><p>Pode acontecer, porque o instalador ainda não tem assinatura digital paga. Clique em “Mais informações” e depois em “Executar assim mesmo”. Baixe sempre por esta página.</p></details>
+<details><summary>Preciso de um computador forte?</summary><p>Não. Com placa de vídeo, ela também usa o Whisper para revisar o texto final. Sem placa, usa um modelo mais leve.</p></details>
+<details><summary>Quanto espaço ocupa?</summary><p>Cerca de 70 MB do programa mais 135 MB do modelo de voz. O Whisper, opcional, ocupa outros 574 MB.</p></details>
+<details><summary>Ela envia a mensagem sozinha?</summary><p>Nunca. Ela cola o texto e para. Quem aperta Enter é você.</p></details>
+<details><summary>Como atualiza?</summary><p>Por enquanto, baixe a versão nova nesta página e instale por cima. Suas conversas e ajustes continuam lá.</p></details>
+</section>
+
+<section id="baixar">
+<h2>Fala, Djow!</h2>
+<a class="botao forte" data-baixar>Baixar para Windows</a>
+<p class="miudo">Ao abrir, ela se apresenta e baixa o modelo de voz, de 107 MB.</p>
+</section>
+</main>
+<footer><span class="marca">djow<i>.</i></span><a href="https://devdag.com.br">by KADJOW</a></footer>
+<script src="/projetos/djow/ui/marca.js"></script>
+<script src="/projetos/djow/ui/rosto.js"></script>
+<script src="/projetos/djow/pagina.js"></script>
+</body>
+</html>

@@ -11,5 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
-  return [{ url: base, changeFrequency: "monthly", priority: 1 }, ...cases];
+  const pages = content.projects.items
+    .filter((item) => item.hasPage)
+    .map((item) => ({ url: `${base}/projetos/${item.slug}`, changeFrequency: "monthly" as const, priority: 0.8 }));
+  return [{ url: base, changeFrequency: "monthly", priority: 1 }, ...cases, ...pages];
 }

@@ -16,7 +16,8 @@ export type IconName =
   | "bell"
   | "repeat"
   | "lock"
-  | "history";
+  | "history"
+  | "mic";
 
 export type ProjectCategory = "web" | "mobile" | "ai" | "product" | "tools";
 
@@ -31,6 +32,8 @@ export type ProjectCard = {
   delivery: string;
   /** Página de case disponível em /projetos/[slug]. */
   hasCase?: boolean;
+  /** Página própria em /projetos/[slug], no lugar do case. */
+  hasPage?: boolean;
   /** Demonstração ao vivo disponível. */
   demo?: { src: string; device: "browser" | "phone" };
   /** Repositório público, quando houver. */
@@ -105,6 +108,7 @@ export type SiteContent = {
     intro: string;
     labels: { problem: string; decision: string; delivery: string };
     viewCase: string;
+    viewPage: string;
     viewDemo: string;
     liveDemo: string;
     more: string;

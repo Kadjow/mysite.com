@@ -33,7 +33,10 @@ const nextConfig: NextConfig = {
         // A lógica do ClawDex roda num servidor privado; o site só repassa as mensagens da demo.
         { source: "/api/clawdex", destination: "https://clawdex-demo-api-fg4m.vercel.app/api/clawdex" },
       ],
-      afterFiles: [],
+      afterFiles: [
+        // Página própria do Djow, em /public/projetos/djow (gerada no repositório dele).
+        { source: "/projetos/djow", destination: "/projetos/djow/index.html" },
+      ],
       fallback: [
         { source: "/demos/flow", destination: "/demos/flow/index.html" },
         { source: "/demos/flow/:path*", destination: "/demos/flow/index.html" },

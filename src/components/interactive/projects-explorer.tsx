@@ -22,8 +22,8 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
   const [filter, setFilter] = useState<Filter>("all");
   const filtered = projects.items.filter((p) => filter === "all" || p.categories.includes(filter));
   // Destaques (com case e demo) em cards grandes; os demais em cards compactos, sem manutenção de case.
-  const items = filtered.filter((p) => p.hasCase);
-  const others = filtered.filter((p) => !p.hasCase);
+  const items = filtered.filter((p) => p.hasCase || p.hasPage);
+  const others = filtered.filter((p) => !p.hasCase && !p.hasPage);
   const labels = [
     ["problem", projects.labels.problem],
     ["decision", projects.labels.decision],
@@ -104,7 +104,7 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                     </div>
                   ))}
                 </dl>
-                {project.hasCase || project.demo ? (
+                {project.hasCase || project.hasPage || project.demo ? (
                   <div className="relative mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
                     {project.demo ? <DemoDialog title={project.title} demo={project.demo} ui={ui} /> : null}
                     {project.hasCase ? (
@@ -115,6 +115,16 @@ export function ProjectsExplorer({ projects, ui }: { projects: SiteContent["proj
                         {projects.viewCase}
                         <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Link>
+                    ) : null}
+                    {project.hasPage ? (
+                      // Página estática, fora do Next: link comum.
+                      <a
+                        href={`/projetos/${project.slug}`}
+                        className="group inline-flex min-h-11 items-center gap-2 font-medium text-fg transition-colors hover:text-ac"
+                      >
+                        {projects.viewPage}
+                        <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      </a>
                     ) : null}
                     {project.repo ? (
                       <a

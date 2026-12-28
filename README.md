@@ -13,6 +13,8 @@ O site apresenta cada projeto como um case (problema, decisão e entrega) e traz
 | [Project Flow](https://devdag.com.br/projetos/project-flow) | Editor de mapas, fluxos e arquitetura que roda só no navegador |
 | [Spark CRM](https://devdag.com.br/projetos/spark) | App de vendas recriado para a web ([código](https://github.com/Kadjow/Sistema_Vendas)) |
 
+O [Djow](https://devdag.com.br/projetos/djow), app de voz para Windows, tem página própria com download. Ver [`docs/djow.md`](docs/djow.md).
+
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Radix · next-themes · deploy na Vercel.

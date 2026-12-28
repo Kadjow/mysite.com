@@ -8,6 +8,7 @@ import {
   History,
   Layers,
   Lock,
+  Mic,
   Repeat,
   Search,
   Server,
@@ -41,6 +42,7 @@ const icons = {
   repeat: Repeat,
   lock: Lock,
   history: History,
+  mic: Mic,
 } satisfies Record<IconName, React.ComponentType<LucideProps>>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {
