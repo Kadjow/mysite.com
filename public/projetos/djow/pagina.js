@@ -131,3 +131,9 @@ CORES.forEach(([nome, corpo, olhos], i) => {
   };
   $('cores').append(b);
 });
+
+// A versão vem do mesmo arquivo que o Djow instalado lê, então está sempre certa.
+fetch(new URL('versao.txt', document.querySelector('[src$="pagina.js"]').src)).then((r) => (r.ok ? r.text() : '')).then((t) => {
+  const v = t.match(/^(\d+\.\d+\.\d+) /);
+  if (v) document.getElementById('versao').textContent = `Versão ${v[1]}. `;
+}).catch(() => {});
