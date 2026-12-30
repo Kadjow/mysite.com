@@ -18,7 +18,7 @@
 <body>
 <header>
 <a href="#topo" class="marca">djow<i>.</i></a>
-<nav><a href="https://devdag.com.br/#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#perguntas">Perguntas</a><a class="botao" data-baixar>Baixar</a></nav>
+<nav><a href="https://devdag.com.br/#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#perguntas">Perguntas</a><a class="botao" data-baixar>Baixar</a></nav>
 </header>
 
 <main id="topo">
@@ -45,6 +45,12 @@
 </ol>
 </section>
 
+<section id="videos">
+<h2>Veja funcionando</h2>
+<div role="tablist" aria-label="Gravações"><button role="tab" data-video="ditado" aria-selected="true">Ditado</button><button role="tab" data-video="controle" aria-selected="false">No controle</button><button role="tab" data-video="piloto" aria-selected="false">Tarefa inteira</button><button role="tab" data-video="transcricao" aria-selected="false">Áudio em texto</button></div>
+<figure><video id="video" src="/projetos/djow/videos/ditado.mp4" poster="/projetos/djow/videos/ditado.jpg" muted loop playsinline controls preload="none"></video><figcaption id="legenda"></figcaption></figure>
+</section>
+
 <section id="jeito">
 <div>
 <h2>Aprende o seu jeito de falar</h2>
@@ -68,6 +74,7 @@
 <div><dt>“Djow, joga o Chrome para a esquerda”</dt><dd>Move, maximiza e põe janelas lado a lado.</dd></div>
 <div><dt>“Djow, aumenta o volume”</dt><dd>Som, música, abas do navegador e buscas.</dd></div>
 <div><dt>“Djow, nova conversa”</dt><dd>Começa outra e dá nome a ela pelo assunto.</dd></div>
+<div><dt>“Djow, assume o controle”</dt><dd>Continua ouvindo: cada frase vira uma ordem, e ela responde em voz alta. “Chega” encerra.</dd></div>
 <div><dt>“Djow, clica em Salvar”</dt><dd>Clica em botões e preenche campos. Antes de enviar ou apagar, pergunta.</dd></div>
 <div><dt>“Djow, faz pra mim: abre o Bloco de Notas e escreve a lista”</dt><dd>Faz um passo por vez, mostra o que está fazendo e pergunta antes de enviar ou apagar.</dd></div>
 <div><dt>“Djow, onde fica o botão de exportar?”</dt><dd>Marca o lugar na tela.</dd></div>
@@ -109,10 +116,16 @@
 <details><summary>Como ela se atualiza?</summary><p>Sozinha, quando você não está usando. Se preferir, desligue isso e use o botão Procurar, em Configurações, Programa.</p></details>
 </section>
 
+<section id="novidades" hidden>
+<h2>O que mudou</h2>
+<div id="versoes"></div>
+</section>
+
 <section id="baixar">
 <h2>Fala, Djow!</h2>
 <a class="botao forte" data-baixar>Baixar para Windows</a>
 <p class="miudo"><span id="versao"></span>Ao abrir, ela se apresenta e baixa o modelo de voz, de 107 MB.</p>
+<p>Se o Windows mostrar um aviso azul, clique em “Mais informações” e em “Executar assim mesmo”. Aparece porque o instalador ainda não tem assinatura paga.</p>
 </section>
 </main>
 <footer><span class="marca">djow<i>.</i></span><a href="https://devdag.com.br">by KADJOW</a></footer>

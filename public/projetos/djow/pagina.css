@@ -56,6 +56,18 @@ section{padding:84px 0}
 #como ol{list-style:none;counter-reset:p;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 #como li{counter-increment:p;padding-top:20px;border-top:2px solid var(--line)}
 #como li::before{content:counter(p);display:block;font:700 30px/1 var(--titulo);color:var(--ac);margin-bottom:16px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 18px}
+[role=tab]{min-height:44px;padding:9px 18px;border:1px solid transparent;border-radius:12px;background:none;color:var(--fg2);font:500 15px/1.3 var(--texto);cursor:pointer}
+[role=tab]:hover{color:var(--fg)}
+[role=tab][aria-selected=true]{border-color:var(--line);background:var(--surf);color:var(--fg)}
+figure{margin:0}
+video{display:block;width:100%;aspect-ratio:1280/622;border:1px solid var(--line);border-radius:14px;background:#1e2430}
+figcaption{margin-top:14px;max-width:70ch;font-size:15px;color:var(--fg2)}
+#versoes{margin-top:28px}
+#versoes summary{display:flex;gap:18px;align-items:baseline}
+#versoes summary b{flex:none;width:64px;font:400 14px/1.6 var(--mono);color:var(--ac)}
+#versoes ul{margin:0 0 22px;padding:0 0 0 100px;color:var(--fg2)}
+#versoes li{padding:3px 0}
 #jeito{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
 #jeito p,#audio p,#privado p,#humor p{margin-top:16px}
 table{width:100%;border-collapse:collapse;font:15px/1.5 var(--mono)}
@@ -99,5 +111,5 @@ section{padding:60px 0}
 #comandos dl{gap:0}
 #retrato{width:200px}
 }
-@media (max-width:480px){header,main,footer{padding-left:20px;padding-right:20px}}
+@media (max-width:480px){#versoes ul{padding-left:20px}#versoes summary{flex-direction:column;gap:2px}header,main,footer{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before{animation:none!important;transition:none!important}}

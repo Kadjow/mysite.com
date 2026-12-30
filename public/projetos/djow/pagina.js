@@ -132,8 +132,56 @@ CORES.forEach(([nome, corpo, olhos], i) => {
   $('cores').append(b);
 });
 
+// --- Gravações ---
+const LEGENDAS = {
+  ditado: 'Uma fala de 9 segundos, colada na mensagem. O Enter fica com você.',
+  controle: '“Abre o bloco de notas.” “Digita: comprar farinha…” Sem clicar e sem repetir o nome. Ela responde o que fez em voz alta, com a voz do Windows.',
+  piloto: '“Faz pra mim: cadastra a Marina…” Ela preenche, escolhe o plano e para antes de enviar. Só continua depois do “pode”. Aqui as respostas da IA foram combinadas antes; no seu computador, cada passo que precisa da IA leva alguns segundos.',
+  transcricao: 'Clique em uma frase para ouvir aquele ponto, ou pergunte o que ficou combinado. A resposta da IA foi combinada antes.',
+};
+const video = $('video');
+const pasta = video.getAttribute('src').replace(/ditado\.mp4$/, '');
+const abas = [...document.querySelectorAll('[data-video]')];
+function passar(aba, tocar) {
+  const v = aba.dataset.video;
+  abas.forEach((a) => { a.setAttribute('aria-selected', a === aba); a.tabIndex = a === aba ? 0 : -1; });
+  $('legenda').textContent = LEGENDAS[v];
+  if (!video.getAttribute('src').endsWith(`${v}.mp4`)) { video.poster = `${pasta}${v}.jpg`; video.src = `${pasta}${v}.mp4`; }
+  if (tocar) video.play().catch(() => {});
+}
+abas.forEach((a, i) => {
+  a.onclick = () => passar(a, true);
+  a.onkeydown = (e) => {
+    const p = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (p) { const o = abas[(i + p + abas.length) % abas.length]; o.focus(); passar(o, true); }
+  };
+});
+passar(abas[0]);
+// Toca só quando aparece, e nunca para quem pediu menos movimento.
+if (!calmo) new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.5 }).observe(video);
+
 // A versão vem do mesmo arquivo que o Djow instalado lê, então está sempre certa.
-fetch(new URL('versao.txt', document.querySelector('[src$="pagina.js"]').src)).then((r) => (r.ok ? r.text() : '')).then((t) => {
-  const v = t.match(/^(\d+\.\d+\.\d+) /);
-  if (v) document.getElementById('versao').textContent = `Versão ${v[1]}. `;
+const aqui = document.querySelector('[src$="pagina.js"]').src;
+const maior = (a, b) => { const [x, y] = [a, b].map((v) => v.split('.').map(Number)); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+fetch(new URL('versao.txt', aqui)).then((r) => (r.ok ? r.text() : '')).then(async (t) => {
+  const v = t.match(/^(\d+\.\d+\.\d+) /)?.[1];
+  if (!v) return;
+  $('versao').textContent = `Versão ${v}. `;
+  // Só conta o que já dá para baixar.
+  const l = (await (await fetch(new URL('novidades.json', aqui))).json()).filter((n) => maior(n.versao, v) <= 0);
+  $('versoes').replaceChildren(...l.slice(0, 6).map((n, i) => {
+    const d = document.createElement('details');
+    d.open = i === 0;
+    const s = document.createElement('summary');
+    const b = document.createElement('b');
+    b.textContent = n.versao;
+    const r = document.createElement('span');
+    r.textContent = n.resumo;
+    s.append(b, r);
+    const u = document.createElement('ul');
+    u.append(...n.itens.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+    d.append(s, u);
+    return d;
+  }));
+  $('novidades').hidden = !l.length;
 }).catch(() => {});
