@@ -69,7 +69,7 @@ figcaption{margin-top:14px;max-width:70ch;font-size:15px;color:var(--fg2)}
 #versoes ul{margin:0 0 22px;padding:0 0 0 100px;color:var(--fg2)}
 #versoes li{padding:3px 0}
 #jeito{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-#jeito p,#audio p,#privado p,#humor p{margin-top:16px}
+#jeito p,#audio p,#agentes p,#privado p,#humor p{margin-top:16px}
 table{width:100%;border-collapse:collapse;font:15px/1.5 var(--mono)}
 th{font-weight:400;font-size:13px;color:var(--fg3);text-align:left;padding:0 0 10px}
 td{padding:15px 0;border-top:1px solid var(--line);color:var(--fg2)}
