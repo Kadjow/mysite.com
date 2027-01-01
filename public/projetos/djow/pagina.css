@@ -53,6 +53,27 @@ section{padding:84px 0}
 #djow.ouvindo::before{opacity:.85;animation:ouve 1.6s ease-in-out infinite}
 @keyframes ouve{50%{opacity:.3;transform:scale(1.04)}}
 
+#frases button{min-height:40px;padding:7px 15px;font-size:14.5px;white-space:normal;text-align:left}
+#mesa{position:relative;height:420px;margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--surf);overflow:hidden}
+.janela{position:absolute;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:15px/1.55 var(--texto);text-align:left;overflow:hidden;cursor:pointer;transition:left .35s,top .35s,width .35s,height .35s,border-color .15s}
+.janela[hidden]{display:none}
+.janela.ativa{border-color:var(--ac)}
+.titulo{padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg2)}
+.texto{flex:1;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+.texto:empty::before{content:attr(data-dica);color:var(--fg3)}
+.terminal .texto{font:14px/1.6 var(--mono)}
+#boneco{position:absolute;right:20px;bottom:18px;width:92px;height:92px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+#boneco svg{width:100%;height:100%}
+#boneco::before{content:"";position:absolute;inset:3px;border:3px solid var(--ac);border-radius:50%;opacity:0}
+#boneco.ouvindo::before{opacity:.85;animation:ouve 1.6s ease-in-out infinite}
+#fala_dele{position:absolute;right:124px;bottom:26px;width:min(340px,calc(100% - 144px));padding:12px 16px;border:1px solid var(--line);border-top-color:var(--ac);border-radius:14px;background:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.28)}
+#fala_dele p{color:var(--fg);font-size:15px;line-height:1.5}
+#fala_dele small{color:var(--fg3);font-size:12.5px}
+#fala_dele ul{margin:6px 0 0;padding-left:18px;color:var(--fg2);font-size:15px}
+#fala_dele button{margin-top:9px;padding:6px 13px;border:0;border-radius:9px;background:var(--balao);color:var(--fg);font:500 13.5px/1.4 var(--texto);cursor:pointer}
+#diga{display:flex;gap:10px;margin-top:14px}
+#frase{flex:1;min-width:0;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--fg);font:16px/1.4 var(--texto)}
+#frase::placeholder{color:var(--fg3)}
 #como ol{list-style:none;counter-reset:p;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 #como li{counter-increment:p;padding-top:20px;border-top:2px solid var(--line)}
 #como li::before{content:counter(p);display:block;font:700 30px/1 var(--titulo);color:var(--ac);margin-bottom:16px}
@@ -69,7 +90,7 @@ figcaption{margin-top:14px;max-width:70ch;font-size:15px;color:var(--fg2)}
 #versoes ul{margin:0 0 22px;padding:0 0 0 100px;color:var(--fg2)}
 #versoes li{padding:3px 0}
 #jeito{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-#jeito p,#audio p,#agentes p,#privado p,#humor p{margin-top:16px}
+#jeito p,#audio p,#celular p,#experimente>p,#agentes p,#privado p,#humor p{margin-top:16px}
 table{width:100%;border-collapse:collapse;font:15px/1.5 var(--mono)}
 th{font-weight:400;font-size:13px;color:var(--fg3);text-align:left;padding:0 0 10px}
 td{padding:15px 0;border-top:1px solid var(--line);color:var(--fg2)}
@@ -110,6 +131,9 @@ section{padding:60px 0}
 #como ol,#jeito,#comandos dl,#humor{grid-template-columns:minmax(0,1fr);gap:28px}
 #comandos dl{gap:0}
 #retrato{width:200px}
+#mesa{height:460px}
+#boneco{width:76px;height:76px;right:12px;bottom:12px}
+#fala_dele{right:96px;bottom:16px;width:calc(100% - 108px)}
 }
 @media (max-width:480px){#versoes ul{padding-left:20px}#versoes summary{flex-direction:column;gap:2px}header,main,footer{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before{animation:none!important;transition:none!important}}

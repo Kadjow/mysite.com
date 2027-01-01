@@ -18,7 +18,7 @@
 <body>
 <header>
 <a href="#topo" class="marca">djow<i>.</i></a>
-<nav><a href="https://devdag.com.br/#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#perguntas">Perguntas</a><a class="botao" data-baixar>Baixar</a></nav>
+<nav><a href="https://devdag.com.br/#projetos">Projetos</a><a href="#experimente">Experimente</a><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#perguntas">Perguntas</a><a class="botao" data-baixar>Baixar</a></nav>
 </header>
 
 <main id="topo">
@@ -34,6 +34,25 @@
 <div id="balao"><div id="estado_demo">Ouvindo</div><p id="falado"></p><div id="fim_demo"><span>Colei no Terminal.</span><em>Desfazer</em></div></div>
 </div>
 <div id="djow" title="Pode me arrastar"><svg data-rosto></svg></div>
+</section>
+
+<section id="experimente">
+<h2>Experimente aqui mesmo</h2>
+<p>Escolha uma frase ou escreva a sua. É uma simulação: esta página não ouve nem envia nada. No seu computador, o texto sai da sua voz.</p>
+<div class="fila" id="frases">
+<button data-fala="Oi, Marina, então, a proposta fica pronta quinta, né.">Um recado, com “então” e “né”</button>
+<button data-fala="Oi, Marina, então, a proposta fica pronta quinta, né. Djow, em inglês.">“… Djow, em inglês”</button>
+<button data-fala="O botão de salvar não responde, né, na tela de clientes, e não mexe no layout. Djow, organiza.">“… Djow, organiza”</button>
+<button data-fala="Djow, joga o navegador para a esquerda.">“Djow, joga o navegador para a esquerda”</button>
+<button data-fala="Djow, abre o Bloco de Notas.">“Djow, abre o Bloco de Notas”</button>
+<button data-fala="Djow, anota aí: comprar tinta azul.">“Djow, anota aí: comprar tinta azul”</button>
+<button data-fala="Djow, desfaz.">“Djow, desfaz”</button>
+</div>
+<div id="mesa">
+<button id="boneco" type="button" aria-label="Dizer uma frase qualquer"><svg data-rosto></svg></button>
+<div id="fala_dele" role="status" hidden></div>
+</div>
+<form id="diga"><label class="oculto" for="frase">O que você diria ao Djow</label><input id="frase" type="text" maxlength="200" autocomplete="off" placeholder="Escreva o que você diria: Djow, pesquisa receita de pão"><button class="botao forte">Falar</button></form>
 </section>
 
 <section id="como">
@@ -78,6 +97,11 @@
 <div><dt>“Djow, assume o controle”</dt><dd>Continua ouvindo: cada frase vira uma ordem, e ela responde em voz alta. “Chega” encerra.</dd></div>
 <div><dt>“Djow, clica em Salvar”</dt><dd>Clica em botões e preenche campos. Antes de enviar ou apagar, pergunta.</dd></div>
 <div><dt>“Djow, faz pra mim: abre o Bloco de Notas e escreve a lista”</dt><dd>Faz um passo por vez, mostra o que está fazendo e pergunta antes de enviar ou apagar. Pedida de novo, a mesma tarefa sai na hora, sem IA.</dd></div>
+<div><dt>“Djow, grava a reunião”</dt><dd>Grava o seu microfone e o som do computador. No fim, o texto com quem falou, o resumo e as tarefas.</dd></div>
+<div><dt>“Djow, abre o projeto Loja”</dt><dd>Abre a pasta no editor, o terminal e os sites, de uma vez.</dd></div>
+<div><dt>“Djow, abre o arquivo orçamento da padaria”</dt><dd>Procura pelo nome nas suas pastas. Vale também “abre o último download”.</dd></div>
+<div><dt>“Djow, anota aí: comprar tinta”</dt><dd>Guarda na lista do projeto em que você está.</dd></div>
+<div><dt>“Djow, essa música está alta demais”</dt><dd>Com uma IA, entende o pedido do seu jeito e diz como entendeu.</dd></div>
 <div><dt>“Djow, modo trabalho”</dt><dd>Abre os seus programas e põe cada um no lugar e na tela dele. Você arruma uma vez e dá o nome.</dd></div>
 <div><dt>“Djow, aprende a fechar o caixa”</dt><dd>Você faz a tarefa uma vez, e ela repete quando você pedir, sem IA.</dd></div>
 <div><dt>“Djow, onde fica o botão de exportar?”</dt><dd>Marca o lugar na tela.</dd></div>
@@ -96,7 +120,12 @@
 
 <section id="audio">
 <h2>Recebeu um áudio? Solte em cima dela</h2>
-<p>Áudio do WhatsApp, gravação de reunião ou vídeo de até 2 horas viram texto, sem enviar nada para a internet. A tela de transcrições junta tudo em parágrafos: clique em uma frase para ouvir, corrija, busque em todas as gravações e salve como texto ou legenda. Com uma IA, ela resume, responde perguntas como “o que ficou combinado?”, escreve o e-mail para quem participou e lista quem ficou de fazer o quê.</p>
+<p>Áudio do WhatsApp, gravação de reunião ou vídeo de até 2 horas viram texto, sem enviar nada para a internet. A tela de transcrições junta tudo em parágrafos: clique em uma frase para ouvir, corrija, busque em todas as gravações e salve como texto ou legenda. Com uma IA, ela resume, responde perguntas como “o que ficou combinado?”, escreve o e-mail para quem participou e lista quem ficou de fazer o quê. Também separa as vozes, para você pôr o nome de cada um.</p>
+</section>
+
+<section id="celular">
+<h2>O celular também é microfone</h2>
+<p>Aponte a câmera para o código, toque nela e fale de onde estiver na sala. O texto sai no computador. Não instala nada, e o som vai direto de um para o outro, pela rede de casa.</p>
 </section>
 
 <section id="agentes">
@@ -123,8 +152,8 @@
 <section id="perguntas">
 <h2>Perguntas</h2>
 <details><summary>O Windows mostrou um alerta ao instalar. É normal?</summary><p>Pode acontecer, porque o instalador ainda não tem assinatura digital paga. Clique em “Mais informações” e depois em “Executar assim mesmo”. Baixe sempre por esta página.</p></details>
-<details><summary>Preciso de um computador forte?</summary><p>Não. Com placa de vídeo, ela também usa o Whisper para revisar o texto final. Sem placa, usa um modelo mais leve.</p></details>
-<details><summary>Quanto espaço ocupa?</summary><p>Cerca de 70 MB do programa mais 135 MB do modelo de voz. O Whisper, opcional, ocupa outros 574 MB.</p></details>
+<details><summary>Preciso de um computador forte?</summary><p>Não. Com placa de vídeo, ela também usa o Whisper para revisar o texto final. Sem placa, o texto vem só da leitura ao vivo, que nas nossas medidas erra 5 palavras em 100. Ela usa perto de 1 GB de memória.</p></details>
+<details><summary>Quanto espaço ocupa?</summary><p>Cerca de 70 MB do programa mais 670 MB do modelo de voz. O Whisper, opcional, ocupa outros 574 MB.</p></details>
 <details><summary>Ela envia a mensagem sozinha?</summary><p>Nunca. Ela cola o texto e para. Quem aperta Enter é você. Se você pedir para ela fazer uma tarefa inteira, ela para e pergunta antes de enviar.</p></details>
 <details><summary>Como ela se atualiza?</summary><p>Sozinha, quando você não está usando. Se preferir, desligue isso e use o botão Procurar, em Configurações, Programa.</p></details>
 </section>
@@ -137,7 +166,7 @@
 <section id="baixar">
 <h2>Fala, Djow!</h2>
 <a class="botao forte" data-baixar>Baixar para Windows</a>
-<p class="miudo"><span id="versao"></span>Ao abrir, ela se apresenta e baixa o modelo de voz, de 107 MB.</p>
+<p class="miudo"><span id="versao"></span>Ao abrir, ela se apresenta e baixa o modelo de voz, de 488 MB.</p>
 <p>Se o Windows mostrar um aviso azul, clique em “Mais informações” e em “Executar assim mesmo”. Aparece porque o instalador ainda não tem assinatura paga.</p>
 </section>
 </main>
@@ -145,5 +174,6 @@
 <script src="/projetos/djow/ui/marca.js"></script>
 <script src="/projetos/djow/ui/rosto.js"></script>
 <script src="/projetos/djow/pagina.js"></script>
+<script src="experimentar.js"></script>
 </body>
 </html>
